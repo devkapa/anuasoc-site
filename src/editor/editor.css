@@ -266,3 +266,17 @@
 /* Embedded players and maps don't swallow clicks while editing */
 .ed-canvas .blk iframe { pointer-events: none; }
 .ed-group-h svg + svg { margin-left: -2px; }
+
+/* Header & footer editing */
+.ed-canvas .site-footer { position: relative; }
+.ed-chrome-edit { position: absolute; z-index: 60; right: 16px; padding: 7px 14px; border: 0; border-radius: 999px; background: #3b6fd8; color: #fff; font: 600 13px/1 system-ui, sans-serif; cursor: pointer; opacity: 0; transition: opacity .15s; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.ed-chrome-edit.header { top: calc(100% + 8px); }
+.ed-chrome-edit.footer { top: 12px; }
+.ed-canvas :is(.site-header, .site-footer):hover > .ed-chrome-edit, .ed-chrome-edit:focus { opacity: 1; }
+.ed-canvas :is(.site-header, .site-footer):hover { outline: 1px dashed rgba(59,111,216,.7); outline-offset: -1px; }
+.ed-group { padding: 4px 0 18px; border-bottom: 1px solid #e2e6ec; margin-bottom: 14px; scroll-margin-top: 8px; display: grid; gap: 12px; }
+.ed-group:last-child { border-bottom: 0; }
+.ed-group-title { margin: 0; font-size: 15px; font-weight: 700; color: #0f2037; }
+.ed-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.ed-jump button { padding: 5px 10px; border: 1px solid #d5dae1; border-radius: 999px; background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
+.ed-jump button:hover { border-color: #3b6fd8; color: #3b6fd8; }

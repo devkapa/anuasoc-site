@@ -1,6 +1,28 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export type NavItem = { label: string; href: string };
+/** Header options from Site settings. Missing values keep the original look. */
+export type HeaderSettings = {
+	logo?: string;
+	logoHeight?: number;
+	bg?: string;
+	text?: string;
+	button?: boolean;
+	sticky?: boolean;
+	navAlign?: "right" | "center";
+};
+/** Footer options from Site settings. */
+export type FooterSettings = {
+	logo?: string;
+	showLogo?: boolean;
+	showName?: boolean;
+	bg?: string;
+	text?: string;
+	showSocials?: boolean;
+	showEmail?: boolean;
+	links?: NavItem[];
+	note?: string;
+};
 export type Social = { name: string; url: string };
 export type SiteProps = {
 	siteName: string;
@@ -16,6 +38,8 @@ export type SiteProps = {
 	palette?: { navy?: string; navy2?: string; sage?: string; mist?: string; accent?: string };
 	fonts?: { heading?: string; body?: string };
 	announcement?: { on: boolean; text: string; url: string };
+	header?: HeaderSettings;
+	footer?: FooterSettings;
 };
 export type EventSummary = { id: string; title: string; start: string; end?: string; image?: string };
 export type Metadata = { site: SiteProps; events: EventSummary[]; path: string; editing?: boolean };
@@ -55,72 +79,106 @@ export const initials = (name: unknown) =>
 export const isExternal = (url?: string) => /^(https?:|mailto:)/.test(url ?? "") && !/^https?:\/\/(www\.)?anuasoc\.com/.test(url ?? "");
 export const ext = (url?: string) => (/^https?:/.test(url ?? "") && isExternal(url) ? { target: "_blank", rel: "noopener" } : {});
 
-export function SiteHeader({ site, path }: { site: SiteProps; path: string }) {
+const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
+type EditChrome = (part: "header" | "footer") => void;
+const EditPill = ({ part, edit }: { part: "header" | "footer"; edit?: EditChrome }) =>
+	edit ? (
+		<button type="button" className={`ed-chrome-edit ed-ui ${part}`} onClick={() => edit(part)}>
+			{part === "header" ? "Edit header" : "Edit footer"}
+		</button>
+	) : null;
+
+export function SiteHeader({ site, path, edit }: { site: SiteProps; path: string; edit?: EditChrome }) {
 	const isCurrent = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
+	const h = site.header ?? {};
+	const style: Record<string, string> = {};
+	if (cssColor(h.bg)) style.background = cssColor(h.bg);
+	if (cssColor(h.text)) style["--htx"] = cssColor(h.text);
+	const lh = Math.max(24, Math.min(90, h.logoHeight ?? 46));
+	const button = h.button !== false && site.membershipLabel;
 	return (
 		<>
 			<a className="skip" href="#main">
 				Skip to content
 			</a>
-			<header className="site-header">
+			<header className={cx("site-header", h.sticky === false && "no-sticky", h.navAlign === "center" && "nav-center")} style={style as CSSProperties}>
 				<div className="wrap bar">
 					<button className="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
 						<span></span>
 						<span></span>
 					</button>
 					<a className="logo" href="/" aria-label={`${site.siteName} home`}>
-						<img src="/images/site/logo-white.png" alt="ASOC" width={73} height={46} />
+						<img src={h.logo ? imgSrc(h.logo) : "/images/site/logo-white.png"} alt="ASOC" style={{ height: lh }} height={lh} />
 					</a>
 					<nav className="nav" aria-label="Main">
 						{site.nav.map((n) => (
-							<a key={n.href + n.label} href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>
+							<a key={n.href + n.label} href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined} {...ext(n.href)}>
 								{n.label}
 							</a>
 						))}
-						<a className="btn btn-pill" href={site.membershipUrl} target="_blank" rel="noopener">
-							{site.membershipLabel}
-						</a>
+						{button && (
+							<a className="btn btn-pill" href={site.membershipUrl} target="_blank" rel="noopener">
+								{site.membershipLabel}
+							</a>
+						)}
 					</nav>
 				</div>
+				<EditPill part="header" edit={edit} />
 			</header>
-			<nav id="mobile-menu" className="mobile-menu" aria-label="Mobile">
+			<nav id="mobile-menu" className="mobile-menu" aria-label="Mobile" style={cssColor(h.bg) ? { background: cssColor(h.bg) } : undefined}>
 				{site.nav.map((n) => (
-					<a key={n.href + n.label} href={n.href}>
+					<a key={n.href + n.label} href={n.href} {...ext(n.href)}>
 						{n.label}
 					</a>
 				))}
-				<a className="btn btn-pill" href={site.membershipUrl} target="_blank" rel="noopener">
-					{site.membershipLabel}
-				</a>
+				{button && (
+					<a className="btn btn-pill" href={site.membershipUrl} target="_blank" rel="noopener">
+						{site.membershipLabel}
+					</a>
+				)}
 			</nav>
 		</>
 	);
 }
 
-export function SiteFooter({ site, path = "/" }: { site: SiteProps; path?: string }) {
+export function SiteFooter({ site, path = "/", edit }: { site: SiteProps; path?: string; edit?: EditChrome }) {
+	const f = site.footer ?? {};
+	const style: Record<string, string> = {};
+	if (cssColor(f.bg)) style.background = cssColor(f.bg);
+	const note = f.note ?? "Student-run at the Australian National University.";
 	return (
-		<footer className="site-footer">
+		<footer className="site-footer" style={style as CSSProperties}>
 			<div className="wrap">
-				<a className="brand" href="/">
-					<img src="/images/site/logo-white.png" alt="" width={57} height={36} />
-					{site.siteName}
-				</a>
+				{(f.showLogo !== false || f.showName !== false) && (
+					<a className="brand" href="/">
+						{f.showLogo !== false && <img src={f.logo ? imgSrc(f.logo) : "/images/site/logo-white.png"} alt="" height={36} />}
+						{f.showName !== false && site.siteName}
+					</a>
+				)}
 				<div className="links">
-					{site.socials.map((s) => (
-						<a key={s.name} href={s.url} target="_blank" rel="noopener">
-							{s.name}
+					{f.showSocials !== false &&
+						site.socials.map((s) => (
+							<a key={s.name} href={s.url} target="_blank" rel="noopener">
+								{s.name}
+							</a>
+						))}
+					{(f.links ?? []).map((l) => (
+						<a key={l.href + l.label} href={l.href} {...ext(l.href)}>
+							{l.label}
 						</a>
 					))}
-					<a href={`mailto:${site.generalEmail}`}>{site.generalEmail}</a>
+					{f.showEmail !== false && site.generalEmail && <a href={`mailto:${site.generalEmail}`}>{site.generalEmail}</a>}
 					<a href="/privacy">Privacy</a>
 					<a href={`/admin?page=${encodeURIComponent(path)}`} rel="nofollow">
 						Committee login
 					</a>
 				</div>
 				<p className="small">
-					© {new Date().getFullYear()} {site.siteName}. Student-run at the Australian National University.
+					© {new Date().getFullYear()} {site.siteName}
+					{note ? `. ${note}` : "."}
 				</p>
 			</div>
+			<EditPill part="footer" edit={edit} />
 		</footer>
 	);
 }
@@ -166,14 +224,14 @@ export function Announcement({ site }: { site: SiteProps }) {
 	);
 }
 
-export function Chrome({ meta, children }: { meta: Metadata; children: ReactNode }) {
+export function Chrome({ meta, children, edit }: { meta: Metadata; children: ReactNode; edit?: EditChrome }) {
 	return (
 		<>
 			<SiteStyle site={meta.site} />
 			<Announcement site={meta.site} />
-			<SiteHeader site={meta.site} path={meta.path} />
+			<SiteHeader site={meta.site} path={meta.path} edit={edit} />
 			<main id="main">{children}</main>
-			<SiteFooter site={meta.site} path={meta.path} />
+			<SiteFooter site={meta.site} path={meta.path} edit={edit} />
 		</>
 	);
 }

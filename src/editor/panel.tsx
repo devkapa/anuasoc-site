@@ -1023,26 +1023,178 @@ export function EventPanel({ doc, change, upload }: { doc: EventDoc; change: (fn
 	);
 }
 
+function Group({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+	return (
+		<section id={id} className="ed-group">
+			<h3 className="ed-group-title">{title}</h3>
+			{children}
+		</section>
+	);
+}
+
+const NavList = ({ items, onChange, addLabel }: { items: { label: string; href: string }[]; onChange: (v: { label: string; href: string }[]) => void; addLabel: string }) => (
+	<ListEditor
+		items={items}
+		onChange={onChange}
+		title={(n) => n.label || "Link"}
+		make={() => ({ label: "New link", href: "/" })}
+		addLabel={addLabel}
+		render={(n, s) => (
+			<>
+				<Field label="Label">
+					<Text value={n.label} onChange={(label) => s({ label })} />
+				</Field>
+				<Field label="Link">
+					<LinkInput value={n.href} onChange={(href) => s({ href })} />
+				</Field>
+			</>
+		)}
+	/>
+);
+
 export function SitePanel({ site, change }: { site: SiteProps; change: (fn: (s: { site: SiteProps }) => { site: SiteProps }) => void }) {
 	const set = (patch: Partial<SiteProps>) => change((d) => ({ site: { ...d.site, ...patch } }));
+	const { upload } = useEd();
+	const h = site.header ?? {};
+	const f = site.footer ?? {};
+	const setH = (patch: Partial<NonNullable<SiteProps["header"]>>) => set({ header: { ...h, ...patch } });
+	const setF = (patch: Partial<NonNullable<SiteProps["footer"]>>) => set({ footer: { ...f, ...patch } });
+	// Arriving from an "Edit header" / "Edit footer" button: jump to that part.
+	useEffect(() => {
+		let part: string | null = null;
+		try {
+			part = sessionStorage.getItem("asoc-site-focus");
+			sessionStorage.removeItem("asoc-site-focus");
+		} catch {}
+		if (part) setTimeout(() => document.getElementById(`ed-site-${part}`)?.scrollIntoView({ block: "start" }), 50);
+	}, []);
 	return (
 		<>
-			<Field label="Society name">
-				<Text value={site.siteName} onChange={(siteName) => set({ siteName })} />
-			</Field>
-			<div className="ed-f">
-				<span>Announcement bar (top of every page)</span>
+			<nav className="ed-jump">
+				{[
+					["header", "Header"],
+					["footer", "Footer"],
+					["announce", "Announcement"],
+					["look", "Colours & fonts"],
+					["details", "Details"],
+				].map(([id, label]) => (
+					<button key={id} type="button" onClick={() => document.getElementById(`ed-site-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+						{label}
+					</button>
+				))}
+			</nav>
+
+			<Group id="ed-site-header" title="Header">
+				<Field label="Logo">
+					<ImagePick value={h.logo ?? ""} onChange={(logo) => setH({ logo: logo || undefined })} upload={upload} />
+					{!h.logo && <p className="ed-hint">Using the standard white ASOC logo.</p>}
+				</Field>
+				<Field label="Logo size">
+					<Num value={h.logoHeight ?? 46} onChange={(logoHeight) => setH({ logoHeight })} min={24} max={90} unit="px" />
+				</Field>
+				<div className="ed-f">
+					<span>Menu links</span>
+					<NavList items={site.nav} onChange={(nav) => set({ nav })} addLabel="Add menu link" />
+				</div>
+				<Field label="Menu position">
+					<Seg value={h.navAlign ?? "right"} options={[["right", "Logo left, menu right"], ["center", "Centred"]]} onChange={(v) => setH({ navAlign: v === "center" ? "center" : undefined })} />
+				</Field>
+				<Field label="Sign-up button">
+					<Seg value={h.button === false ? "off" : "on"} options={[["on", "Show"], ["off", "Hide"]]} onChange={(v) => setH({ button: v === "off" ? false : undefined })} />
+				</Field>
+				{h.button !== false && (
+					<>
+						<Field label="Button text">
+							<Text value={site.membershipLabel} onChange={(membershipLabel) => set({ membershipLabel })} />
+						</Field>
+						<Field label="Button link">
+							<LinkInput value={site.membershipUrl} onChange={(membershipUrl) => set({ membershipUrl })} />
+						</Field>
+					</>
+				)}
+				<div className="ed-f">
+					<span>Background</span>
+					<ColorPick value={h.bg ?? ""} none="Default (see-through navy)" onChange={(bg) => setH({ bg: bg || undefined })} />
+				</div>
+				<div className="ed-f">
+					<span>Menu text colour</span>
+					<ColorPick value={h.text ?? ""} none="Default (white)" onChange={(text) => setH({ text: text || undefined })} />
+				</div>
+				<Field label="When scrolling">
+					<Seg value={h.sticky === false ? "off" : "on"} options={[["on", "Stays at the top"], ["off", "Scrolls away"]]} onChange={(v) => setH({ sticky: v === "off" ? false : undefined })} />
+				</Field>
+			</Group>
+
+			<Group id="ed-site-footer" title="Footer">
+				<Field label="Logo and name">
+					<Seg
+						value={f.showLogo === false && f.showName === false ? "none" : f.showLogo === false ? "name" : f.showName === false ? "logo" : "both"}
+						options={[["both", "Both"], ["logo", "Logo"], ["name", "Name"], ["none", "Neither"]]}
+						onChange={(v) => setF({ showLogo: v === "both" || v === "logo" ? undefined : false, showName: v === "both" || v === "name" ? undefined : false })}
+					/>
+				</Field>
+				{f.showLogo !== false && (
+					<Field label="Footer logo">
+						<ImagePick value={f.logo ?? ""} onChange={(logo) => setF({ logo: logo || undefined })} upload={upload} />
+						{!f.logo && <p className="ed-hint">Using the standard white ASOC logo.</p>}
+					</Field>
+				)}
+				<div className="ed-f">
+					<span>Background</span>
+					<ColorPick value={f.bg ?? ""} none="Default (navy)" onChange={(bg) => setF({ bg: bg || undefined })} />
+				</div>
+				<Field label="Social links">
+					<Seg value={f.showSocials === false ? "off" : "on"} options={[["on", "Show"], ["off", "Hide"]]} onChange={(v) => setF({ showSocials: v === "off" ? false : undefined })} />
+				</Field>
+				{f.showSocials !== false && (
+					<div className="ed-f">
+						<ListEditor
+							items={site.socials}
+							onChange={(socials) => set({ socials })}
+							title={(n) => n.name || "Link"}
+							make={() => ({ name: "", url: "" })}
+							addLabel="Add social link"
+							render={(n, s) => (
+								<>
+									<Field label="Name">
+										<Text value={n.name} onChange={(name) => s({ name })} />
+									</Field>
+									<Field label="Link">
+										<Text value={n.url} onChange={(url) => s({ url })} />
+									</Field>
+								</>
+							)}
+						/>
+					</div>
+				)}
+				<Field label="Email address in the footer">
+					<Seg value={f.showEmail === false ? "off" : "on"} options={[["on", "Show"], ["off", "Hide"]]} onChange={(v) => setF({ showEmail: v === "off" ? false : undefined })} />
+				</Field>
+				<div className="ed-f">
+					<span>Extra footer links</span>
+					<NavList items={f.links ?? []} onChange={(links) => setF({ links })} addLabel="Add footer link" />
+				</div>
+				<Field label="Bottom line (after © year and name)">
+					<Text value={f.note ?? "Student-run at the Australian National University."} onChange={(note) => setF({ note })} />
+				</Field>
+				<p className="ed-hint">The Privacy and Committee login links always stay in the footer.</p>
+			</Group>
+
+			<Group id="ed-site-announce" title="Announcement bar">
 				<Seg value={site.announcement?.on ? "on" : "off"} options={[["off", "Off"], ["on", "On"]]} onChange={(v) => set({ announcement: { text: "", url: "", ...site.announcement, on: v === "on" } })} />
 				{site.announcement?.on && (
 					<>
-						<Text value={site.announcement.text} onChange={(text) => set({ announcement: { ...site.announcement!, text } })} placeholder="e.g. Tickets for the Annual Ball are on sale" />
-						<LinkInput value={site.announcement.url} onChange={(url) => set({ announcement: { ...site.announcement!, url } })} placeholder="Link (optional)" />
+						<Field label="Text">
+							<Text value={site.announcement.text} onChange={(text) => set({ announcement: { ...site.announcement!, text } })} placeholder="e.g. Tickets for the Annual Ball are on sale" />
+						</Field>
+						<Field label="Link (optional)">
+							<LinkInput value={site.announcement.url} onChange={(url) => set({ announcement: { ...site.announcement!, url } })} />
+						</Field>
 					</>
 				)}
-			</div>
-			<div className="ed-sep" />
-			<div className="ed-f">
-				<span>Site colours</span>
+			</Group>
+
+			<Group id="ed-site-look" title="Colours & fonts">
 				<div className="ed-palette">
 					{(
 						[
@@ -1064,84 +1216,43 @@ export function SitePanel({ site, change }: { site: SiteProps; change: (fn: (s: 
 						</label>
 					))}
 				</div>
-			</div>
-			<Field label="Heading font">
-				<select className="ed-input" value={site.fonts?.heading ?? "Playfair Display"} onChange={(e) => set({ fonts: { ...site.fonts, heading: e.currentTarget.value } })}>
-					{Object.keys(FONTS).map((f) => (
-						<option key={f} value={f} style={{ fontFamily: FONTS[f].stack }}>
-							{f}
-						</option>
-					))}
-				</select>
-			</Field>
-			<Field label="Body font">
-				<select className="ed-input" value={site.fonts?.body ?? "Lato"} onChange={(e) => set({ fonts: { ...site.fonts, body: e.currentTarget.value } })}>
-					{Object.keys(FONTS).map((f) => (
-						<option key={f} value={f}>
-							{f}
-						</option>
-					))}
-				</select>
-			</Field>
-			<div className="ed-sep" />
-			<Field label="Tagline (used by Google)">
-				<Text value={site.tagline} onChange={(tagline) => set({ tagline })} />
-			</Field>
-			<div className="ed-f">
-				<span>Menu</span>
-				<ListEditor
-					items={site.nav}
-					onChange={(nav) => set({ nav })}
-					title={(n) => n.label}
-					make={() => ({ label: "New link", href: "/" })}
-					addLabel="Add menu link"
-					render={(n, s) => (
-						<>
-							<Field label="Label">
-								<Text value={n.label} onChange={(label) => s({ label })} />
-							</Field>
-							<Field label="Link">
-								<Text value={n.href} onChange={(href) => s({ href })} placeholder="/about" />
-							</Field>
-						</>
-					)}
-				/>
-			</div>
-			<Field label="Sign-up button label">
-				<Text value={site.membershipLabel} onChange={(membershipLabel) => set({ membershipLabel })} />
-			</Field>
-			<Field label="Sign-up button link">
-				<Text value={site.membershipUrl} onChange={(membershipUrl) => set({ membershipUrl })} />
-			</Field>
-			<Field label="General email">
-				<Text value={site.generalEmail} onChange={(generalEmail) => set({ generalEmail })} />
-			</Field>
-			<Field label="Sponsorship email">
-				<Text value={site.sponsorshipEmail} onChange={(sponsorshipEmail) => set({ sponsorshipEmail })} />
-			</Field>
-			<Field label="Address">
-				<Text area value={site.location} onChange={(location) => set({ location })} />
-			</Field>
-			<div className="ed-f">
-				<span>Footer social links</span>
-				<ListEditor
-					items={site.socials}
-					onChange={(socials) => set({ socials })}
-					title={(n) => n.name}
-					make={() => ({ name: "", url: "" })}
-					addLabel="Add link"
-					render={(n, s) => (
-						<>
-							<Field label="Name">
-								<Text value={n.name} onChange={(name) => s({ name })} />
-							</Field>
-							<Field label="Link">
-								<Text value={n.url} onChange={(url) => s({ url })} />
-							</Field>
-						</>
-					)}
-				/>
-			</div>
+				<Field label="Heading font">
+					<select className="ed-input" value={site.fonts?.heading ?? "Playfair Display"} onChange={(e) => set({ fonts: { ...site.fonts, heading: e.currentTarget.value } })}>
+						{Object.keys(FONTS).map((x) => (
+							<option key={x} value={x}>
+								{x}
+							</option>
+						))}
+					</select>
+				</Field>
+				<Field label="Body font">
+					<select className="ed-input" value={site.fonts?.body ?? "Lato"} onChange={(e) => set({ fonts: { ...site.fonts, body: e.currentTarget.value } })}>
+						{Object.keys(FONTS).map((x) => (
+							<option key={x} value={x}>
+								{x}
+							</option>
+						))}
+					</select>
+				</Field>
+			</Group>
+
+			<Group id="ed-site-details" title="Society details">
+				<Field label="Society name">
+					<Text value={site.siteName} onChange={(siteName) => set({ siteName })} />
+				</Field>
+				<Field label="Tagline (used by Google)">
+					<Text value={site.tagline} onChange={(tagline) => set({ tagline })} />
+				</Field>
+				<Field label="General email">
+					<Text value={site.generalEmail} onChange={(generalEmail) => set({ generalEmail })} />
+				</Field>
+				<Field label="Sponsorship email">
+					<Text value={site.sponsorshipEmail} onChange={(sponsorshipEmail) => set({ sponsorshipEmail })} />
+				</Field>
+				<Field label="Address">
+					<Text area value={site.location} onChange={(location) => set({ location })} />
+				</Field>
+			</Group>
 		</>
 	);
 }

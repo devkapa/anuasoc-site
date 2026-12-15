@@ -61,7 +61,7 @@ const pathForUrl = (url: string) => {
 	return `content/pages/${u.slice(1)}.json`;
 };
 const titleOf = (kind: Kind, doc: any, path = "") => {
-	if (kind === "site") return "Site settings";
+	if (kind === "site") return "Header, footer & site";
 	const t = kind === "event" ? doc?.details?.title : doc?.title;
 	if (t) return String(t);
 	const id = idOf(path);
@@ -249,6 +249,12 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 
 	const api: CanvasApi = {
 		doc,
+		editSite: (part) => {
+			try {
+				sessionStorage.setItem("asoc-site-focus", part);
+			} catch {}
+			switchTo({ kind: "site", path: docs.site.path, sha: docs.site.sha, doc: parse(docs.site), isNew: false });
+		},
 		grid,
 		device,
 		sel,
@@ -614,7 +620,7 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 			);
 		} else if (panel.kind === "site" && open.kind === "site") {
 			panelEl = (
-				<PanelShell title="Site settings" onClose={close}>
+				<PanelShell title="Header, footer & site" onClose={close}>
 					<SitePanel site={doc.site} change={change} />
 				</PanelShell>
 			);
@@ -863,10 +869,10 @@ function Switcher({ open, docs, switchTo }: { open: Open; docs: Docs; switchTo: 
 						<div className="ed-sw-h">Events</div>
 						{upcoming.map(({ d, p }) => row(d, <Calendar size={16} />, p.title || idOf(d.path), p.start ? fmtDate(p.start) : "", p.draft === "yes" ? "Hidden" : "Upcoming"))}
 						{past.map(({ d, p }) => row(d, <Calendar size={16} />, p.title || idOf(d.path), fmtDate(p.start), p.draft === "yes" ? "Hidden" : undefined))}
-						{match("site settings menu footer") && (
+						{match("site settings menu footer header logo colours fonts") && (
 							<>
 								<div className="ed-sw-h">Whole site</div>
-								{row(docs.site, <Settings size={16} />, "Site settings", "Menu, sign-up link, footer")}
+								{row(docs.site, <Settings size={16} />, "Header, footer & site settings", "Logo, menu, footer, colours, fonts")}
 							</>
 						)}
 					</div>

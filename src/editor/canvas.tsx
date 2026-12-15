@@ -21,6 +21,8 @@ export type Panel = { kind: "block"; bid: string } | { kind: "section"; sid: str
 
 export type CanvasApi = {
 	doc: any;
+	/** Opens Site settings at the header or footer options. */
+	editSite?: (part: "header" | "footer") => void;
 	/** Show the grid lines all the time (G key). */
 	grid: boolean;
 	device: "desktop" | "phone";
@@ -410,7 +412,7 @@ export function PageCanvas({ doc, meta, api, saved }: { doc: PageDoc; meta: Meta
 				setMenu(null);
 			}}
 		>
-			<Chrome meta={meta}>
+			<Chrome meta={meta} edit={api.editSite}>
 				{doc.sections.map((s, i) => {
 					const showTools = hover === s.id || api.sel?.sid === s.id || menu?.sid === s.id;
 					return (
@@ -809,7 +811,7 @@ export function EventCanvas({ doc, meta, api }: { doc: EventDoc; meta: Metadata;
 	const [focus, setFocus] = useState(false);
 	const finish = useRef<null | (() => void)>(null);
 	return (
-		<Chrome meta={meta}>
+		<Chrome meta={meta} edit={api.editSite}>
 			<EventBody
 				doc={doc}
 				meta={meta}
@@ -865,11 +867,11 @@ function FocusOut({ onOut }: { onOut: () => void }) {
 
 export function SiteCanvas({ meta }: { meta: Metadata }) {
 	return (
-		<Chrome meta={meta}>
+		<Chrome meta={meta} edit={(part) => document.getElementById(`ed-site-${part}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}>
 			<section className="sec on-navy">
 				<div className="wrap" style={{ textAlign: "center", maxWidth: 720 }}>
-					<h2>Site settings</h2>
-					<p style={{ color: "var(--muted)" }}>The menu above and the footer below update as you change them on the right.</p>
+					<h2>Header, footer and site settings</h2>
+					<p style={{ color: "var(--muted)" }}>The header above and the footer below update as you change them on the right.</p>
 				</div>
 			</section>
 		</Chrome>
