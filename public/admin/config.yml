@@ -1,19 +1,23 @@
-# ASOC website editor (Sveltia CMS) — https://sveltiacms.app
-# Editors sign in at https://www.anuasoc.com/admin with their GitHub account.
+# ASOC Website Editor (built on Sveltia CMS — https://sveltiacms.app)
+# Committee members sign in at https://www.anuasoc.com/admin with Google (Cloudflare Access).
 # Each save is a commit to the repo; Cloudflare Pages rebuilds the site in about a minute.
 
 backend:
   name: github
   repo: devkapa/anuasoc-site
   branch: main
-  base_url: https://asoc-cms-auth.secretary-anuasoc.workers.dev   # workers/cms-auth
+  # Calls go through the site's own /admin/api proxy (functions/admin/api), which is protected by
+  # Cloudflare Access and holds the GitHub token, so committee members sign in with Google only.
+  api_root: https://www.anuasoc.com/admin/api/v3
+  graphql_api_root: https://www.anuasoc.com/admin/api/graphql
   commit_messages:
-    create: 'Add {{collection}} “{{slug}}”'
-    update: 'Update {{collection}} “{{slug}}”'
-    delete: 'Delete {{collection}} “{{slug}}”'
-    uploadMedia: 'Upload “{{path}}”'
-    deleteMedia: 'Delete “{{path}}”'
+    create: 'Add {{collection}} “{{slug}}” (by {{author-login}})'
+    update: 'Update {{collection}} “{{slug}}” (by {{author-login}})'
+    delete: 'Delete {{collection}} “{{slug}}” (by {{author-login}})'
+    uploadMedia: 'Upload “{{path}}” (by {{author-login}})'
+    deleteMedia: 'Delete “{{path}}” (by {{author-login}})'
 
+app_title: ASOC Website Editor
 site_url: https://www.anuasoc.com
 display_url: https://www.anuasoc.com
 logo:

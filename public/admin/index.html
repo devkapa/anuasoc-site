@@ -4,11 +4,30 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <title>ASOC website editor</title>
+  <title>ASOC Website Editor</title>
   <link rel="icon" href="/images/site/favicon.ico" />
+  <script>
+    // /admin sits behind Cloudflare Access (Google / email sign-in), so anyone who reaches this
+    // page is already signed in. The editor's GitHub calls go through /admin/api, which uses the
+    // society's stored token, so there's no GitHub sign-in step: we start the session directly.
+    (function () {
+      var KEY = 'sveltia-cms.user';
+      var session = { backendName: 'github', token: 'cloudflare-access' };
+      try {
+        var cur = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (!cur || cur.backendName !== 'github' || !cur.token) localStorage.setItem(KEY, JSON.stringify(session));
+      } catch (e) { localStorage.setItem(KEY, JSON.stringify(session)); }
+      // "Sign out" in the editor clears that session: finish by signing out of Cloudflare Access too.
+      var seen = false;
+      setInterval(function () {
+        var has = !!localStorage.getItem(KEY);
+        if (has) seen = true;
+        else if (seen) location.href = '/cdn-cgi/access/logout';
+      }, 1000);
+    })();
+  </script>
 </head>
 <body>
-  <!-- Sveltia CMS: open-source, Git-based. Config lives in ./config.yml -->
   <script src="/admin/cms/sveltia-cms.js"></script>
 </body>
 </html>

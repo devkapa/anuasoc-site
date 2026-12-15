@@ -53,6 +53,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
       <div class="links">
         {settings.socials.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.name}</a>)}
         <a href={`mailto:${settings.generalEmail}`}>{settings.generalEmail}</a>
+        <a href="/admin/" rel="nofollow">Committee login</a>
       </div>
       <p class="small">© {new Date().getFullYear()} {settings.siteName}. Student-run at the Australian National University.</p>
     </div>
