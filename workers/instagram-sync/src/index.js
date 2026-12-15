@@ -275,11 +275,25 @@ async function loadEventIndex(env) {
   return index;
 }
 
+/** An event a day or two away whose address shares a distinctive word with this title (e.g. a two-night event). */
+function nearbyEvent(index, date, title) {
+  const STOP = new Set(['asoc', 'anu', 'the', 'and', 'with', 'night', 'event', 'events', 'session', 'evening', 'evenings', 'day', 'annual', '2024', '2025', '2026', '2027']);
+  const words = (t) => new Set(String(t).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !STOP.has(w)));
+  const mine = words(title);
+  const base = Date.parse(date);
+  for (const [d, ev] of index) {
+    if (Math.abs(Date.parse(d) - base) > 2 * 864e5) continue;
+    const theirs = words(ev.path.split('/').pop().replace(/\.json$/, ''));
+    if ([...mine].some((w) => theirs.has(w) || theirs.has(w.replace(/s$/, '')) || theirs.has(w + 's'))) return ev;
+  }
+  return null;
+}
+
 async function upsertEvent(env, index, post, info, dry) {
   const branch = env.GITHUB_BRANCH || 'main';
   const date = info.start.slice(0, 10);
   const imgs = imagesOf(post);
-  const existing = index.get(date);
+  const existing = index.get(date) || nearbyEvent(index, date, info.title);
 
   if (existing) {
     // Same date → same event. Add a poster if it has none; add recap photos to the gallery.

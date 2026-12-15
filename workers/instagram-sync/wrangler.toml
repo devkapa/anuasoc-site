@@ -9,6 +9,9 @@ workers_dev = true
 [ai]
 binding = "AI"
 
+[observability]
+enabled = true   # run logs in the dashboard (free tier)
+
 [[kv_namespaces]]
 binding = "STATE"
 id = "942bc83e3e2041e1afc57ed14db39d95"   # KV namespace "asoc-instagram-sync"
