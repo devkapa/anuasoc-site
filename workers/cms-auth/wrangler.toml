@@ -1,0 +1,12 @@
+# GitHub sign-in for the website editor at /admin (Sveltia CMS).
+# Vendored from https://github.com/sveltia/sveltia-cms-auth (MIT, commit 9b51c2d), unchanged.
+# Secrets (Cloudflare → this Worker → Settings → Variables and Secrets):
+#   GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET  from the GitHub OAuth App
+#   (callback URL: https://asoc-cms-auth.<your-subdomain>.workers.dev/callback)
+name = "asoc-cms-auth"
+main = "src/index.js"
+compatibility_date = "2026-11-11"
+workers_dev = true
+
+[vars]
+ALLOWED_DOMAINS = "www.anuasoc.com, anuasoc.com, anuasoc.pages.dev, *.anuasoc.pages.dev"
