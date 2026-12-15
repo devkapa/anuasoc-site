@@ -53,6 +53,94 @@
       "rows": 15
     },
     {
+      "id": "stvum1h4",
+      "bg": "light",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "bmqdrsc5",
+          "x": 2,
+          "y": 0,
+          "w": 20,
+          "h": 4,
+          "type": "text",
+          "html": "<h2 style=\"text-align: center\">ASOC in 2026.</h2>",
+          "m": {
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 4
+          }
+        },
+        {
+          "id": "b9u7uv0q",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "h": 8,
+          "type": "text",
+          "html": "<h2 style=\"text-align: center; --fs: 64;\">645</h2><p style=\"text-align: center; --fs: 15;\">members in 2026, up 30% on 2024</p>",
+          "m": {
+            "x": 0,
+            "y": 5,
+            "w": 4,
+            "h": 8
+          }
+        },
+        {
+          "id": "b9d9erqp",
+          "x": 6,
+          "y": 6,
+          "w": 6,
+          "h": 8,
+          "type": "text",
+          "html": "<h2 style=\"text-align: center; --fs: 64;\">173</h2><p style=\"text-align: center; --fs: 15;\">Actuarial Studies students, our most ever</p>",
+          "m": {
+            "x": 4,
+            "y": 5,
+            "w": 4,
+            "h": 8
+          }
+        },
+        {
+          "id": "byuf8yx6",
+          "x": 12,
+          "y": 6,
+          "w": 6,
+          "h": 8,
+          "type": "text",
+          "html": "<h2 style=\"text-align: center; --fs: 64;\">17</h2><p style=\"text-align: center; --fs: 15;\">sponsor firms supporting our members</p>",
+          "m": {
+            "x": 0,
+            "y": 14,
+            "w": 4,
+            "h": 8
+          }
+        },
+        {
+          "id": "b2xjdzsu",
+          "x": 18,
+          "y": 6,
+          "w": 6,
+          "h": 8,
+          "type": "text",
+          "html": "<h2 style=\"text-align: center; --fs: 64;\">69%</h2><p style=\"text-align: center; --fs: 15;\">of members study a quantitative degree</p>",
+          "m": {
+            "x": 4,
+            "y": 14,
+            "w": 4,
+            "h": 8
+          }
+        }
+      ],
+      "mobile": true,
+      "mrows": 22
+    },
+    {
       "id": "s9",
       "bg": "sage",
       "image": "",
@@ -108,6 +196,65 @@
       ]
     },
     {
+      "id": "s7ycywqg",
+      "bg": "mist",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "bz4i0gg8",
+          "x": 2,
+          "y": 0,
+          "w": 20,
+          "h": 4,
+          "type": "text",
+          "html": "<h2 style=\"text-align: center\">Proudly supported by.</h2>"
+        },
+        {
+          "id": "bctsmfal",
+          "x": 4,
+          "y": 4,
+          "w": 16,
+          "h": 3,
+          "type": "text",
+          "html": "<p style=\"text-align: center; --fs: 15;\">Our Gold sponsors, alongside ten Silver and Bronze partners.</p>"
+        },
+        {
+          "id": "bgh36rm9",
+          "x": 5,
+          "y": 8,
+          "w": 14,
+          "h": 22,
+          "type": "image",
+          "src": "/images/sponsors/gold.jpg",
+          "alt": "Gold sponsors: Taylor Fry, Finity, Jane Street, Quantium, Actuaries Institute, SKL Actuarial, Optiver",
+          "fit": "contain",
+          "shape": "plain",
+          "frame": false,
+          "link": "/sponsors",
+          "design": {
+            "radius": 14,
+            "shadow": true
+          }
+        },
+        {
+          "id": "b3mxf9e0",
+          "x": 4,
+          "y": 32,
+          "w": 16,
+          "h": 4,
+          "type": "button",
+          "label": "Meet our sponsors",
+          "url": "/sponsors",
+          "style": "navy",
+          "align": "center"
+        }
+      ]
+    },
+    {
       "id": "s14",
       "bg": "light",
       "image": "",
@@ -159,6 +306,93 @@
           "url": "/events",
           "style": "navy",
           "align": "left"
+        }
+      ]
+    },
+    {
+      "id": "sfsffhv2",
+      "bg": "sage",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b53hk05u",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 28,
+          "type": "events",
+          "upcomingTitle": "Coming up.",
+          "emptyHtml": "<p>Our next events will be announced soon. Follow <a href=\"https://www.instagram.com/anuasoc/\">@anuasoc</a> on Instagram for the latest.</p>",
+          "pastTitle": "Recent events.",
+          "pastIntro": "",
+          "show": "next",
+          "limit": 3
+        },
+        {
+          "id": "b5s4oo4a",
+          "x": 4,
+          "y": 30,
+          "w": 16,
+          "h": 4,
+          "type": "button",
+          "label": "See all events",
+          "url": "/events",
+          "style": "navy",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "shek1lxc",
+      "bg": "light",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "bpokkmpg",
+          "x": 2,
+          "y": 0,
+          "w": 20,
+          "h": 4,
+          "type": "text",
+          "html": "<h2 style=\"text-align: center\">Highlights.</h2>"
+        },
+        {
+          "id": "b59693kr",
+          "x": 4,
+          "y": 4,
+          "w": 16,
+          "h": 3,
+          "type": "text",
+          "html": "<p style=\"text-align: center; --fs: 15;\">Firm visits, careers evenings and trips with ASOC. Photos from each event are on its page under Events.</p>"
+        },
+        {
+          "id": "bveuud8x",
+          "x": 5,
+          "y": 8,
+          "w": 14,
+          "h": 24,
+          "type": "gallery",
+          "images": [
+            {
+              "src": "/images/events/sydney-trip-2026-rooftop.jpg",
+              "alt": "ASOC members on a Sydney rooftop during the 2026 Sydney Trip"
+            },
+            {
+              "src": "/images/events/2024-03-15-careers-cocktail-evening-recap-498825-1.jpg",
+              "alt": "Careers Cocktail Evening with Taylor Fry"
+            }
+          ],
+          "layout": "grid",
+          "columns": 2,
+          "gap": 12
         }
       ]
     },

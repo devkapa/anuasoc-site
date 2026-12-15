@@ -765,6 +765,14 @@ function BlockFields({ doc, bid, change, upload }: { doc: PageDoc; bid: string; 
 			return (
 				<>
 					<p className="ed-hint">Events appear here automatically. Add or edit events from the page menu at the top left.</p>
+					<Field label="Show">
+						<Seg value={b.show ?? "all"} options={[["all", "All events (upcoming and past)"], ["next", "Just the next few"]]} onChange={(show) => set({ show } as any)} />
+					</Field>
+					{b.show === "next" && (
+						<Field label="How many">
+							<Num value={b.limit ?? 3} onChange={(limit) => set({ limit } as any)} min={1} max={9} />
+						</Field>
+					)}
 					<Field label="Upcoming heading">
 						<Text value={b.upcomingTitle} onChange={(upcomingTitle) => set({ upcomingTitle } as any)} />
 					</Field>
@@ -774,12 +782,14 @@ function BlockFields({ doc, bid, change, upload }: { doc: PageDoc; bid: string; 
 							<RichText html={b.emptyHtml} autofocus={false} toolbar="below" onChange={(emptyHtml) => set({ emptyHtml } as any)} />
 						</div>
 					</div>
-					<Field label="Past heading">
+					<Field label={b.show === "next" ? "Heading for recent events (shown when nothing is upcoming)" : "Past heading"}>
 						<Text value={b.pastTitle} onChange={(pastTitle) => set({ pastTitle } as any)} />
 					</Field>
-					<Field label="Past intro">
-						<Text value={b.pastIntro} onChange={(pastIntro) => set({ pastIntro } as any)} />
-					</Field>
+					{b.show !== "next" && (
+						<Field label="Past intro">
+							<Text value={b.pastIntro} onChange={(pastIntro) => set({ pastIntro } as any)} />
+						</Field>
+					)}
 				</>
 			);
 		case "video":

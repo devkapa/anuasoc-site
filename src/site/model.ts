@@ -52,7 +52,16 @@ export type ButtonBlock = Base & { type: "button"; label: string; url: string; n
 export type AccordionBlock = Base & { type: "accordion"; items: { title: string; html: string; open: boolean }[]; columns: 1 | 2 };
 export type CommitteeBlock = Base & { type: "committee"; members: { name: string; role: string; photo: string; linkedin: string }[] };
 export type CardsBlock = Base & { type: "cards"; items: { title: string; text: string; url: string; image: string }[] };
-export type EventsBlock = Base & { type: "events"; upcomingTitle: string; emptyHtml: string; pastTitle: string; pastIntro: string };
+export type EventsBlock = Base & {
+	type: "events";
+	upcomingTitle: string;
+	emptyHtml: string;
+	pastTitle: string;
+	pastIntro: string;
+	/** "all": upcoming and every past event (the Events page). "next": a few upcoming events, or the latest past ones when nothing is coming up (for the home page). */
+	show?: "all" | "next";
+	limit?: number;
+};
 export type FormBlock = Base & { type: "form"; email: string };
 export type VideoBlock = Base & { type: "video"; url: string; title: string };
 export type GalleryBlock = Base & { type: "gallery"; images: { src: string; alt: string }[]; layout: "grid" | "slideshow"; columns: number; gap: number };

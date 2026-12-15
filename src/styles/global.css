@@ -101,6 +101,8 @@ em, .italic { font-style: italic; }
 .member h3 { font-size: 1.15rem; margin: 14px 0 0; }
 .member .role { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; margin: 2px 0 12px; }
 /* Events */
+.evs-next .recent-h { margin: 28px 0 18px; font-size: 1.4rem; }
+.evs-next .empty { margin-bottom: 0; color: inherit; border-color: currentColor; opacity: .75; padding: 24px; }
 .event-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
 .event-card { background: var(--white); color: var(--ink); text-decoration: none; display: flex; flex-direction: column; transition: transform .15s; }
 .event-card:hover { transform: translateY(-3px); }

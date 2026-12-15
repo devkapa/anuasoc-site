@@ -202,6 +202,29 @@ export function BlockContent({ b, meta }: { b: Block; meta: Metadata }) {
 			const upcoming = events.filter((e) => !isPast(e)).reverse();
 			const past = events.filter(isPast);
 			const years = [...new Set(past.map((e) => yearOf(e.start)))];
+			if (b.show === "next") {
+				const n = Math.max(1, b.limit ?? 3);
+				return (
+					<div className="evs evs-next">
+						{b.upcomingTitle && <h2>{b.upcomingTitle}</h2>}
+						<div className="event-list" id="upcoming" data-limit={n}>
+							{upcoming.slice(0, n).map((e) => (
+								<EventCard key={e.id} e={e} />
+							))}
+						</div>
+						<div id="no-upcoming" hidden={upcoming.length > 0}>
+							<div className="empty" dangerouslySetInnerHTML={{ __html: b.emptyHtml }} />
+							{b.pastTitle && <h3 className="recent-h">{b.pastTitle}</h3>}
+							<div className="event-list">
+								{past.slice(0, n).map((e) => (
+									<EventCard key={e.id} e={e} />
+								))}
+							</div>
+						</div>
+						{!editing && <script dangerouslySetInnerHTML={{ __html: recheck }} />}
+					</div>
+				);
+			}
 			return (
 				<div className="evs">
 					<h2>{b.upcomingTitle}</h2>
