@@ -13,7 +13,7 @@
  * - The Instagram token is refreshed automatically and kept in KV.
  *
  * Bindings (see wrangler.toml): AI, STATE (KV).
- * Secrets: IG_TOKEN (long-lived Instagram token, first run only), GITHUB_TOKEN, RUN_KEY.
+ * Secrets: IG_TOKEN (Meta "Unified login" system-user token, or an older Instagram login token), GITHUB_TOKEN, RUN_KEY.
  */
 
 const IG = 'https://graph.instagram.com';
@@ -97,9 +97,25 @@ async function run(env, opts = {}) {
 
 /* ---------------- Instagram ---------------- */
 
+/*
+ * Two kinds of token work:
+ * - Meta "Unified login" (newer apps): a system-user token for graph.facebook.com that never expires.
+ * - Instagram login (older apps): an Instagram user token for graph.instagram.com, refreshed weekly here.
+ */
+const FB = 'https://graph.facebook.com/v27.0';
+const isInstagramToken = (t) => /^IG/.test(t);
+
 async function getToken(env) {
-  let token = (await env.STATE.get('ig_token')) || env.IG_TOKEN;
+  // A newly pasted secret wins over a refreshed copy kept from an older token.
+  const secret = env.IG_TOKEN;
+  if (secret && (await env.STATE.get('ig_token_source')) !== secret.slice(-12)) {
+    await env.STATE.delete('ig_token');
+    await env.STATE.delete('ig_token_refreshed');
+    await env.STATE.put('ig_token_source', secret.slice(-12));
+  }
+  let token = (await env.STATE.get('ig_token')) || secret;
   if (!token) throw new Error('No Instagram token: set the IG_TOKEN secret.');
+  if (!isInstagramToken(token)) return token;
   const refreshedAt = Number((await env.STATE.get('ig_token_refreshed')) || 0);
   if (Date.now() - refreshedAt > 7 * 864e5) {
     const r = await fetch(`${IG}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`);
@@ -116,9 +132,21 @@ async function getToken(env) {
   return token;
 }
 
+async function mediaUrl(token, fields) {
+  const q = `fields=${encodeURIComponent(fields)}&limit=50&access_token=${encodeURIComponent(token)}`;
+  if (isInstagramToken(token)) return `${IG}/me/media?${q}`;
+  // Unified login: find the Instagram account the token was given access to.
+  const r = await fetch(`${FB}/me/assigned_instagram_accounts?access_token=${encodeURIComponent(token)}`);
+  const j = await r.json();
+  if (j.error) throw new Error(`Instagram: ${j.error.message}`);
+  const id = j.data?.[0]?.id;
+  if (!id) throw new Error('Instagram: the token has no Instagram account. Generate it again for @anuasoc.');
+  return `${FB}/${id}/media?${q}`;
+}
+
 async function fetchPosts(token, since) {
   const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}';
-  let url = `${IG}/me/media?fields=${encodeURIComponent(fields)}&limit=50&access_token=${encodeURIComponent(token)}`;
+  let url = await mediaUrl(token, fields);
   const out = [];
   for (let page = 0; url && page < 20; page++) {
     const r = await fetch(url);
