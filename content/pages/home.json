@@ -220,7 +220,7 @@
           "w": 16,
           "h": 3,
           "type": "text",
-          "html": "<p style=\"text-align: center; --fs: 15;\">Our Gold sponsors, alongside ten Silver and Bronze partners.</p>"
+          "html": "<p style=\"text-align: center; --fs: 15;\">Our Gold sponsors this year</p>"
         },
         {
           "id": "bgh36rm9",
@@ -371,7 +371,7 @@
           "w": 16,
           "h": 3,
           "type": "text",
-          "html": "<p style=\"text-align: center; --fs: 15;\">Firm visits, careers evenings and trips with ASOC. Photos from each event are on its page under Events.</p>"
+          "html": "<p style=\"text-align: center; --fs: 15;\">Firm visits, careers evenings and trips with ASOC. </p>"
         },
         {
           "id": "bveuud8x",
