@@ -15,10 +15,13 @@ async function call<T = any>(url: string, init?: RequestInit): Promise<T> {
 	if (res.status === 401) throw new Error("Your sign-in has expired. Reload the page to sign in again.");
 	if (!res.ok) {
 		let msg = `${res.status} ${res.statusText}`;
+		const body = await res.text().catch(() => "");
 		try {
-			const j = await res.json();
+			const j = JSON.parse(body);
 			if (j.message) msg = j.message;
-		} catch {}
+		} catch {
+			if (body && body.length < 300) msg = body;
+		}
 		throw new Error(`GitHub: ${msg}`);
 	}
 	return res.status === 204 ? (undefined as T) : res.json();
