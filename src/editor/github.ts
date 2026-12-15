@@ -16,6 +16,7 @@ async function call<T = any>(url: string, init?: RequestInit): Promise<T> {
 		// Sign-in expired (or came from before a settings change): sign out and back in, once.
 		if (!sessionStorage.getItem("asoc-relogin")) {
 			sessionStorage.setItem("asoc-relogin", "1");
+			document.cookie = "CF_Authorization=; Max-Age=0; path=/";
 			await fetch("/cdn-cgi/access/logout", { credentials: "include" }).catch(() => {});
 			location.reload();
 			await new Promise(() => {});
