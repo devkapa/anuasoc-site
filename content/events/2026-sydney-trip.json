@@ -4,10 +4,20 @@
     "start": "2026-04-07T00:00",
     "end": "2026-04-11T23:55",
     "location": "Sydney",
-    "image": "",
+    "image": "/images/events/sydney-trip-2026-firm-visit.jpg",
     "ticketUrl": "",
     "instagramUrl": "",
-    "gallery": [],
+    "gallery": [
+      {
+        "image": "/images/events/sydney-trip-2026-firm-visit.jpg"
+      },
+      {
+        "image": "/images/events/sydney-trip-2026-rooftop.jpg"
+      },
+      {
+        "image": "/images/events/sydney-trip-2026-night.jpg"
+      }
+    ],
     "draft": "no",
     "source": "ASOC LinkedIn"
   },
