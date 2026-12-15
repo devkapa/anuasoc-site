@@ -34,13 +34,14 @@
         {
           "id": "b3",
           "x": 4,
-          "y": 11,
+          "y": 6,
           "w": 16,
           "h": 4,
           "type": "text",
           "html": "<p style=\"--fs: 20; text-align: center\"><span style=\"font-family: var(--serif)\">The ANU Actuarial Society is a student-run and led society that focuses on the social, educational and professional development of its members.</span></p>"
         }
-      ]
+      ],
+      "rows": 15
     },
     {
       "id": "s9",
