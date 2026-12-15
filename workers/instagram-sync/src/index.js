@@ -13,7 +13,7 @@
  * - The Instagram token is refreshed automatically and kept in KV.
  *
  * Bindings (see wrangler.toml): AI, STATE (KV).
- * Secrets: IG_TOKEN (Meta "Unified login" system-user token, or an older Instagram login token), GITHUB_TOKEN, RUN_KEY.
+ * Secrets: IG_TOKEN (Meta Business Suite system-user token, or an older Instagram login token), GITHUB_TOKEN, RUN_KEY.
  */
 
 const IG = 'https://graph.instagram.com';
@@ -50,7 +50,7 @@ async function run(env, opts = {}) {
     const token = await getToken(env);
     const lastTs = await env.STATE.get('last_ts');
     const since = opts.since || lastTs || env.BACKFILL_SINCE || '2025-01-01';
-    const posts = await fetchPosts(token, since);
+    const posts = await fetchPosts(env, token, since);
     log.fetched = posts.length;
     const index = await loadEventIndex(env);
     const maxAi = Number(env.MAX_AI_PER_RUN || 30);
@@ -99,7 +99,7 @@ async function run(env, opts = {}) {
 
 /*
  * Two kinds of token work:
- * - Meta "Unified login" (newer apps): a system-user token for graph.facebook.com that never expires.
+ * - A Meta Business Suite system-user token (graph.facebook.com) that never expires. This is what @anuasoc uses.
  * - Instagram login (older apps): an Instagram user token for graph.instagram.com, refreshed weekly here.
  */
 const FB = 'https://graph.facebook.com/v27.0';
@@ -132,21 +132,28 @@ async function getToken(env) {
   return token;
 }
 
-async function mediaUrl(token, fields) {
+async function mediaUrl(env, token, fields) {
   const q = `fields=${encodeURIComponent(fields)}&limit=50&access_token=${encodeURIComponent(token)}`;
   if (isInstagramToken(token)) return `${IG}/me/media?${q}`;
-  // Unified login: find the Instagram account the token was given access to.
-  const r = await fetch(`${FB}/me/assigned_instagram_accounts?access_token=${encodeURIComponent(token)}`);
-  const j = await r.json();
-  if (j.error) throw new Error(`Instagram: ${j.error.message}`);
-  const id = j.data?.[0]?.id;
-  if (!id) throw new Error('Instagram: the token has no Instagram account. Generate it again for @anuasoc.');
+  // Meta Business Suite system-user token: read @anuasoc by its account ID (IG_USER_ID), or find it
+  // through the Facebook Page it's linked to, or through a Unified-login grant.
+  let id = env.IG_USER_ID;
+  const tok = encodeURIComponent(token);
+  if (!id) {
+    const pages = await (await fetch(`${FB}/me/accounts?fields=instagram_business_account&access_token=${tok}`)).json();
+    id = pages.data?.find((p) => p.instagram_business_account)?.instagram_business_account.id;
+  }
+  if (!id) {
+    const grants = await (await fetch(`${FB}/me/assigned_instagram_accounts?access_token=${tok}`)).json();
+    id = grants.data?.[0]?.id;
+  }
+  if (!id) throw new Error('Instagram: the token has no Instagram account. Generate it again with the ASOC Page assigned.');
   return `${FB}/${id}/media?${q}`;
 }
 
-async function fetchPosts(token, since) {
+async function fetchPosts(env, token, since) {
   const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}';
-  let url = await mediaUrl(token, fields);
+  let url = await mediaUrl(env, token, fields);
   const out = [];
   for (let page = 0; url && page < 20; page++) {
     const r = await fetch(url);

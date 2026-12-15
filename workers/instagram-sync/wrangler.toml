@@ -19,12 +19,14 @@ crons = ["17 * * * *"]     # hourly (each run handles up to MAX_AI_PER_RUN new p
 [vars]
 GITHUB_REPO = "devkapa/anuasoc-site"     # owner/repo of the website
 GITHUB_BRANCH = "main"
+IG_USER_ID = "17841404166357115"         # @anuasoc's Instagram account ID (Meta Business Suite → Instagram profiles)
 EVENT_HASHTAG = "#asocevent"             # posts with this tag are always treated as events
 BACKFILL_SINCE = "2024-01-01"            # how far back the very first run reads
 MAX_AI_PER_RUN = "30"                    # keeps well inside Workers AI's free daily allowance
 MIN_CONFIDENCE = "0.6"
 
 # Secrets (Cloudflare dashboard → this Worker → Settings → Variables and Secrets → add as "Secret"):
-#   IG_TOKEN      long-lived Instagram token (Meta app → Instagram → API setup → Generate token)
+#   IG_TOKEN      Meta Business Suite → Settings → System users → website-bot → Generate token
+#                 (app "ASOC Website Sync", never expires, instagram_basic + pages_read_engagement + pages_show_list)
 #   GITHUB_TOKEN  fine-grained GitHub token, this repo only, "Contents: Read and write"
 #   RUN_KEY       any long random string; lets you trigger a run at /run?key=...
