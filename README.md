@@ -22,7 +22,7 @@ Events move from "Upcoming" to "Past events" on their own once their end time pa
 5. **Add things:** hover a section for **Add block** (top left), section settings (top right: background, height, spacing, move, duplicate, delete) and **Add section** (bottom).
 6. Press **Publish**. The live site updates about a minute later. Undo/redo and Ctrl+Z work throughout.
 
-Switch pages, find events and create new ones from the page menu at the top left. The phone icon previews the phone layout, where blocks stack top to bottom.
+Switch pages, find events and create new ones from the page menu at the top left. The phone icon switches to the phone layout: blocks stack top to bottom unless you choose "Customise phone layout" for a section, and the "On phones" settings change text size, alignment, backgrounds and spacing on phones only.
 
 Who can sign in is set in Cloudflare Zero Trust → Access → Applications → *ASOC Website Editor* → policy *ASOC committee*.
 
@@ -45,7 +45,7 @@ Who can sign in is set in Cloudflare Zero Trust → Access → Applications → 
 - **Several posts about one event** (countdowns, reminders) are merged: one event per date. **Recap posts** add their photos to that event's gallery.
 - **Something wrong?** Fix or delete the event at /admin. The Worker never re-imports a post it has already handled.
 - **Posts with no clear date** are skipped and listed under `needsReview` at `https://asoc-instagram-sync.<account>.workers.dev/status?key=<RUN_KEY>`.
-- **To import older posts**, open `/run?key=<RUN_KEY>&since=2025-01-01` until nothing is `deferred`.
+- **To import older posts**, open `/run?key=<RUN_KEY>&since=2024-01-01` until nothing is `deferred`.
 
 Setup: a Meta developer app with the Instagram product (business login) gives `IG_TOKEN`; the Worker also needs `GITHUB_TOKEN` (fine-grained, this repo only, Contents read/write) and `RUN_KEY` as secrets, and the KV namespace in `wrangler.toml`.
 
