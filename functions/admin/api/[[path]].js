@@ -73,8 +73,11 @@ async function verifyAccess(request) {
   if (!payload.exp || payload.exp * 1000 < Date.now()) return null;
   let certs = certsCache.get(payload.iss);
   if (!certs || Date.now() - certs.at > 3600e3) {
-    const r = await fetch(`${payload.iss}/cdn-cgi/access/certs`);
-    certs = { at: Date.now(), keys: (await r.json()).keys || [] };
+    // A sign-in from before a team rename can't be checked any more: treat it as signed out.
+    const r = await fetch(`${payload.iss}/cdn-cgi/access/certs`).catch(() => null);
+    const keys = r && r.ok ? ((await r.json().catch(() => ({}))).keys || []) : [];
+    if (!keys.length) return null;
+    certs = { at: Date.now(), keys };
     certsCache.set(payload.iss, certs);
   }
   const jwk = certs.keys.find((k) => k.kid === header.kid);

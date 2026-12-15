@@ -12,7 +12,17 @@ async function call<T = any>(url: string, init?: RequestInit): Promise<T> {
 		credentials: "same-origin",
 		headers: { accept: "application/vnd.github+json", "content-type": "application/json", ...(init?.headers || {}) },
 	});
-	if (res.status === 401) throw new Error("Your sign-in has expired. Reload the page to sign in again.");
+	if (res.status === 401) {
+		// Sign-in expired (or came from before a settings change): sign out and back in, once.
+		if (!sessionStorage.getItem("asoc-relogin")) {
+			sessionStorage.setItem("asoc-relogin", "1");
+			await fetch("/cdn-cgi/access/logout", { credentials: "include" }).catch(() => {});
+			location.reload();
+			await new Promise(() => {});
+		}
+		throw new Error("Your sign-in has expired. Reload the page to sign in again.");
+	}
+	sessionStorage.removeItem("asoc-relogin");
 	if (!res.ok) {
 		let msg = `${res.status} ${res.statusText}`;
 		const body = await res.text().catch(() => "");
