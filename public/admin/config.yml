@@ -1,0 +1,179 @@
+# ASOC website editor (Sveltia CMS) — https://sveltiacms.app
+# Editors sign in at https://www.anuasoc.com/admin with their GitHub account.
+# Each save is a commit to the repo; Cloudflare Pages rebuilds the site in about a minute.
+
+backend:
+  name: github
+  repo: devkapa/anuasoc-site
+  branch: main
+  base_url: https://CHANGE-ME.workers.dev   # your sveltia-cms-auth Cloudflare Worker URL
+  commit_messages:
+    create: 'Add {{collection}} “{{slug}}”'
+    update: 'Update {{collection}} “{{slug}}”'
+    delete: 'Delete {{collection}} “{{slug}}”'
+    uploadMedia: 'Upload “{{path}}”'
+    deleteMedia: 'Delete “{{path}}”'
+
+site_url: https://www.anuasoc.com
+display_url: https://www.anuasoc.com
+logo:
+  src: /images/site/brandmark.png
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: events
+    label: Events
+    label_singular: Event
+    description: Upcoming events show at the top of the Events page and move to Past events automatically once they finish.
+    folder: src/content/events
+    create: true
+    slug: '{{year}}-{{slug}}'
+    summary: '{{start | date("YYYY-MM-DD")}} — {{title}}'
+    sortable_fields: [start, title]
+    view_groups:
+      - { label: Year, field: start, pattern: '\d{4}' }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: start, label: Starts, widget: datetime, format: 'YYYY-MM-DDTHH:mm', picker_utc: false, hint: Canberra time }
+      - { name: end, label: Ends, widget: datetime, format: 'YYYY-MM-DDTHH:mm', picker_utc: false, required: false }
+      - { name: location, label: Location, widget: string, required: false }
+      - { name: image, label: Poster or main photo, widget: image, required: false, media_folder: /public/images/events, public_folder: /images/events }
+      - { name: gallery, label: Photo gallery, widget: list, required: false, field: { name: photo, label: Photo, widget: image, media_folder: /public/images/events, public_folder: /images/events } }
+      - { name: ticketUrl, label: Ticket or sign-up link (Rubric), widget: string, required: false, hint: Shown as a button while the event is upcoming }
+      - { name: draft, label: Hide from website (draft), widget: boolean, default: false, required: false }
+      - { name: source, label: Source note, widget: hidden }
+      - { name: instagramUrl, label: Instagram post, widget: string, required: false, hint: Filled in automatically for events imported from Instagram }
+      - { name: body, label: Description, widget: markdown }
+
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home page
+        file: src/data/home.json
+        fields:
+          - { name: heroTitle, label: Hero title, widget: string }
+          - { name: heroSubtitle, label: Hero subtitle, widget: string }
+          - { name: intro, label: Intro text, widget: text }
+          - name: features
+            label: Feature sections
+            widget: list
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: title, label: Title, widget: text }
+              - { name: buttonLabel, label: Button label, widget: string }
+              - { name: buttonUrl, label: Button link, widget: string }
+              - { name: image, label: Image, widget: image }
+          - { name: membershipTitle, label: Membership heading, widget: string }
+          - { name: membershipText, label: Membership text, widget: text }
+
+      - name: about
+        label: About page
+        file: src/data/about.json
+        fields:
+          - { name: visionTitle, label: Vision heading, widget: text }
+          - { name: visionText, label: Vision text, widget: text }
+          - { name: whatWeDoTitle, label: '"What we do" heading', widget: string }
+          - { name: whatWeDo, label: '"What we do" paragraphs', widget: list, field: { name: paragraph, label: Paragraph, widget: text } }
+          - { name: whatWeDoImage, label: '"What we do" image', widget: image }
+
+      - name: committee
+        label: Committee
+        file: src/data/committee.json
+        fields:
+          - { name: currentYear, label: Committee year, widget: string }
+          - name: current
+            label: Current committee
+            widget: list
+            summary: '{{role}} — {{name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: linkedin, label: LinkedIn URL, widget: string, required: false }
+              - { name: photo, label: Photo, widget: image, required: false, media_folder: /public/images/committee, public_folder: /images/committee }
+          - name: past
+            label: Past committees
+            widget: list
+            summary: '{{year}}'
+            hint: When a new committee starts, add the outgoing one here (newest first).
+            fields:
+              - { name: year, label: Year, widget: string }
+              - name: members
+                label: Members
+                widget: list
+                summary: '{{role}} — {{name}}'
+                fields:
+                  - { name: role, label: Role, widget: string }
+                  - { name: name, label: Name, widget: string }
+
+      - name: sponsors
+        label: Sponsors
+        file: src/data/sponsors.json
+        fields:
+          - { name: intro, label: Intro, widget: text }
+          - name: tiers
+            label: Tiers
+            widget: list
+            summary: '{{name}}'
+            fields:
+              - { name: name, label: Tier name, widget: string }
+              - { name: image, label: Logo panel image, widget: image, required: false, media_folder: /public/images/sponsors, public_folder: /images/sponsors }
+              - { name: sponsors, label: Sponsor names, widget: list, required: false, hint: Shown as text when there is no logo image }
+          - { name: ctaTitle, label: Call-to-action heading, widget: string }
+          - { name: ctaText, label: Call-to-action text, widget: text }
+
+      - name: publications
+        label: Publications
+        file: src/data/publications.json
+        fields:
+          - { name: intro, label: Intro, widget: text }
+          - name: items
+            label: Publications
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: description, label: Description, widget: text, required: false }
+              - { name: url, label: Link, widget: string }
+              - { name: cover, label: Cover image, widget: image, required: false, media_folder: /public/images/publications, public_folder: /images/publications }
+
+      - name: resources
+        label: Resources
+        file: src/data/resources.json
+        fields:
+          - { name: intro, label: Intro, widget: text }
+          - name: items
+            label: Resources
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: description, label: Description, widget: text, required: false }
+              - { name: url, label: Link, widget: string }
+
+      - name: settings
+        label: Site settings
+        file: src/data/settings.json
+        fields:
+          - { name: siteName, label: Site name, widget: string }
+          - { name: tagline, label: Tagline (search engines and link previews), widget: string }
+          - { name: membershipUrl, label: Membership sign-up link (Rubric), widget: string }
+          - { name: membershipLabel, label: Sign-up button text, widget: string }
+          - { name: generalEmail, label: General email, widget: string }
+          - { name: sponsorshipEmail, label: Sponsorship email, widget: string }
+          - { name: location, label: Location, widget: string }
+          - name: socials
+            label: Social links
+            widget: list
+            summary: '{{name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: url, label: URL, widget: string }
+          - name: nav
+            label: Menu
+            widget: list
+            summary: '{{label}} → {{href}}'
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: href, label: Link, widget: string }

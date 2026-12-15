@@ -1,0 +1,11 @@
+---
+interface Props { title?: string; text?: string; }
+const { title = 'Contact us.', text = 'Feel free to contact us at any time if you have any questions or simply want to reach out!' } = Astro.props;
+---
+<section class="section on-navy center">
+  <div class="wrap narrow">
+    <h2><em>{title}</em></h2>
+    <p style="font-size:15px;margin-bottom:1.8em">{text}</p>
+    <a class="btn btn-pill" href="/contact">Get in Touch</a>
+  </div>
+</section>

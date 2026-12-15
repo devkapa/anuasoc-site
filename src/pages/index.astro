@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBand from '../components/ContactBand.astro';
+import home from '../data/home.json';
+import settings from '../data/settings.json';
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{home.heroTitle}<br />{home.heroSubtitle}</h1>
+    </div>
+  </section>
+
+  <section class="intro" aria-label="About ASOC">
+    <div class="wrap">
+      <p>{home.intro}</p>
+    </div>
+  </section>
+
+  {home.features.map((f, i) => (
+    <section class={`section feature ${i % 2 ? 'on-light flip' : 'on-sage'}`}>
+      <div class="wrap">
+        <div class="text">
+          <p class="eyebrow">{f.eyebrow}</p>
+          <h2>{f.title}</h2>
+          <a class="btn btn-dark" href={f.buttonUrl}>{f.buttonLabel}</a>
+        </div>
+        <img src={f.image} alt="" loading="lazy" />
+      </div>
+    </section>
+  ))}
+
+  <section class="section cta-band">
+    <div class="wrap narrow">
+      <h2>{home.membershipTitle}</h2>
+      <p>{home.membershipText}</p>
+      <a class="btn btn-pill" href={settings.membershipUrl} target="_blank" rel="noopener">{settings.membershipLabel}</a>
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>

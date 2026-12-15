@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import sponsors from '../data/sponsors.json';
+import settings from '../data/settings.json';
+import { hasPublic } from '../lib/util';
+---
+<Base title="Sponsors" description={sponsors.intro}>
+  <section class="page-hero" style="background-image:url('/images/site/page-header-crowd.jpg')">
+    <div><h1>Our <em>sponsors</em>.</h1><p>{sponsors.intro}</p></div>
+  </section>
+  {sponsors.tiers.filter((t) => t.sponsors.length || hasPublic(t.image)).map((t) => (
+    <section class="tier">
+      <div class="wrap">
+        <h2>{t.name}.</h2>
+        {hasPublic(t.image)
+          ? <div class="logos"><img src={t.image} alt={t.sponsors.join(', ') || t.name} loading="lazy" /></div>
+          : <p class="names">{t.sponsors.join(' · ')}</p>}
+      </div>
+    </section>
+  ))}
+  <section class="section on-navy center">
+    <div class="wrap narrow">
+      <h2>{sponsors.ctaTitle}</h2>
+      <p style="font-size:15px;margin-bottom:1.8em">{sponsors.ctaText}</p>
+      <a class="btn btn-pill" href={`mailto:${settings.sponsorshipEmail}`}>{settings.sponsorshipEmail}</a>
+    </div>
+  </section>
+</Base>

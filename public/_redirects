@@ -1,0 +1,8 @@
+# Old Squarespace addresses
+/home            /                                                    301
+/new-page        /                                                    301
+/new-page-1      /publications                                        301
+/flyer           /events                                              301
+/sign-up         https://campus.hellorubric.com/?tab=memberships&s=3422  302
+/cart            /                                                    302
+/join            https://campus.hellorubric.com/?tab=memberships&s=3422  302

@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fmtRange, hasPublic } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events', (e) => !e.data.draft);
+  return events.map((e) => ({ params: { id: e.id }, props: { event: e } }));
+}
+const { event } = Astro.props;
+const { Content } = await render(event);
+const d = event.data;
+const now = new Date(Date.now() + 10 * 3600e3).toISOString().slice(0, 16);
+const upcoming = (d.end || d.start).slice(0, 16) >= now;
+const gallery = d.gallery.filter((g) => hasPublic(g));
+const description = (event.body || '').replace(/[#*_\[\]()>`-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160);
+---
+<Base title={d.title} description={description} image={hasPublic(d.image) ? d.image : undefined}>
+  <section class="section on-navy">
+    <div class="wrap">
+      <a class="back" href="/events">← All events</a>
+      <div class={`event-detail ${hasPublic(d.image) ? '' : 'solo'}`}>
+        {hasPublic(d.image) && <div><img class="poster" src={d.image} alt={`${d.title} poster`} /></div>}
+        <div>
+          {upcoming ? <span class="badge">Upcoming</span> : <span class="badge" style="opacity:.7">Past event</span>}
+          <h1 style="font-size:clamp(2rem,3.6vw,3rem)">{d.title}</h1>
+          <ul class="event-meta">
+            <li>🗓 {fmtRange(d.start, d.end)}</li>
+            {d.location && <li>📍 {d.location}</li>}
+          </ul>
+          {upcoming && d.ticketUrl && <p><a class="btn btn-pill" href={d.ticketUrl} target="_blank" rel="noopener">Get tickets</a></p>}
+          <div class="event-body"><Content /></div>
+          {d.instagramUrl && <p style="margin-top:24px"><a href={d.instagramUrl} target="_blank" rel="noopener">View on Instagram →</a></p>}
+        </div>
+      </div>
+      {gallery.length > 0 && <div class="gallery">{gallery.map((g) => <img src={g} alt="" loading="lazy" />)}</div>}
+    </div>
+  </section>
+</Base>

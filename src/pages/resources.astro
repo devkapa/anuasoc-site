@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import res from '../data/resources.json';
+---
+<Base title="Resources" description={res.intro}>
+  <section class="page-hero" style="background-image:url('/images/site/resources-header.png')">
+    <div><h1>Resources</h1><p>{res.intro}</p></div>
+  </section>
+  <section class="section on-navy">
+    <div class="wrap cards">
+      {res.items.map((r) => (
+        <a class="card" href={r.url} target="_blank" rel="noopener"><h3>{r.title}</h3>{r.description && <p>{r.description}</p>}</a>
+      ))}
+    </div>
+  </section>
+</Base>

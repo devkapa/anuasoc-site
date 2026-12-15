@@ -1,0 +1,30 @@
+# ASOC Instagram → website events sync. Deploy: npx wrangler deploy (from this folder),
+# or connect this repo in Cloudflare → Workers & Pages → Create → Import a repository,
+# with root directory "workers/instagram-sync".
+name = "asoc-instagram-sync"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "CHANGE-ME"   # Cloudflare → Storage & Databases → KV → create "asoc-instagram-sync" and paste its ID
+
+[triggers]
+crons = ["17 */6 * * *"]   # every 6 hours
+
+[vars]
+GITHUB_REPO = "devkapa/anuasoc-site"     # owner/repo of the website
+GITHUB_BRANCH = "main"
+EVENT_HASHTAG = "#asocevent"             # posts with this tag are always treated as events
+BACKFILL_SINCE = "2025-01-01"            # how far back the very first run reads
+MAX_AI_PER_RUN = "30"                    # keeps well inside Workers AI's free daily allowance
+MIN_CONFIDENCE = "0.6"
+
+# Secrets (Cloudflare dashboard → this Worker → Settings → Variables and Secrets → add as "Secret"):
+#   IG_TOKEN      long-lived Instagram token (Meta app → Instagram → API setup → Generate token)
+#   GITHUB_TOKEN  fine-grained GitHub token, this repo only, "Contents: Read and write"
+#   RUN_KEY       any long random string; lets you trigger a run at /run?key=...

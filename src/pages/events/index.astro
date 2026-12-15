@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EventCard from '../../components/EventCard.astro';
+import settings from '../../data/settings.json';
+import { yearOf } from '../../lib/util';
+
+const all = (await getCollection('events', (e) => !e.data.draft))
+  .sort((a, b) => b.data.start.localeCompare(a.data.start));
+// "Upcoming" is decided at build time and re-checked in the browser below,
+// so an event moves to Past even if nobody has published since it ended.
+const now = new Date(Date.now() + 10 * 3600e3).toISOString().slice(0, 16); // Canberra-ish
+const isPast = (e: typeof all[number]) => (e.data.end || e.data.start).slice(0, 16) < now;
+const upcoming = all.filter((e) => !isPast(e)).reverse();
+const past = all.filter(isPast);
+const years = [...new Set(past.map((e) => yearOf(e.data.start)))];
+const instagram = settings.socials.find((s) => s.name === 'Instagram')?.url;
+---
+<Base title="Events" description="Upcoming and past ANU Actuarial Society events.">
+  <section class="page-hero" style="background-image:url('/images/site/page-header-crowd.jpg')">
+    <div><h1>Events<em>.</em></h1><p>Socials, workshops, careers nights and trips — run by students, with our sponsors.</p></div>
+  </section>
+
+  <section class="section on-navy">
+    <div class="wrap">
+      <h2>Upcoming events.</h2>
+      <div class="event-list" id="upcoming">
+        {upcoming.map((e) => <EventCard id={e.id} {...e.data} />)}
+      </div>
+      <div class="empty" id="no-upcoming" hidden={upcoming.length > 0}>
+        Our next events will be announced here soon. Follow us on <a href={instagram} target="_blank" rel="noopener">Instagram</a>
+        and <a href={settings.membershipUrl} target="_blank" rel="noopener">become a member</a> to hear first.
+      </div>
+
+      <h2 style="margin-top:96px">Past events.</h2>
+      <p style="color:var(--muted)">A record of what ASOC has run over the years.</p>
+      {years.map((y) => (
+        <div class="past-year" data-year={y}>
+          <div class="year-heading"><h3>{y}</h3><span>{past.filter((e) => yearOf(e.data.start) === y).length} events</span></div>
+          <div class="event-list">
+            {past.filter((e) => yearOf(e.data.start) === y).map((e) => <EventCard id={e.id} {...e.data} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var now = new Date(Date.now() + 10 * 3600e3).toISOString().slice(0, 16);
+      var up = document.getElementById('upcoming');
+      var moved = 0;
+      [].slice.call(up.querySelectorAll('.event-card')).forEach(function (c) {
+        if (c.dataset.end < now) { c.remove(); moved++; }
+      });
+      if (moved && !up.children.length) document.getElementById('no-upcoming').hidden = false;
+    })();
+  </script>
+</Base>

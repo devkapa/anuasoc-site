@@ -1,0 +1,384 @@
+{
+  "currentYear": "2027",
+  "current": [
+    {
+      "name": "Brian Chen",
+      "role": "President",
+      "linkedin": "https://www.linkedin.com/in/brian-chen2357",
+      "photo": "/images/committee/brian-chen.jpeg"
+    },
+    {
+      "name": "Shubh Srivastava",
+      "role": "Vice President (Corporate Relations)",
+      "linkedin": "",
+      "photo": ""
+    },
+    {
+      "name": "Emma Intrada",
+      "role": "Vice President (Events)",
+      "linkedin": "",
+      "photo": ""
+    },
+    {
+      "name": "Daniel Kan",
+      "role": "Treasurer",
+      "linkedin": "",
+      "photo": ""
+    },
+    {
+      "name": "Dev Kapadia",
+      "role": "Secretary",
+      "linkedin": "https://www.linkedin.com/in/devkapa/",
+      "photo": "/images/committee/dev-kapadia.jpeg"
+    },
+    {
+      "name": "Rosie Do",
+      "role": "Marketing Director",
+      "linkedin": "",
+      "photo": ""
+    },
+    {
+      "name": "Daniel Fan",
+      "role": "Academics Director",
+      "linkedin": "",
+      "photo": ""
+    }
+  ],
+  "past": [
+    {
+      "year": "2026",
+      "members": [
+        {
+          "role": "President",
+          "name": "Kaitlyn Lee"
+        },
+        {
+          "role": "Vice President (Corporate Relations)",
+          "name": "Lance Perera"
+        },
+        {
+          "role": "Vice President (Events)",
+          "name": "Brian Chen"
+        },
+        {
+          "role": "Treasurer",
+          "name": "Mireille Kho"
+        },
+        {
+          "role": "Vice President (Internal Relations)",
+          "name": "Oscar Hu"
+        },
+        {
+          "role": "Marketing Director",
+          "name": "Dev Kapadia"
+        },
+        {
+          "role": "Academics Director",
+          "name": "Kian Cox"
+        }
+      ]
+    },
+    {
+      "year": "2025",
+      "members": [
+        {
+          "role": "President",
+          "name": "Alfred Wang"
+        },
+        {
+          "role": "Vice President (Corporate Relations)",
+          "name": "Andrew Chen"
+        },
+        {
+          "role": "Vice President (Events)",
+          "name": "Kaitlyn Lee"
+        },
+        {
+          "role": "Vice President (Legacy)",
+          "name": "Cynthia He"
+        },
+        {
+          "role": "Treasurer",
+          "name": "Andy Tran"
+        },
+        {
+          "role": "Marketing Director",
+          "name": "Pranavi Korrapati"
+        },
+        {
+          "role": "Secretary",
+          "name": "Aryan Karwa"
+        }
+      ]
+    },
+    {
+      "year": "2024",
+      "members": [
+        {
+          "role": "President",
+          "name": "Khubaib Qureshi"
+        },
+        {
+          "role": "Vice President (Corporate Relations)",
+          "name": "Rahul Yarlagadda"
+        },
+        {
+          "role": "Vice President (Events)",
+          "name": "Cynthia He"
+        },
+        {
+          "role": "Treasurer",
+          "name": "Alfred Wang"
+        },
+        {
+          "role": "Marketing Director",
+          "name": "Richard Tang"
+        },
+        {
+          "role": "Secretary",
+          "name": "Pragya Garag"
+        }
+      ]
+    },
+    {
+      "year": "2023",
+      "members": [
+        {
+          "role": "President",
+          "name": "Jireh Alivio"
+        },
+        {
+          "role": "Vice President (Corporate Relations)",
+          "name": "Shrey Maheshwari"
+        },
+        {
+          "role": "Vice President (Events)",
+          "name": "Gordon Chan/Humpshinie Baskaran"
+        },
+        {
+          "role": "Treasurer",
+          "name": "Khubaib Qureshi"
+        },
+        {
+          "role": "Marketing Director",
+          "name": "Ethan Tay"
+        }
+      ]
+    },
+    {
+      "year": "2022",
+      "members": [
+        {
+          "role": "President",
+          "name": "James Gray"
+        },
+        {
+          "role": "Vice President",
+          "name": "Michael Zhang"
+        },
+        {
+          "role": "Treasurer",
+          "name": "Nagulan Gnanavel"
+        },
+        {
+          "role": "Marketing Director",
+          "name": "Sol Svenson-Little"
+        },
+        {
+          "role": "Events Director",
+          "name": "Neem Pillai"
+        }
+      ]
+    },
+    {
+      "year": "2021",
+      "members": [
+        {
+          "role": "President",
+          "name": "Jason Yang"
+        },
+        {
+          "role": "Vice President",
+          "name": "Diya Shikaram"
+        },
+        {
+          "role": "Treasurer",
+          "name": "Edison Zheng"
+        },
+        {
+          "role": "Marketing Director",
+          "name": "Wesley Yang"
+        },
+        {
+          "role": "Events Director",
+          "name": "Anastassia Storozhev"
+        },
+        {
+          "role": "Corporate Relations Director",
+          "name": "Brandon Skewes"
+        }
+      ]
+    },
+    {
+      "year": "2020",
+      "members": [
+        {
+          "role": "President",
+          "name": "Angela Xiao"
+        },
+        {
+          "role": "Vice President of Administration",
+          "name": "James Laurence"
+        },
+        {
+          "role": "Director of Marketing",
+          "name": "Victor Zhong"
+        },
+        {
+          "role": "Director of Corporate Relations",
+          "name": "Kate Lee"
+        },
+        {
+          "role": "Director of Finance",
+          "name": "Qi Jiang"
+        },
+        {
+          "role": "Director of Events",
+          "name": "Jayden Pham"
+        },
+        {
+          "role": "Director of International Relations",
+          "name": "Kelly Yong"
+        }
+      ]
+    },
+    {
+      "year": "2019",
+      "members": [
+        {
+          "role": "President",
+          "name": "Daniel Lok and Eric Pan"
+        },
+        {
+          "role": "Vice President of Administration",
+          "name": "Eric Pan and Daniel Lok"
+        },
+        {
+          "role": "Director of Marketing",
+          "name": "Marcus Fong"
+        },
+        {
+          "role": "Director of Corporate Relations",
+          "name": "James Lindesay"
+        },
+        {
+          "role": "Director of Finance",
+          "name": "Yuting Wei"
+        },
+        {
+          "role": "Director of Events",
+          "name": "Angela Xiao"
+        },
+        {
+          "role": "Director of International Relations",
+          "name": "Sunny HongYing Sun"
+        }
+      ]
+    },
+    {
+      "year": "2018",
+      "members": [
+        {
+          "role": "President",
+          "name": "Grover Lin"
+        },
+        {
+          "role": "Vice President",
+          "name": "Michelle Hao"
+        },
+        {
+          "role": "Secretary",
+          "name": "Felix Ryan"
+        },
+        {
+          "role": "Treasurer",
+          "name": "Charles Zhang"
+        },
+        {
+          "role": "Director of Corporate Relations",
+          "name": "Edward Tong"
+        },
+        {
+          "role": "Director of Events",
+          "name": "Derek Im"
+        }
+      ]
+    },
+    {
+      "year": "2017",
+      "members": [
+        {
+          "role": "President",
+          "name": "Lumia Ma"
+        },
+        {
+          "role": "Vice President",
+          "name": "Michelle Hao"
+        },
+        {
+          "role": "Secretary",
+          "name": "Adnin Zahid"
+        },
+        {
+          "role": "Treasurer",
+          "name": "Benny Lim"
+        },
+        {
+          "role": "Director of Corporate Relations",
+          "name": "Grover Lin"
+        },
+        {
+          "role": "Director of Events",
+          "name": "Yuwen Gu and Emily Yip"
+        },
+        {
+          "role": "Marketing Director",
+          "name": "Fariha Hoque"
+        }
+      ]
+    },
+    {
+      "year": "2016",
+      "members": [
+        {
+          "role": "President",
+          "name": "Yinli Wang"
+        },
+        {
+          "role": "Vice President",
+          "name": "Xun Chun Tee"
+        },
+        {
+          "role": "Secretary",
+          "name": "Afeeya Akhand"
+        },
+        {
+          "role": "Treasurer",
+          "name": "Holly Li"
+        },
+        {
+          "role": "Director of Corporate Relations",
+          "name": "Shonal Dutt"
+        },
+        {
+          "role": "Director of Events",
+          "name": "Wen Dou"
+        },
+        {
+          "role": "Marketing Director",
+          "name": "Ivy Chik"
+        }
+      ]
+    }
+  ]
+}

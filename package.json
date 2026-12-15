@@ -1,0 +1,14 @@
+{
+  "name": "anuasoc-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/copy-cms.mjs && astro dev",
+    "build": "node scripts/copy-cms.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@sveltia/cms": "^5.8.0",
+    "astro": "^5.0.0"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "intro": "Thank you to the organisations that support ASOC and our members.",
+  "tiers": [
+    {
+      "name": "Gold Sponsors",
+      "image": "/images/sponsors/gold.jpg",
+      "sponsors": [
+        "Taylor Fry",
+        "Finity",
+        "Jane Street",
+        "Quantium",
+        "Actuaries Institute",
+        "SKL Actuarial",
+        "Optiver"
+      ]
+    },
+    {
+      "name": "Silver Sponsors",
+      "image": "/images/sponsors/silver.jpg",
+      "sponsors": [
+        "EY",
+        "Dynamo",
+        "KPMG",
+        "Ember Advisors",
+        "Oliver Wyman"
+      ]
+    },
+    {
+      "name": "Bronze Sponsors",
+      "image": "/images/sponsors/bronze.jpg",
+      "sponsors": [
+        "Pacific Life Re",
+        "AIA",
+        "Flow Traders",
+        "NDIS",
+        "Mercer"
+      ]
+    }
+  ],
+  "ctaTitle": "Partner with ASOC.",
+  "ctaText": "Interested in sponsoring the ANU Actuarial Society? Get in touch with our Corporate Relations team."
+}
