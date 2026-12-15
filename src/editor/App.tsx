@@ -147,7 +147,6 @@ type Status = { tone: "busy" | "ok" | "error"; text: ReactNode } | null;
 function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs: Docs; branch: string; user: string; onOpen: (o: Open) => void; reload: () => Promise<Docs> }) {
 	const [doc, setDoc] = useState<any>(open.doc);
 	const docRef = useRef(doc);
-	docRef.current = doc;
 	const [past, setPast] = useState<any[]>([]);
 	const [future, setFuture] = useState<any[]>([]);
 	const [saved, setSaved] = useState(open.isNew ? "" : stringify(open.doc));
@@ -163,11 +162,18 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 	const onPicked = useRef<((p: string) => void) | null>(null);
 
 	/* history */
-	const live = useCallback((fn: (d: any) => any) => setDoc((d: any) => fn(d)), []);
+	// docRef is updated straight away (not on the next render), so a fast drag that ends
+	// before React re-renders is still recorded as an undo step.
+	const live = useCallback((fn: (d: any) => any) => {
+		const next = fn(docRef.current);
+		docRef.current = next;
+		setDoc(next);
+	}, []);
 	const change = useCallback((fn: (d: any) => any) => {
 		const before = docRef.current;
 		const after = fn(before);
 		if (after === before) return;
+		docRef.current = after;
 		setPast((p) => [...p.slice(-80), before]);
 		setFuture([]);
 		setDoc(after);
@@ -185,7 +191,9 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 		setPast((p) => {
 			if (!p.length) return p;
 			const prev = p[p.length - 1];
-			setFuture((f) => [docRef.current, ...f]);
+			const cur = docRef.current;
+			setFuture((f) => [cur, ...f]);
+			docRef.current = prev;
 			setDoc(prev);
 			return p.slice(0, -1);
 		});
@@ -195,7 +203,9 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 		setFuture((f) => {
 			if (!f.length) return f;
 			const next = f[0];
-			setPast((p) => [...p, docRef.current]);
+			const cur = docRef.current;
+			setPast((p) => [...p, cur]);
+			docRef.current = next;
 			setDoc(next);
 			return f.slice(1);
 		});

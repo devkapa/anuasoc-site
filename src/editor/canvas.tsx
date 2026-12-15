@@ -151,6 +151,7 @@ export function PageCanvas({ doc, meta, api }: { doc: PageDoc; meta: Metadata; a
 		let moved = false;
 		let finish: (() => void) | null = null;
 		let cur = { sid: s.id, x: b.x, y: b.y, w: b.w, h: b.h };
+		const startRows = Math.max(0, ...s.blocks.filter((o) => o.id !== b.id).map((o) => o.y + o.h), b.y);
 
 		const onMove = (ev: PointerEvent) => {
 			const dx = ev.clientX - start.x;
@@ -170,7 +171,7 @@ export function PageCanvas({ doc, meta, api }: { doc: PageDoc; meta: Metadata; a
 				const x = Math.max(0, Math.min(COLS - b.w, nearest(m.xs, left)));
 				// A block can sit a little below the others; drag further and it moves into the next section.
 				const others = docRef.current.sections.find((z) => z.id === sid)?.blocks.filter((o) => o.id !== b.id) ?? [];
-				const floor = others.length ? Math.max(...others.map((o) => o.y + o.h)) + 6 : 0;
+				const floor = Math.max(sid === s.id ? startRows : 0, others.length ? Math.max(...others.map((o) => o.y + o.h)) : 0) + 6;
 				const y = Math.max(0, Math.min(floor, rowLine(m, top)));
 				if (sid !== cur.sid || x !== cur.x || y !== cur.y) {
 					cur = { ...cur, sid, x, y };
