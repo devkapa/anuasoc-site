@@ -275,14 +275,15 @@ async function loadEventIndex(env) {
   return index;
 }
 
-/** An event a day or two away whose address shares a distinctive word with this title (e.g. a two-night event). */
+/** An event up to three weeks away whose address shares a distinctive word with this title (a recap, or a multi-day trip). */
 function nearbyEvent(index, date, title) {
-  const STOP = new Set(['asoc', 'anu', 'the', 'and', 'with', 'night', 'event', 'events', 'session', 'evening', 'evenings', 'day', 'annual', '2024', '2025', '2026', '2027']);
+  const STOP = new Set(['asoc', 'anu', 'the', 'and', 'with', 'trip', 'party', 'workshop', 'social', 'networking', 'night', 'event', 'events', 'session', 'evening', 'evenings', 'day', 'annual', '2024', '2025', '2026', '2027']);
   const words = (t) => new Set(String(t).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !STOP.has(w)));
   const mine = words(title);
   const base = Date.parse(date);
   for (const [d, ev] of index) {
-    if (Math.abs(Date.parse(d) - base) > 2 * 864e5) continue;
+    // Recaps and reels often go up a week or two after the event: look up to three weeks back.
+    if (Math.abs(Date.parse(d) - base) > 21 * 864e5) continue;
     const theirs = words(ev.path.split('/').pop().replace(/\.json$/, ''));
     if ([...mine].some((w) => theirs.has(w) || theirs.has(w.replace(/s$/, '')) || theirs.has(w + 's'))) return ev;
   }
@@ -323,6 +324,7 @@ async function upsertEvent(env, index, post, info, dry) {
     return { action: 'updated', path: existing.path };
   }
 
+  info.title = String(info.title).replace(/\bAsoc\b/g, 'ASOC').replace(/\bAnu\b/g, 'ANU');
   const slug = `${date}-${slugify(info.title)}`.slice(0, 80);
   const image = imgs[0] ? await putImage(env, `${slug}.jpg`, imgs[0], dry) : '';
   const gallery = [];
