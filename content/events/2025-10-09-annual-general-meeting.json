@@ -7,7 +7,20 @@
     "image": "/images/events/2025-10-09-annual-general-meeting.jpg",
     "ticketUrl": "",
     "instagramUrl": "https://www.instagram.com/p/DOW3OZ1Aarq/",
-    "gallery": [],
+    "gallery": [
+      {
+        "image": "/images/events/2025-10-09-annual-general-meeting-recap-486357-1.jpg"
+      },
+      {
+        "image": "/images/events/2025-10-09-annual-general-meeting-recap-486357-2.jpg"
+      },
+      {
+        "image": "/images/events/2025-10-09-annual-general-meeting-recap-486357-3.jpg"
+      },
+      {
+        "image": "/images/events/2025-10-09-annual-general-meeting-recap-486357-4.jpg"
+      }
+    ],
     "draft": "no",
     "source": "Instagram (auto-imported)"
   },
