@@ -18,7 +18,11 @@
       "type": "Text",
       "props": {
         "id": "Text-1",
-        "body": "<p>Curious about how consultants tackle real-world client problems?</p>\n<p>Join us for our Case Study Workshop featuring representatives from EY and Taylor Fry! Learn the skills needed to approach case studies, work in small teams on a real-world-style case, and hear directly from industry professionals about how they would solve it in practice.</p>\n<p>📅 Monday, 26 October | 3–5 PM<br>📍 Allan Barton Forum<br>🍕 Food provided!</p>"
+        "body": "<p>Curious about how consultants tackle real-world client problems?</p>\n<p>Join us for our Case Study Workshop featuring representatives from EY and Taylor Fry! Learn the skills needed to approach case studies, work in small teams on a real-world-style case, and hear directly from industry professionals about how they would solve it in practice.</p>\n<p>📅 Monday, 26 October | 3–5 PM<br>📍 Allan Barton Forum<br>🍕 Food provided!</p>",
+        "size": "normal",
+        "align": "inherit",
+        "tone": "auto",
+        "width": "full"
       }
     }
   ]

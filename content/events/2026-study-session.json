@@ -18,7 +18,11 @@
       "type": "Text",
       "props": {
         "id": "Text-1",
-        "body": "<p>📚 Need to lock in and get some study done before final exams? Join us for the ASOC Study Session on Thursday of Week 12!</p>\n<p>We’ll have delicious food provided!</p>\n<p>All you need to bring is your laptop and notes.</p>\n<p>📍 Where: Science Teaching Building, Lecture Theatre S1 (3.02)<br>⏰ When: Thursday of Week 12 | 6:00-9:00pm</p>\n<p>Bring your study materials, grab some food, and let’s get productive together! 💪📖</p>"
+        "body": "<p>📚 Need to lock in and get some study done before final exams? Join us for the ASOC Study Session on Thursday of Week 12!</p>\n<p>We’ll have delicious food provided!</p>\n<p>All you need to bring is your laptop and notes.</p>\n<p>📍 Where: Science Teaching Building, Lecture Theatre S1 (3.02)<br>⏰ When: Thursday of Week 12 | 6:00-9:00pm</p>\n<p>Bring your study materials, grab some food, and let’s get productive together! 💪📖</p>",
+        "size": "normal",
+        "align": "inherit",
+        "tone": "auto",
+        "width": "full"
       }
     }
   ]

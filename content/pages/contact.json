@@ -7,43 +7,130 @@
   },
   "content": [
     {
-      "type": "PageHero",
+      "type": "Section",
       "props": {
-        "id": "PageHero-22",
-        "title": "Contact _us_.",
-        "subtitle": "",
-        "image": "/images/site/page-header-crowd.jpg"
-      }
-    },
-    {
-      "type": "ContactForm",
-      "props": {
-        "id": "ContactForm-23"
-      }
-    },
-    {
-      "type": "InfoList",
-      "props": {
-        "id": "InfoList-24",
-        "title": "Feel free to contact us at any time if you have any questions or simply want to reach out!",
-        "items": [
+        "id": "Section-2",
+        "background": "photo",
+        "image": "/images/site/page-header-crowd.jpg",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "normal",
+        "align": "center",
+        "spaceTop": "small",
+        "spaceBottom": "small",
+        "height": "short",
+        "col1": [
           {
-            "title": "Location",
-            "body": "<p>The Australian National University, Canberra, Acton, ACT, 2601.</p>",
-            "open": "yes"
-          },
-          {
-            "title": "General Inquiries",
-            "body": "<p>If you have any questions or want to reach out, feel free to contact us by the email below.<br><a href=\"mailto:asoc@anu.edu.au\">asoc@anu.edu.au</a></p>",
-            "open": "no"
-          },
-          {
-            "title": "Sponsorship Inquiries",
-            "body": "<p>If you have any questions about our available sponsorship packages or are interested in becoming a sponsor, feel free to contact us!<br><a href=\"mailto:corporaterelations.anuasoc@gmail.com\">corporaterelations.anuasoc@gmail.com</a></p>",
-            "open": "no"
+            "type": "Heading",
+            "props": {
+              "id": "Heading-1",
+              "text": "<p>Contact <em>us</em>.</p>",
+              "size": "title",
+              "level": "h1",
+              "align": "inherit",
+              "tone": "auto"
+            }
           }
-        ]
+        ],
+        "col2": [],
+        "col3": []
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "Section-4",
+        "background": "navy",
+        "image": "",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "normal",
+        "align": "left",
+        "spaceTop": "normal",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
+          {
+            "type": "ContactForm",
+            "props": {
+              "id": "ContactForm-3",
+              "email": ""
+            }
+          }
+        ],
+        "col2": [],
+        "col3": []
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "Section-9",
+        "background": "navy",
+        "image": "",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "normal",
+        "align": "left",
+        "spaceTop": "none",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-5",
+              "text": "<p>Feel free to contact us at any time if you have any questions or simply want to reach out!</p>",
+              "size": "large",
+              "level": "h2",
+              "align": "inherit",
+              "tone": "auto"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-6",
+              "title": "Location",
+              "body": "<p>The Australian National University, Canberra, Acton, ACT, 2601.</p>",
+              "open": "yes",
+              "columns": "1"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-7",
+              "title": "General Inquiries",
+              "body": "<p>If you have any questions or want to reach out, feel free to contact us by the email below.<br><a href=\"mailto:asoc@anu.edu.au\">asoc@anu.edu.au</a></p>",
+              "open": "no",
+              "columns": "1"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-8",
+              "title": "Sponsorship Inquiries",
+              "body": "<p>If you have any questions about our available sponsorship packages or are interested in becoming a sponsor, feel free to contact us!<br><a href=\"mailto:corporaterelations.anuasoc@gmail.com\">corporaterelations.anuasoc@gmail.com</a></p>",
+              "open": "no",
+              "columns": "1"
+            }
+          }
+        ],
+        "col2": [],
+        "col3": []
       }
     }
-  ]
+  ],
+  "zones": {}
 }

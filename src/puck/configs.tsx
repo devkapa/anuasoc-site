@@ -1,31 +1,13 @@
-import type { ComponentConfig, Config, Data } from "@puckeditor/core";
+import type { Config, Data } from "@puckeditor/core";
 import * as B from "./blocks";
 import { endKey, fmtRange, nowKey } from "./dates";
-import { dateTimeField, imageField, rich } from "./fields";
-import { Chrome, html, imgSrc, type Metadata, type SiteProps } from "./shared";
+import { dateTimeField, imageField } from "./fields";
+import { Chrome, imgSrc, type Metadata, type SiteProps } from "./shared";
 
 type Ctx = { puck: { metadata: Metadata } };
 const metaOf = (p: unknown) => (p as Ctx).puck.metadata;
 
-const blocks = {
-	HomeHero: B.HomeHero,
-	PageHero: B.PageHero,
-	Intro: B.Intro,
-	Feature: B.Feature,
-	TextImage: B.TextImage,
-	TextSection: B.TextSection,
-	ImageSection: B.ImageSection,
-	Vision: B.Vision,
-	CallToAction: B.CallToAction,
-	ContactBand: B.ContactBand,
-	Committee: B.Committee,
-	PastCommittees: B.PastCommittees,
-	SponsorTiers: B.SponsorTiers,
-	EventsList: B.EventsList,
-	LinkCards: B.LinkCards,
-	InfoList: B.InfoList,
-	ContactForm: B.ContactForm,
-};
+const pageBlocks = { ...B.sections, ...B.elements, ...B.society };
 
 /* ---------- Pages ---------- */
 
@@ -33,19 +15,18 @@ export type PageRoot = { title: string; description: string };
 
 export const pageConfig: Config<any, PageRoot> = {
 	categories: {
-		headers: { title: "Headers", components: ["HomeHero", "PageHero"] },
-		content: { title: "Text & images", components: ["Intro", "TextSection", "TextImage", "Feature", "ImageSection", "Vision", "InfoList"] },
-		actions: { title: "Calls to action", components: ["CallToAction", "ContactBand", "LinkCards", "ContactForm"] },
-		society: { title: "Society", components: ["Committee", "PastCommittees", "SponsorTiers", "EventsList"] },
+		sections: { title: "Sections", components: Object.keys(B.sections) },
+		elements: { title: "Text & media", components: Object.keys(B.elements) },
+		society: { title: "Society", components: Object.keys(B.society) },
 	},
-	components: blocks as any,
+	components: pageBlocks as any,
 	root: {
 		label: "Page settings",
 		fields: {
 			title: { type: "text", label: "Browser tab title" },
 			description: { type: "textarea", label: "Search engine description" },
 		},
-		render: (props) => <Chrome meta={metaOf(props)}>{props.children}</Chrome>,
+		render: (props: any) => <Chrome meta={metaOf(props)}>{props.children}</Chrome>,
 	},
 };
 
@@ -64,35 +45,8 @@ export type EventRoot = {
 	source?: string;
 };
 
-const Text: ComponentConfig<{ body: string }> = {
-	label: "Text",
-	fields: { body: rich("Text") },
-	defaultProps: { body: "<p>Describe the event here.</p>" },
-	render: ({ body }) => <div {...html(body)} />,
-};
-
-const Picture: ComponentConfig<{ image: string; alt: string }> = {
-	label: "Image",
-	fields: { image: imageField("Image"), alt: { type: "text", label: "Image description" } },
-	defaultProps: { image: "", alt: "" },
-	render: ({ image, alt }) => (image ? <p><img src={imgSrc(image)} alt={alt} style={{ maxWidth: "100%", borderRadius: 12 }} /></p> : <p>Choose an image in the panel on the right.</p>),
-};
-
-const Button: ComponentConfig<{ label: string; url: string }> = {
-	label: "Button",
-	fields: { label: { type: "text", label: "Label", contentEditable: true }, url: { type: "text", label: "Link" } },
-	defaultProps: { label: "Find out more", url: "" },
-	render: ({ label, url }) => (
-		<p>
-			<a className="btn btn-pill" href={url} target="_blank" rel="noopener">
-				{label}
-			</a>
-		</p>
-	),
-};
-
 export const eventConfig: Config<any, EventRoot> = {
-	components: { Text, Picture, Button } as any,
+	components: B.elements as any,
 	root: {
 		label: "Event details",
 		fields: {
@@ -106,7 +60,7 @@ export const eventConfig: Config<any, EventRoot> = {
 			gallery: {
 				type: "array",
 				label: "Photo gallery",
-				getItemSummary: (_g, i) => `Photo ${(i ?? 0) + 1}`,
+				getItemSummary: (_g: any, i?: number) => `Photo ${(i ?? 0) + 1}`,
 				defaultItemProps: { image: "" },
 				arrayFields: { image: imageField("Photo") },
 			},
@@ -130,13 +84,13 @@ export const eventConfig: Config<any, EventRoot> = {
 			gallery: [],
 			draft: "no",
 		},
-		render: (props) => {
+		render: (props: any) => {
 			const { title, start, end, location, image, ticketUrl, instagramUrl, gallery, children } = props;
 			const meta = metaOf(props);
 			const upcoming = start ? endKey(start, end) >= nowKey() : true;
 			return (
 				<Chrome meta={meta}>
-					<section className="section on-navy">
+					<section className="sec on-navy">
 						<div className="wrap">
 							<a className="back" href="/events">
 								← All events
@@ -173,7 +127,7 @@ export const eventConfig: Config<any, EventRoot> = {
 							</div>
 							{gallery?.length > 0 && (
 								<div className="gallery">
-									{gallery.filter((g) => g.image).map((g, i) => (
+									{gallery.filter((g: any) => g.image).map((g: any, i: number) => (
 										<img key={i} src={imgSrc(g.image)} alt="" loading="lazy" />
 									))}
 								</div>
@@ -215,7 +169,7 @@ export const siteConfig: Config<{}, SiteProps> = {
 				arrayFields: { name: { type: "text", label: "Name" }, url: { type: "text", label: "Link" } },
 			},
 		},
-		render: (props) => {
+		render: (props: any) => {
 			const meta = metaOf(props);
 			const site = { ...meta.site, ...(props as unknown as SiteProps) };
 			return (

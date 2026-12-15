@@ -18,7 +18,11 @@
       "type": "Text",
       "props": {
         "id": "Text-1",
-        "body": "<p>Join us for some fun in the sun at Fellows Oval. Touch footy and a BBQ await on Monday, May 6th, from 12pm to 2pm. Don’t miss out!</p>"
+        "body": "<p>Join us for some fun in the sun at Fellows Oval. Touch footy and a BBQ await on Monday, May 6th, from 12pm to 2pm. Don’t miss out!</p>",
+        "size": "normal",
+        "align": "inherit",
+        "tone": "auto",
+        "width": "full"
       }
     }
   ]

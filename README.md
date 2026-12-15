@@ -15,20 +15,20 @@ Events move from "Upcoming" to "Past events" on their own once their end time pa
 
 ## For committee members
 
-1. Go to **anuasoc.com** and click **Committee login** at the bottom of any page.
-2. Sign in with your society Google account (or get a code by email).
-3. Pick a page or event. You'll see the real page: click text to change it, drag sections to move them, drag new sections in from the left, and use the panel on the right for links, images and settings.
-4. Press **Publish**. The live site updates about a minute later.
+1. On any page of anuasoc.com, click **Committee login** at the bottom and sign in with your society Google account (or an emailed code). That page opens in the editor.
+2. Click text to type over it (Enter for a new paragraph, Shift+Enter for a line break; select text for bold, italic and links). Drag any heading, paragraph, button, image or whole section to move it. Drag new ones in from the left. Click anything to see its options on the right; the image icon above a selected image replaces it.
+3. Press **Publish**. The live site updates about a minute later.
 
-To add an event: **+ New event**, give it a name and start time, then add the poster, location and description. A "Get tickets" button shows while the event is upcoming if you add a ticket link.
+Switch pages, find events and create new ones from the page menu at the top left.
 
-At handover each year: open **About**, click the committee, add the outgoing committee to **Past committees**, then update **Members** and the title.
+At handover each year: on **About**, edit or drag the committee member cards, and add the outgoing committee as a new expandable item under Past committees.
 
 Who can sign in is set in Cloudflare Zero Trust → Access → Applications → *ASOC Website Editor* → policy *ASOC committee*.
 
 ## How it fits together
 
-- **Visitors** get plain static HTML. `src/puck/PageRender.tsx` renders each JSON document at build time with the blocks in `src/puck/blocks.tsx`; no JavaScript is sent apart from the menu button and the events-date check.
+- **Pages are sections containing elements.** A Section block (background, columns, spacing) holds Heading, Text, Button, Image, Space and Expandable item blocks, plus society blocks (committee grid, link cards, events list, contact form). All are in `src/puck/blocks.tsx`.
+- **Visitors** get plain static HTML. `src/puck/PageRender.tsx` renders each JSON document at build time with those same blocks; no JavaScript is sent apart from the menu button and the events-date check.
 - **The editor** (`src/pages/admin/index.astro` → `src/puck/admin/Admin.tsx`) shows the same blocks live inside Puck, so what you edit is what goes live. Block and field definitions are in `src/puck/configs.tsx`.
 - **Sign-in** is Cloudflare Access on `www.anuasoc.com/admin` (Google or emailed code, allowed emails only).
 - **Saving** goes through `functions/admin/api/[[path]].js`, a Pages Function that checks the Access sign-in and forwards to GitHub with a repo-only token (Pages secret `CMS_GITHUB_TOKEN`). Committee members never need a GitHub account. Each Publish is one commit, tagged with the editor's email.

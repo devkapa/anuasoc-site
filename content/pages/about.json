@@ -7,135 +7,423 @@
   },
   "content": [
     {
-      "type": "Vision",
+      "type": "Section",
       "props": {
-        "id": "Vision-7",
-        "title": "Our vision is to support the social and professional growth of actuarial students at the ANU.",
-        "text": "With continual support from our sponsors, ASOC aims to actively facilitate social interaction within the actuarial cohort and promote career awareness. Since our initial establishment in 2016, ASOC has gathered a strong membership of 500+ and has rapidly grown to be one of Canberra’s largest student societies."
-      }
-    },
-    {
-      "type": "TextImage",
-      "props": {
-        "id": "TextImage-8",
-        "body": "<h2>What we do.</h2><p>ASOC frequently organises social events, connecting actuarial students of all backgrounds and ages. Highlights include the annual ball, welcome parties and games nights. These events allow students to have fun and be more involved and engaged in the actuarial community.</p><p>With our array of events hosted throughout the year, students have the opportunity to gain further insight into the industry and network with experienced professionals during our office visits, the annual Actuarial Trip to firms in Sydney, workshops, and the annual careers fair.</p><p>ASOC acts as an excellent medium in providing students with the latest news and opportunities in the Actuarial, Finance and Data Science industries. Frequently highlighting graduate, internship and cadetship opportunities throughout the year, ASOC allows actuarial students to thrive and reach for their career aspirations.</p>",
-        "image": "/images/site/about-what-we-do.jpeg",
-        "alt": "ASOC members at an event"
-      }
-    },
-    {
-      "type": "Committee",
-      "props": {
-        "id": "Committee-9",
-        "title": "Meet the 2027 Committee.",
-        "members": [
+        "id": "Section-3",
+        "background": "navy",
+        "image": "",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "narrow",
+        "align": "left",
+        "spaceTop": "large",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
           {
-            "name": "Brian Chen",
-            "role": "President",
-            "photo": "/images/committee/brian-chen.jpeg",
-            "linkedin": "https://www.linkedin.com/in/brian-chen2357"
+            "type": "Heading",
+            "props": {
+              "id": "Heading-1",
+              "text": "<p>Our vision is to support the social and professional growth of actuarial students at the ANU.</p>",
+              "size": "medium",
+              "level": "h2",
+              "align": "inherit",
+              "tone": "auto"
+            }
           },
           {
-            "name": "Shubh Srivastava",
-            "role": "Vice President (Corporate Relations)",
-            "photo": "",
-            "linkedin": ""
-          },
-          {
-            "name": "Emma Intrada",
-            "role": "Vice President (Events)",
-            "photo": "",
-            "linkedin": ""
-          },
-          {
-            "name": "Daniel Kan",
-            "role": "Treasurer",
-            "photo": "",
-            "linkedin": ""
-          },
-          {
-            "name": "Dev Kapadia",
-            "role": "Secretary",
-            "photo": "/images/committee/dev-kapadia.jpeg",
-            "linkedin": "https://www.linkedin.com/in/devkapa/"
-          },
-          {
-            "name": "Rosie Do",
-            "role": "Marketing Director",
-            "photo": "",
-            "linkedin": ""
-          },
-          {
-            "name": "Daniel Fan",
-            "role": "Academics Director",
-            "photo": "",
-            "linkedin": ""
+            "type": "Text",
+            "props": {
+              "id": "Text-2",
+              "body": "<p>With continual support from our sponsors, ASOC aims to actively facilitate social interaction within the actuarial cohort and promote career awareness. Since our initial establishment in 2016, ASOC has gathered a strong membership of 500+ and has rapidly grown to be one of Canberra’s largest student societies.</p>",
+              "size": "normal",
+              "align": "inherit",
+              "tone": "auto",
+              "width": "full"
+            }
           }
-        ]
+        ],
+        "col2": [],
+        "col3": []
       }
     },
     {
-      "type": "PastCommittees",
+      "type": "Section",
       "props": {
-        "id": "PastCommittees-10",
-        "title": "Past committees.",
-        "years": [
+        "id": "Section-7",
+        "background": "navy",
+        "image": "",
+        "overlay": "light",
+        "columns": "2",
+        "split": "wide-left",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "normal",
+        "align": "left",
+        "spaceTop": "none",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
           {
-            "year": "2026",
-            "members": "President – Kaitlyn Lee\nVice President (Corporate Relations) – Lance Perera\nVice President (Events) – Brian Chen\nTreasurer – Mireille Kho\nVice President (Internal Relations) – Oscar Hu\nMarketing Director – Dev Kapadia\nAcademics Director – Kian Cox"
+            "type": "Heading",
+            "props": {
+              "id": "Heading-4",
+              "text": "<p>What we do.</p>",
+              "size": "large",
+              "level": "h2",
+              "align": "inherit",
+              "tone": "auto"
+            }
           },
           {
-            "year": "2025",
-            "members": "President – Alfred Wang\nVice President (Corporate Relations) – Andrew Chen\nVice President (Events) – Kaitlyn Lee\nVice President (Legacy) – Cynthia He\nTreasurer – Andy Tran\nMarketing Director – Pranavi Korrapati\nSecretary – Aryan Karwa"
-          },
-          {
-            "year": "2024",
-            "members": "President – Khubaib Qureshi\nVice President (Corporate Relations) – Rahul Yarlagadda\nVice President (Events) – Cynthia He\nTreasurer – Alfred Wang\nMarketing Director – Richard Tang\nSecretary – Pragya Garag"
-          },
-          {
-            "year": "2023",
-            "members": "President – Jireh Alivio\nVice President (Corporate Relations) – Shrey Maheshwari\nVice President (Events) – Gordon Chan/Humpshinie Baskaran\nTreasurer – Khubaib Qureshi\nMarketing Director – Ethan Tay"
-          },
-          {
-            "year": "2022",
-            "members": "President – James Gray\nVice President – Michael Zhang\nTreasurer – Nagulan Gnanavel\nMarketing Director – Sol Svenson-Little\nEvents Director – Neem Pillai"
-          },
-          {
-            "year": "2021",
-            "members": "President – Jason Yang\nVice President – Diya Shikaram\nTreasurer – Edison Zheng\nMarketing Director – Wesley Yang\nEvents Director – Anastassia Storozhev\nCorporate Relations Director – Brandon Skewes"
-          },
-          {
-            "year": "2020",
-            "members": "President – Angela Xiao\nVice President of Administration – James Laurence\nDirector of Marketing – Victor Zhong\nDirector of Corporate Relations – Kate Lee\nDirector of Finance – Qi Jiang\nDirector of Events – Jayden Pham\nDirector of International Relations – Kelly Yong"
-          },
-          {
-            "year": "2019",
-            "members": "President – Daniel Lok and Eric Pan\nVice President of Administration – Eric Pan and Daniel Lok\nDirector of Marketing – Marcus Fong\nDirector of Corporate Relations – James Lindesay\nDirector of Finance – Yuting Wei\nDirector of Events – Angela Xiao\nDirector of International Relations – Sunny HongYing Sun"
-          },
-          {
-            "year": "2018",
-            "members": "President – Grover Lin\nVice President – Michelle Hao\nSecretary – Felix Ryan\nTreasurer – Charles Zhang\nDirector of Corporate Relations – Edward Tong\nDirector of Events – Derek Im"
-          },
-          {
-            "year": "2017",
-            "members": "President – Lumia Ma\nVice President – Michelle Hao\nSecretary – Adnin Zahid\nTreasurer – Benny Lim\nDirector of Corporate Relations – Grover Lin\nDirector of Events – Yuwen Gu and Emily Yip\nMarketing Director – Fariha Hoque"
-          },
-          {
-            "year": "2016",
-            "members": "President – Yinli Wang\nVice President – Xun Chun Tee\nSecretary – Afeeya Akhand\nTreasurer – Holly Li\nDirector of Corporate Relations – Shonal Dutt\nDirector of Events – Wen Dou\nMarketing Director – Ivy Chik"
+            "type": "Text",
+            "props": {
+              "id": "Text-5",
+              "body": "<p>ASOC frequently organises social events, connecting actuarial students of all backgrounds and ages. Highlights include the annual ball, welcome parties and games nights. These events allow students to have fun and be more involved and engaged in the actuarial community.</p><p>With our array of events hosted throughout the year, students have the opportunity to gain further insight into the industry and network with experienced professionals during our office visits, the annual Actuarial Trip to firms in Sydney, workshops, and the annual careers fair.</p><p>ASOC acts as an excellent medium in providing students with the latest news and opportunities in the Actuarial, Finance and Data Science industries. Frequently highlighting graduate, internship and cadetship opportunities throughout the year, ASOC allows actuarial students to thrive and reach for their career aspirations.</p>",
+              "size": "normal",
+              "align": "inherit",
+              "tone": "auto",
+              "width": "full"
+            }
           }
-        ]
+        ],
+        "col2": [
+          {
+            "type": "Image",
+            "props": {
+              "id": "Image-6",
+              "image": "/images/site/about-what-we-do.jpeg",
+              "alt": "ASOC members at an event",
+              "ratio": "portrait",
+              "shape": "slant",
+              "size": "full",
+              "frame": "no",
+              "link": "",
+              "caption": ""
+            }
+          }
+        ],
+        "col3": []
       }
     },
     {
-      "type": "ContactBand",
+      "type": "Section",
       "props": {
-        "id": "ContactBand-11",
-        "title": "Contact us.",
-        "text": "Feel free to contact us at any time if you have any questions or simply want to reach out!",
-        "buttonLabel": "Get in Touch",
-        "buttonUrl": "/contact"
+        "id": "Section-17",
+        "background": "light",
+        "image": "",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "normal",
+        "align": "left",
+        "spaceTop": "normal",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-15",
+              "text": "<p>Meet the 2027 Committee.</p>",
+              "size": "large",
+              "level": "h2",
+              "align": "center",
+              "tone": "auto"
+            }
+          },
+          {
+            "type": "CommitteeGrid",
+            "props": {
+              "id": "CommitteeGrid-16",
+              "members": [
+                {
+                  "type": "Member",
+                  "props": {
+                    "id": "Member-8",
+                    "photo": "/images/committee/brian-chen.jpeg",
+                    "name": "Brian Chen",
+                    "role": "President",
+                    "linkedin": "https://www.linkedin.com/in/brian-chen2357"
+                  }
+                },
+                {
+                  "type": "Member",
+                  "props": {
+                    "id": "Member-9",
+                    "photo": "",
+                    "name": "Shubh Srivastava",
+                    "role": "Vice President (Corporate Relations)",
+                    "linkedin": ""
+                  }
+                },
+                {
+                  "type": "Member",
+                  "props": {
+                    "id": "Member-10",
+                    "photo": "",
+                    "name": "Emma Intrada",
+                    "role": "Vice President (Events)",
+                    "linkedin": ""
+                  }
+                },
+                {
+                  "type": "Member",
+                  "props": {
+                    "id": "Member-11",
+                    "photo": "",
+                    "name": "Daniel Kan",
+                    "role": "Treasurer",
+                    "linkedin": ""
+                  }
+                },
+                {
+                  "type": "Member",
+                  "props": {
+                    "id": "Member-12",
+                    "photo": "/images/committee/dev-kapadia.jpeg",
+                    "name": "Dev Kapadia",
+                    "role": "Secretary",
+                    "linkedin": "https://www.linkedin.com/in/devkapa/"
+                  }
+                },
+                {
+                  "type": "Member",
+                  "props": {
+                    "id": "Member-13",
+                    "photo": "",
+                    "name": "Rosie Do",
+                    "role": "Marketing Director",
+                    "linkedin": ""
+                  }
+                },
+                {
+                  "type": "Member",
+                  "props": {
+                    "id": "Member-14",
+                    "photo": "",
+                    "name": "Daniel Fan",
+                    "role": "Academics Director",
+                    "linkedin": ""
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "col2": [],
+        "col3": []
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "Section-31",
+        "background": "sage",
+        "image": "",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "normal",
+        "align": "left",
+        "spaceTop": "normal",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-29",
+              "text": "<p>Past committees.</p>",
+              "size": "large",
+              "level": "h2",
+              "align": "center",
+              "tone": "auto"
+            }
+          },
+          {
+            "type": "Spacer",
+            "props": {
+              "id": "Spacer-30",
+              "size": "small"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-18",
+              "title": "2026 Execs",
+              "body": "<ul><li><strong>President</strong> – Kaitlyn Lee</li><li><strong>Vice President (Corporate Relations)</strong> – Lance Perera</li><li><strong>Vice President (Events)</strong> – Brian Chen</li><li><strong>Treasurer</strong> – Mireille Kho</li><li><strong>Vice President (Internal Relations)</strong> – Oscar Hu</li><li><strong>Marketing Director</strong> – Dev Kapadia</li><li><strong>Academics Director</strong> – Kian Cox</li></ul>",
+              "open": "no",
+              "columns": "2"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-19",
+              "title": "2025 Execs",
+              "body": "<ul><li><strong>President</strong> – Alfred Wang</li><li><strong>Vice President (Corporate Relations)</strong> – Andrew Chen</li><li><strong>Vice President (Events)</strong> – Kaitlyn Lee</li><li><strong>Vice President (Legacy)</strong> – Cynthia He</li><li><strong>Treasurer</strong> – Andy Tran</li><li><strong>Marketing Director</strong> – Pranavi Korrapati</li><li><strong>Secretary</strong> – Aryan Karwa</li></ul>",
+              "open": "no",
+              "columns": "2"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-20",
+              "title": "2024 Execs",
+              "body": "<ul><li><strong>President</strong> – Khubaib Qureshi</li><li><strong>Vice President (Corporate Relations)</strong> – Rahul Yarlagadda</li><li><strong>Vice President (Events)</strong> – Cynthia He</li><li><strong>Treasurer</strong> – Alfred Wang</li><li><strong>Marketing Director</strong> – Richard Tang</li><li><strong>Secretary</strong> – Pragya Garag</li></ul>",
+              "open": "no",
+              "columns": "2"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-21",
+              "title": "2023 Execs",
+              "body": "<ul><li><strong>President</strong> – Jireh Alivio</li><li><strong>Vice President (Corporate Relations)</strong> – Shrey Maheshwari</li><li><strong>Vice President (Events)</strong> – Gordon Chan/Humpshinie Baskaran</li><li><strong>Treasurer</strong> – Khubaib Qureshi</li><li><strong>Marketing Director</strong> – Ethan Tay</li></ul>",
+              "open": "no",
+              "columns": "2"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-22",
+              "title": "2022 Execs",
+              "body": "<ul><li><strong>President</strong> – James Gray</li><li><strong>Vice President</strong> – Michael Zhang</li><li><strong>Treasurer</strong> – Nagulan Gnanavel</li><li><strong>Marketing Director</strong> – Sol Svenson-Little</li><li><strong>Events Director</strong> – Neem Pillai</li></ul>",
+              "open": "no",
+              "columns": "2"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-23",
+              "title": "2021 Execs",
+              "body": "<ul><li><strong>President</strong> – Jason Yang</li><li><strong>Vice President</strong> – Diya Shikaram</li><li><strong>Treasurer</strong> – Edison Zheng</li><li><strong>Marketing Director</strong> – Wesley Yang</li><li><strong>Events Director</strong> – Anastassia Storozhev</li><li><strong>Corporate Relations Director</strong> – Brandon Skewes</li></ul>",
+              "open": "no",
+              "columns": "2"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-24",
+              "title": "2020 Execs",
+              "body": "<ul><li><strong>President</strong> – Angela Xiao</li><li><strong>Vice President of Administration</strong> – James Laurence</li><li><strong>Director of Marketing</strong> – Victor Zhong</li><li><strong>Director of Corporate Relations</strong> – Kate Lee</li><li><strong>Director of Finance</strong> – Qi Jiang</li><li><strong>Director of Events</strong> – Jayden Pham</li><li><strong>Director of International Relations</strong> – Kelly Yong</li></ul>",
+              "open": "no",
+              "columns": "2"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-25",
+              "title": "2019 Execs",
+              "body": "<ul><li><strong>President</strong> – Daniel Lok and Eric Pan</li><li><strong>Vice President of Administration</strong> – Eric Pan and Daniel Lok</li><li><strong>Director of Marketing</strong> – Marcus Fong</li><li><strong>Director of Corporate Relations</strong> – James Lindesay</li><li><strong>Director of Finance</strong> – Yuting Wei</li><li><strong>Director of Events</strong> – Angela Xiao</li><li><strong>Director of International Relations</strong> – Sunny HongYing Sun</li></ul>",
+              "open": "no",
+              "columns": "2"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-26",
+              "title": "2018 Execs",
+              "body": "<ul><li><strong>President</strong> – Grover Lin</li><li><strong>Vice President</strong> – Michelle Hao</li><li><strong>Secretary</strong> – Felix Ryan</li><li><strong>Treasurer</strong> – Charles Zhang</li><li><strong>Director of Corporate Relations</strong> – Edward Tong</li><li><strong>Director of Events</strong> – Derek Im</li></ul>",
+              "open": "no",
+              "columns": "2"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-27",
+              "title": "2017 Execs",
+              "body": "<ul><li><strong>President</strong> – Lumia Ma</li><li><strong>Vice President</strong> – Michelle Hao</li><li><strong>Secretary</strong> – Adnin Zahid</li><li><strong>Treasurer</strong> – Benny Lim</li><li><strong>Director of Corporate Relations</strong> – Grover Lin</li><li><strong>Director of Events</strong> – Yuwen Gu and Emily Yip</li><li><strong>Marketing Director</strong> – Fariha Hoque</li></ul>",
+              "open": "no",
+              "columns": "2"
+            }
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "id": "Accordion-28",
+              "title": "2016 Execs",
+              "body": "<ul><li><strong>President</strong> – Yinli Wang</li><li><strong>Vice President</strong> – Xun Chun Tee</li><li><strong>Secretary</strong> – Afeeya Akhand</li><li><strong>Treasurer</strong> – Holly Li</li><li><strong>Director of Corporate Relations</strong> – Shonal Dutt</li><li><strong>Director of Events</strong> – Wen Dou</li><li><strong>Marketing Director</strong> – Ivy Chik</li></ul>",
+              "open": "no",
+              "columns": "2"
+            }
+          }
+        ],
+        "col2": [],
+        "col3": []
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "Section-35",
+        "background": "navy",
+        "image": "",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "narrow",
+        "align": "center",
+        "spaceTop": "normal",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-32",
+              "text": "<p><em>Contact us.</em></p>",
+              "size": "large",
+              "level": "h2",
+              "align": "inherit",
+              "tone": "auto"
+            }
+          },
+          {
+            "type": "Text",
+            "props": {
+              "id": "Text-33",
+              "body": "<p>Feel free to contact us at any time if you have any questions or simply want to reach out!</p>",
+              "size": "small",
+              "align": "inherit",
+              "tone": "auto",
+              "width": "full"
+            }
+          },
+          {
+            "type": "Button",
+            "props": {
+              "id": "Button-34",
+              "label": "Get in Touch",
+              "url": "/contact",
+              "style": "pill",
+              "align": "inherit"
+            }
+          }
+        ],
+        "col2": [],
+        "col3": []
       }
     }
-  ]
+  ],
+  "zones": {}
 }

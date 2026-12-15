@@ -11,6 +11,7 @@
     "@astrojs/react": "^4.4.2",
     "@puckeditor/core": "^0.24.3",
     "astro": "^5.18.2",
+    "lucide-react": "^1.92.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

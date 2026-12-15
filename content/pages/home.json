@@ -7,66 +7,317 @@
   },
   "content": [
     {
-      "type": "HomeHero",
+      "type": "Section",
       "props": {
-        "id": "HomeHero-1",
-        "title": "The ANU Actuarial Society",
-        "subtitle": "Connecting students to the Actuarial World."
+        "id": "Section-2",
+        "background": "shapes",
+        "image": "",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "normal",
+        "align": "right",
+        "spaceTop": "none",
+        "spaceBottom": "none",
+        "height": "tall",
+        "col1": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-1",
+              "text": "<p>The ANU Actuarial Society</p><p>Connecting students to the Actuarial World.</p>",
+              "size": "display",
+              "level": "h1",
+              "align": "inherit",
+              "tone": "auto"
+            }
+          }
+        ],
+        "col2": [],
+        "col3": []
       }
     },
     {
-      "type": "Intro",
+      "type": "Section",
       "props": {
-        "id": "Intro-2",
-        "text": "<p>The ANU Actuarial Society is a student-run and led society that focuses on the social, educational and professional development of its members.</p>"
+        "id": "Section-4",
+        "background": "pattern",
+        "image": "",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "normal",
+        "align": "center",
+        "spaceTop": "normal",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
+          {
+            "type": "Text",
+            "props": {
+              "id": "Text-3",
+              "body": "<p>The ANU Actuarial Society is a student-run and led society that focuses on the social, educational and professional development of its members.</p>",
+              "size": "lead",
+              "align": "inherit",
+              "tone": "auto",
+              "width": "medium"
+            }
+          }
+        ],
+        "col2": [],
+        "col3": []
       }
     },
     {
-      "type": "Feature",
+      "type": "Section",
       "props": {
-        "id": "Feature-3",
-        "eyebrow": "Discover the latest opportunities.",
-        "title": "See the latest news, updates, and opportunities provided by our sponsors.",
-        "buttonLabel": "Learn More",
-        "buttonUrl": "/sponsors",
-        "image": "/images/site/home-opportunities.jpg",
+        "id": "Section-9",
         "background": "sage",
-        "imageSide": "right"
+        "image": "",
+        "overlay": "light",
+        "columns": "2",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "normal",
+        "align": "left",
+        "spaceTop": "normal",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-5",
+              "text": "<p>Discover the latest opportunities.</p>",
+              "size": "eyebrow",
+              "level": "p",
+              "align": "inherit",
+              "tone": "auto"
+            }
+          },
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-6",
+              "text": "<p>See the latest news, updates, and opportunities provided by our sponsors.</p>",
+              "size": "medium",
+              "level": "h2",
+              "align": "inherit",
+              "tone": "auto"
+            }
+          },
+          {
+            "type": "Button",
+            "props": {
+              "id": "Button-7",
+              "label": "Learn More",
+              "url": "/sponsors",
+              "style": "navy",
+              "align": "inherit"
+            }
+          }
+        ],
+        "col2": [
+          {
+            "type": "Image",
+            "props": {
+              "id": "Image-8",
+              "image": "/images/site/home-opportunities.jpg",
+              "alt": "",
+              "ratio": "landscape",
+              "shape": "plain",
+              "size": "full",
+              "frame": "no",
+              "link": "",
+              "caption": ""
+            }
+          }
+        ],
+        "col3": []
       }
     },
     {
-      "type": "Feature",
+      "type": "Section",
       "props": {
-        "id": "Feature-4",
-        "eyebrow": "Get involved.",
-        "title": "Meet new friends and further develop your career at one of our events.",
-        "buttonLabel": "Learn More",
-        "buttonUrl": "/events",
-        "image": "/images/site/home-events.jpg",
+        "id": "Section-14",
         "background": "light",
-        "imageSide": "left"
+        "image": "",
+        "overlay": "light",
+        "columns": "2",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "reverse",
+        "width": "normal",
+        "align": "left",
+        "spaceTop": "normal",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
+          {
+            "type": "Image",
+            "props": {
+              "id": "Image-13",
+              "image": "/images/site/home-events.jpg",
+              "alt": "",
+              "ratio": "landscape",
+              "shape": "plain",
+              "size": "full",
+              "frame": "no",
+              "link": "",
+              "caption": ""
+            }
+          }
+        ],
+        "col2": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-10",
+              "text": "<p>Get involved.</p>",
+              "size": "eyebrow",
+              "level": "p",
+              "align": "inherit",
+              "tone": "auto"
+            }
+          },
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-11",
+              "text": "<p>Meet new friends and further develop your career at one of our events.</p>",
+              "size": "medium",
+              "level": "h2",
+              "align": "inherit",
+              "tone": "auto"
+            }
+          },
+          {
+            "type": "Button",
+            "props": {
+              "id": "Button-12",
+              "label": "Learn More",
+              "url": "/events",
+              "style": "navy",
+              "align": "inherit"
+            }
+          }
+        ],
+        "col3": []
       }
     },
     {
-      "type": "CallToAction",
+      "type": "Section",
       "props": {
-        "id": "CallToAction-5",
-        "title": "Become a member.",
-        "text": "Membership is free. Join on Rubric to hear first about our events, newsletters and opportunities from our sponsors.",
-        "buttonLabel": "Sign Up",
-        "buttonUrl": "https://campus.hellorubric.com/?tab=memberships&s=3422",
-        "style": "band"
+        "id": "Section-18",
+        "background": "navy",
+        "image": "",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "narrow",
+        "align": "center",
+        "spaceTop": "normal",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-15",
+              "text": "<p>Become a member.</p>",
+              "size": "large",
+              "level": "h2",
+              "align": "inherit",
+              "tone": "auto"
+            }
+          },
+          {
+            "type": "Text",
+            "props": {
+              "id": "Text-16",
+              "body": "<p>Membership is free. Join on Rubric to hear first about our events, newsletters and opportunities from our sponsors.</p>",
+              "size": "small",
+              "align": "inherit",
+              "tone": "muted",
+              "width": "narrow"
+            }
+          },
+          {
+            "type": "Button",
+            "props": {
+              "id": "Button-17",
+              "label": "Sign Up",
+              "url": "https://campus.hellorubric.com/?tab=memberships&s=3422",
+              "style": "pill",
+              "align": "inherit"
+            }
+          }
+        ],
+        "col2": [],
+        "col3": []
       }
     },
     {
-      "type": "ContactBand",
+      "type": "Section",
       "props": {
-        "id": "ContactBand-6",
-        "title": "Contact us.",
-        "text": "Feel free to contact us at any time if you have any questions or simply want to reach out!",
-        "buttonLabel": "Get in Touch",
-        "buttonUrl": "/contact"
+        "id": "Section-22",
+        "background": "navy",
+        "image": "",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "narrow",
+        "align": "center",
+        "spaceTop": "normal",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-19",
+              "text": "<p><em>Contact us.</em></p>",
+              "size": "large",
+              "level": "h2",
+              "align": "inherit",
+              "tone": "auto"
+            }
+          },
+          {
+            "type": "Text",
+            "props": {
+              "id": "Text-20",
+              "body": "<p>Feel free to contact us at any time if you have any questions or simply want to reach out!</p>",
+              "size": "small",
+              "align": "inherit",
+              "tone": "auto",
+              "width": "full"
+            }
+          },
+          {
+            "type": "Button",
+            "props": {
+              "id": "Button-21",
+              "label": "Get in Touch",
+              "url": "/contact",
+              "style": "pill",
+              "align": "inherit"
+            }
+          }
+        ],
+        "col2": [],
+        "col3": []
       }
     }
-  ]
+  ],
+  "zones": {}
 }

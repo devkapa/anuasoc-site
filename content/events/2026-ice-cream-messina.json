@@ -18,7 +18,11 @@
       "type": "Text",
       "props": {
         "id": "Text-1",
-        "body": "<p>RUN IT BACK TO MESSINA 🍦</p>\n<p>You guys loved the free ice cream last sem, so obviously we had to do it again 😌</p>\n<p>Come along for another sweet treat evening with us! Tickets are FREE, so grab yours ASAP. Earlier the better</p>\n<p>📍 Meet at Kambri Lawns<br>⏰ 5:00 PM meet-up, walking over at 5:15 PM</p>\n<p>See you there 🍨</p>"
+        "body": "<p>RUN IT BACK TO MESSINA 🍦</p>\n<p>You guys loved the free ice cream last sem, so obviously we had to do it again 😌</p>\n<p>Come along for another sweet treat evening with us! Tickets are FREE, so grab yours ASAP. Earlier the better</p>\n<p>📍 Meet at Kambri Lawns<br>⏰ 5:00 PM meet-up, walking over at 5:15 PM</p>\n<p>See you there 🍨</p>",
+        "size": "normal",
+        "align": "inherit",
+        "tone": "auto",
+        "width": "full"
       }
     }
   ]

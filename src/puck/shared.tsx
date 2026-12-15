@@ -109,7 +109,7 @@ export function SiteHeader({ site, path }: { site: SiteProps; path: string }) {
 	);
 }
 
-export function SiteFooter({ site }: { site: SiteProps }) {
+export function SiteFooter({ site, path = "/" }: { site: SiteProps; path?: string }) {
 	return (
 		<footer className="site-footer">
 			<div className="wrap">
@@ -125,7 +125,7 @@ export function SiteFooter({ site }: { site: SiteProps }) {
 					))}
 					<a href={`mailto:${site.generalEmail}`}>{site.generalEmail}</a>
 					<a href="/privacy">Privacy</a>
-					<a href="/admin" rel="nofollow">
+					<a href={`/admin?page=${encodeURIComponent(path)}`} rel="nofollow">
 						Committee login
 					</a>
 				</div>
@@ -142,7 +142,7 @@ export function Chrome({ meta, children }: { meta: Metadata; children: ReactNode
 		<>
 			<SiteHeader site={meta.site} path={meta.path} />
 			<main id="main">{children}</main>
-			<SiteFooter site={meta.site} />
+			<SiteFooter site={meta.site} path={meta.path} />
 		</>
 	);
 }

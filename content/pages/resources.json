@@ -7,39 +7,109 @@
   },
   "content": [
     {
-      "type": "PageHero",
+      "type": "Section",
       "props": {
-        "id": "PageHero-20",
-        "title": "Resources",
-        "subtitle": "Useful documents and programs for ASOC members.",
-        "image": "/images/site/resources-header.png"
+        "id": "Section-3",
+        "background": "photo",
+        "image": "/images/site/resources-header.png",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "normal",
+        "align": "center",
+        "spaceTop": "small",
+        "spaceBottom": "small",
+        "height": "short",
+        "col1": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-1",
+              "text": "<p>Resources</p>",
+              "size": "title",
+              "level": "h1",
+              "align": "inherit",
+              "tone": "auto"
+            }
+          },
+          {
+            "type": "Text",
+            "props": {
+              "id": "Text-2",
+              "body": "<p>Useful documents and programs for ASOC members.</p>",
+              "size": "normal",
+              "align": "inherit",
+              "tone": "muted",
+              "width": "medium"
+            }
+          }
+        ],
+        "col2": [],
+        "col3": []
       }
     },
     {
-      "type": "LinkCards",
+      "type": "Section",
       "props": {
-        "id": "LinkCards-21",
-        "items": [
+        "id": "Section-8",
+        "background": "navy",
+        "image": "",
+        "overlay": "light",
+        "columns": "1",
+        "split": "equal",
+        "valign": "center",
+        "mobileOrder": "normal",
+        "width": "normal",
+        "align": "left",
+        "spaceTop": "normal",
+        "spaceBottom": "normal",
+        "height": "auto",
+        "col1": [
           {
-            "title": "The ASOC Constitution",
-            "description": "Our constitution and governing documents.",
-            "url": "https://docs.google.com/document/d/1lqR2dD0NFjV9OomzXWNkeb6nUu3JMYirnOjNHE1NcoQ/edit?usp=sharing",
-            "image": ""
-          },
-          {
-            "title": "Peer Mentorship Program",
-            "description": "First-year CBE students are paired with experienced mentors in similar degrees.",
-            "url": "https://forms.gle/MGfFDKkmatYoBFpj6",
-            "image": ""
-          },
-          {
-            "title": "Claiming Actuaries Institute exemptions",
-            "description": "Finished uni? Apply online for exemptions through your Actuaries Institute account.",
-            "url": "https://www.actuaries.asn.au/",
-            "image": ""
+            "type": "CardGrid",
+            "props": {
+              "id": "CardGrid-7",
+              "cards": [
+                {
+                  "type": "Card",
+                  "props": {
+                    "id": "Card-4",
+                    "title": "The ASOC Constitution",
+                    "text": "Our constitution and governing documents.",
+                    "url": "https://docs.google.com/document/d/1lqR2dD0NFjV9OomzXWNkeb6nUu3JMYirnOjNHE1NcoQ/edit?usp=sharing",
+                    "image": ""
+                  }
+                },
+                {
+                  "type": "Card",
+                  "props": {
+                    "id": "Card-5",
+                    "title": "Peer Mentorship Program",
+                    "text": "First-year CBE students are paired with experienced mentors in similar degrees.",
+                    "url": "https://forms.gle/MGfFDKkmatYoBFpj6",
+                    "image": ""
+                  }
+                },
+                {
+                  "type": "Card",
+                  "props": {
+                    "id": "Card-6",
+                    "title": "Claiming Actuaries Institute exemptions",
+                    "text": "Finished uni? Apply online for exemptions through your Actuaries Institute account.",
+                    "url": "https://www.actuaries.asn.au/",
+                    "image": ""
+                  }
+                }
+              ]
+            }
           }
-        ]
+        ],
+        "col2": [],
+        "col3": []
       }
     }
-  ]
+  ],
+  "zones": {}
 }

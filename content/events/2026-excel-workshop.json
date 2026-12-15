@@ -18,7 +18,11 @@
       "type": "Text",
       "props": {
         "id": "Text-1",
-        "body": "<p>Ever felt overwhelmed by spreadsheets?? Come along to ASOC’s Excel Workshop! Run by ANU actuarial graduate and founder of Pow’rUp, Jonathan Feng</p>\n<p>Whether you’re looking to EXCEL in your studies or to learn valuable skills for work, you will leave the workshop feeling more confident and capable in your data analysis abilities.</p>\n<p>📅 31st August | 6–8PM<br>📍 Marie Reay Teaching Centre, Room 3.03<br>🍕 Food provided</p>"
+        "body": "<p>Ever felt overwhelmed by spreadsheets?? Come along to ASOC’s Excel Workshop! Run by ANU actuarial graduate and founder of Pow’rUp, Jonathan Feng</p>\n<p>Whether you’re looking to EXCEL in your studies or to learn valuable skills for work, you will leave the workshop feeling more confident and capable in your data analysis abilities.</p>\n<p>📅 31st August | 6–8PM<br>📍 Marie Reay Teaching Centre, Room 3.03<br>🍕 Food provided</p>",
+        "size": "normal",
+        "align": "inherit",
+        "tone": "auto",
+        "width": "full"
       }
     }
   ]

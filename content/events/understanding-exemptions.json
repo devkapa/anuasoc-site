@@ -18,7 +18,11 @@
       "type": "Text",
       "props": {
         "id": "Text-1",
-        "body": "<p>Still unsure of what exemptions are? Come along to the ‘understanding exemptions’ session with Adam Butt, the Head of Actuarial Studies, where you can gain a deeper insight into these actuarial requirements and how to acquire them.</p>\n<p>Following this, complimentary food will be provided and a first year panel where you will be able to ask the panellists questions about their degrees, uni life, etc.</p>\n<p>💫 Details:</p>\n<p>Date: Friday 1st March</p>\n<p>Time: 2:30- 4:30pm ⏰</p>\n<p>Location: Allan Barton Forum</p>"
+        "body": "<p>Still unsure of what exemptions are? Come along to the ‘understanding exemptions’ session with Adam Butt, the Head of Actuarial Studies, where you can gain a deeper insight into these actuarial requirements and how to acquire them.</p>\n<p>Following this, complimentary food will be provided and a first year panel where you will be able to ask the panellists questions about their degrees, uni life, etc.</p>\n<p>💫 Details:</p>\n<p>Date: Friday 1st March</p>\n<p>Time: 2:30- 4:30pm ⏰</p>\n<p>Location: Allan Barton Forum</p>",
+        "size": "normal",
+        "align": "inherit",
+        "tone": "auto",
+        "width": "full"
       }
     }
   ]

@@ -274,7 +274,7 @@ async function upsertEvent(env, index, post, info, dry) {
         source: 'Instagram (auto-imported)',
       },
     },
-    content: [{ type: 'Text', props: { id: 'Text-1', body: captionHtml(post.caption || '') } }],
+    content: [{ type: 'Text', props: { id: 'Text-1', body: captionHtml(post.caption || ''), size: 'normal', align: 'inherit', tone: 'auto', width: 'full' } }],
     zones: {},
   };
   const path = `${EVENTS_DIR}/${slug}.json`;

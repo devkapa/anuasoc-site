@@ -18,7 +18,11 @@
       "type": "Text",
       "props": {
         "id": "Text-1",
-        "body": "<p>🧃 Ready to ditch the classroom and hit the great outdoors for a picnic? Get ready for some much-needed fun, fresh air, and friendship. Join us for our first-year picnic, where laughter, games, and good food await! It’s also the perfect opportunity to meet ASOC executives as well and ask questions about uni life!🧃 </p>\n<p>Details \n📅 Date: Monday 19th February (Week 1) \n⏰ Time: 12:30pm - 2pm \n📍 Location: Fellows Oval</p>"
+        "body": "<p>🧃 Ready to ditch the classroom and hit the great outdoors for a picnic? Get ready for some much-needed fun, fresh air, and friendship. Join us for our first-year picnic, where laughter, games, and good food await! It’s also the perfect opportunity to meet ASOC executives as well and ask questions about uni life!🧃 </p>\n<p>Details \n📅 Date: Monday 19th February (Week 1) \n⏰ Time: 12:30pm - 2pm \n📍 Location: Fellows Oval</p>",
+        "size": "normal",
+        "align": "inherit",
+        "tone": "auto",
+        "width": "full"
       }
     }
   ]

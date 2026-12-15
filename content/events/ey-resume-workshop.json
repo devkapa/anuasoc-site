@@ -18,7 +18,11 @@
       "type": "Text",
       "props": {
         "id": "Text-1",
-        "body": "<p>ASOC and EY are collaborating to host an interview workshop! There will be representatives from the Actuarial, Talent &amp; Recruiting and other teams presenting their professional advice. So join us for this hands-on event where you get to enhance your CV, interview skills and boost your professional career!</p>\n<p>Details:</p>\n<p>📅 Date: 1st May</p>\n<p>⏰ Time: 6-8pm</p>\n<p>🏢 Location: Haydon-Allen G052</p>\n<p>Note: Attending students should bring a digital or printed copy of their resumes to the event for the representatives to look over and provide feedback.</p>\n<p>Can’t wait to see you all there!</p>"
+        "body": "<p>ASOC and EY are collaborating to host an interview workshop! There will be representatives from the Actuarial, Talent &amp; Recruiting and other teams presenting their professional advice. So join us for this hands-on event where you get to enhance your CV, interview skills and boost your professional career!</p>\n<p>Details:</p>\n<p>📅 Date: 1st May</p>\n<p>⏰ Time: 6-8pm</p>\n<p>🏢 Location: Haydon-Allen G052</p>\n<p>Note: Attending students should bring a digital or printed copy of their resumes to the event for the representatives to look over and provide feedback.</p>\n<p>Can’t wait to see you all there!</p>",
+        "size": "normal",
+        "align": "inherit",
+        "tone": "auto",
+        "width": "full"
       }
     }
   ]

@@ -18,7 +18,11 @@
       "type": "Text",
       "props": {
         "id": "Text-1",
-        "body": "<p>Ready to put your networking skills to the test? 🎲🃏</p>\n<p>Join KPMG and ASOC for a Social Networking Night filled with board games, food and the chance to connect with industry professionals!</p>\n<p>📅 Tuesday 20 October<br>⏰ 6–8 PM<br>📍 Allan Barton Forum</p>\n<p>Bring your game face and we’ll see you there!</p>"
+        "body": "<p>Ready to put your networking skills to the test? 🎲🃏</p>\n<p>Join KPMG and ASOC for a Social Networking Night filled with board games, food and the chance to connect with industry professionals!</p>\n<p>📅 Tuesday 20 October<br>⏰ 6–8 PM<br>📍 Allan Barton Forum</p>\n<p>Bring your game face and we’ll see you there!</p>",
+        "size": "normal",
+        "align": "inherit",
+        "tone": "auto",
+        "width": "full"
       }
     }
   ]

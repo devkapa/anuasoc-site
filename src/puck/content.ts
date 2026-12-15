@@ -14,10 +14,10 @@ export const pages = Object.entries(pageFiles).map(([path, data]) => ({ id: idOf
 
 export const events = Object.entries(eventFiles)
 	.map(([path, data]) => ({ id: idOf(path), data }))
-	.filter((e) => e.data.root.props.draft !== "yes" && e.data.root.props.start);
+	.filter((e) => (e.data.root as any).props?.draft !== "yes" && (e.data.root as any).props?.start);
 
 export const eventSummaries: EventSummary[] = events.map(({ id, data }) => {
-	const p = data.root.props;
+	const p = (data.root as any).props;
 	return { id, title: p.title, start: p.start, end: p.end || undefined, image: p.image || undefined };
 });
 
