@@ -1,62 +1,79 @@
 # anuasoc.com
 
-The ANU Actuarial Society website. A static [Astro](https://astro.build) site on Cloudflare Pages (free), with a Squarespace-style visual editor at **https://www.anuasoc.com/admin**: drag blocks anywhere on a grid, resize them, and style selected text.
+The website of the ANU Actuarial Society (ASOC), with a visual editor that lets the committee change it without touching code.
 
-There is no database and nothing to pay for. Every page is a JSON file in this repo, and the editor saves by committing to it:
+**Live:** https://www.anuasoc.com · **Editor:** https://www.anuasoc.com/admin (committee only)
+
+I built this when I became ASOC Secretary in 2026, to move the society off Squarespace. It does what the society used Squarespace for, costs nothing to run, and keeps everything in this repo.
+
+## What it does
+
+**For visitors:** a fast static site with pages, an events list that sorts itself into upcoming and past, event pages with photo galleries, sponsor and committee pages, and a contact form.
+
+**For the committee:** a drag-and-drop editor modelled on Squarespace's Fluid Engine.
+
+- **Layout:** blocks sit on a 24-column grid. Drag them anywhere (even into another section), resize them from any edge, multi-select with Shift-click or by drawing a box, then align, duplicate or copy and paste them across pages.
+- **Text:** formatting applies to the selected words, not the whole box. Size, colour, highlight, fonts, letter spacing, capitals, links (with a page picker), lists and spacing are all available.
+- **Blocks:** text, image, button, gallery, video, quote, line, shape, social icons, map, embed, expandable list, committee grid, link cards, events list and contact form. Every block has design options (background, corners, border, shadow, opacity), entrance animations, pinning and show-on-phone/desktop.
+- **Phones:** blocks stack automatically, or a section can get its own phone layout. Text size, alignment, background crop and spacing can differ on phones.
+- **Site:** header and footer settings, menu, colours, fonts and an announcement bar. Pages can be renamed, duplicated or hidden from Google. Sections can be saved and reused, and images reused from a library.
+- **Safety:** undo/redo, autosaved drafts, preview mode, and version history with restore. Every Publish is one Git commit tagged with who made it.
+- **Sign-in:** Google or an emailed code, limited to the committee's society accounts. Nobody needs a GitHub account.
+
+**Automatically:** new Instagram posts about ASOC events become events on the site within the hour (see below).
+
+## How it works
+
+```
+Visitors ──▶ Cloudflare Pages (static HTML from Astro)
+Committee ─▶ /admin ─▶ Cloudflare Access (Google / email code)
+                   └─▶ Pages Function ─▶ GitHub API ─▶ commit to main ─▶ Pages rebuilds (~1 min)
+Instagram ─▶ Worker (hourly) ─▶ Workers AI sorts posts ─▶ commits new events
+```
+
+- **Content is JSON in Git.** There's no database. `content/pages/*.json` holds the pages (sections → blocks with grid positions), `content/events/*.json` the events, `content/site.json` the menu, header, footer, colours and contact details, and `content/library.json` the saved sections. Images go in `public/images/`.
+- **One renderer for both.** `src/site/render.tsx` renders pages to static HTML at build time. The editor (`src/editor/`) renders the same components inside an iframe and layers dragging (`canvas.tsx`), Tiptap text editing (`richtext.tsx`) and settings panels (`panel.tsx`) on top. What the committee sees is what gets published.
+- **Saving.** `functions/admin/api/[[path]].js` checks the Cloudflare Access sign-in (JWT) and forwards a small allow-list of GitHub API calls using a repo-only token. A publish is a single commit made through the Git data API (blobs → tree → commit → ref), with a conflict check.
+- **Phones.** Text sizes are stored as numbers and scale down with `clamp()`. Sections without their own phone layout stack blocks in reading order (`mobileOrder` in `src/site/model.ts`).
+
+## Instagram → events
+
+`workers/instagram-sync/` is a Cloudflare Worker that runs hourly:
+
+1. It reads @anuasoc's posts through the Graph API, using a Meta Business Suite system-user token that never expires.
+2. Posts tagged `#asocevent` are always events. Everything else is classified by Workers AI (free tier) as event, sponsor opportunity, admin or other, and gets a title, date, time and venue pulled from the caption.
+3. New events are committed as `content/events/<id>.json` with the post's image. Several posts about the same date merge into one event, and recap posts add their photos to the event's gallery.
+4. Each post is handled once. Posts with no clear date show up under `needsReview` at `/status?key=<RUN_KEY>`, and `/run?key=<RUN_KEY>&since=YYYY-MM-DD` re-reads older posts.
+
+## Where things are configured
 
 | What | Where |
 |---|---|
-| Pages (home, about, sponsors, …) | `content/pages/<address>.json` (`home.json` is the front page) |
-| Events | `content/events/<id>.json` → `/events/<id>` |
-| Menu, sign-up link, emails, footer links | `content/site.json` |
-| Uploaded images | `public/images/uploads/<year>/` |
+| Hosting, build, `CMS_GITHUB_TOKEN` secret | Cloudflare → Workers & Pages → `anuasoc` (builds from `main`) |
+| Who can sign in to the editor | Cloudflare Zero Trust → Access → Applications → *ASOC Website Editor* → policy *ASOC committee* |
+| Google sign-in client | Google Cloud console → APIs & Services → Credentials (redirect URI is the Zero Trust team domain's `/cdn-cgi/access/callback`) |
+| Team domain and Access AUD used by the editor | `lib/access-config.js` |
+| Instagram sync code, schedule, settings | `workers/instagram-sync/` (deploys from `main` via Workers Builds) |
+| Instagram sync secrets: `IG_TOKEN`, `GITHUB_TOKEN`, `RUN_KEY` | Cloudflare → Workers & Pages → `asoc-instagram-sync` → Settings |
+| Instagram token | Meta Business Suite (ASOC portfolio) → System users → *website-bot* → Generate token (app *ASOC Website Sync*; `instagram_basic`, `pages_read_engagement`, `pages_show_list`) |
+| GitHub tokens | GitHub → Settings → Fine-grained tokens: *ASOC website editor (Cloudflare Pages)* and *asoc-instagram-sync* (this repo only, Contents read/write) |
+| Domain and DNS | Cloudflare → anuasoc.com |
+| Old Squarespace addresses | `public/_redirects` |
 
-Events move from "Upcoming" to "Past events" on their own once their end time passes.
+## Common jobs
 
-## For committee members
+- **Add or remove an editor:** change the email list in the *ASOC committee* Access policy.
+- **Replace the Instagram token:** generate a new one for *website-bot*, then replace the `IG_TOKEN` secret. The Worker picks it up on its next run.
+- **Something looks wrong after an edit:** in the editor, open the clock icon (version history) and restore an earlier version, or revert the commit.
 
-1. On any page of anuasoc.com, click **Committee login** at the bottom and sign in with your society Google account (or an emailed code). That page opens in the editor.
-2. **Move things:** click a block (text, image, button…) and drag it anywhere, even into another section. Drag the small squares on its edges to resize it. It snaps to the grid.
-3. **Type:** double-click text. Select words to change their size (− / + or type a number), colour, font, bold/italic, links and alignment. Enter starts a new paragraph, Shift+Enter a new line.
-4. **Images:** double-click an image, or use “Replace image” above it.
-5. **Add things:** hover a section for **Add block** (top left), section settings (top right: background, height, spacing, move, duplicate, delete) and **Add section** (bottom).
-6. Press **Publish**. The live site updates about a minute later. Undo/redo and Ctrl+Z work throughout.
-
-Switch pages, find events and create new ones from the page menu at the top left. The phone icon switches to the phone layout: blocks stack top to bottom unless you choose "Customise phone layout" for a section, and the "On phones" settings change text size, alignment, backgrounds and spacing on phones only.
-
-Who can sign in is set in Cloudflare Zero Trust → Access → Applications → *ASOC Website Editor* → policy *ASOC committee*.
-
-## How it fits together
-
-- **Pages** (`content/pages/*.json`) are lists of sections; each section is a 24-column grid and each block stores its own grid position (x, y, width, height), like Squarespace's Fluid Engine. Rows are at least 16px and grow to fit their content, so text that wraps pushes things below it down. Phones stack blocks in reading order. See `src/site/model.ts`.
-- **Events** (`content/events/*.json`) hold their details and description; `content/site.json` holds the menu, sign-up link, emails and footer links.
-- **Visitors** get static HTML rendered at build time by `src/site/render.tsx`. Only the menu button, the events-date check and the contact form use JavaScript.
-- **The editor** (`src/editor/`) renders the same components inside a frame and adds dragging and resizing (`canvas.tsx`), text editing with [Tiptap](https://tiptap.dev) (`richtext.tsx`) and settings panels (`panel.tsx`).
-- **Sign-in** is Cloudflare Access on `www.anuasoc.com/admin` (Google or emailed code, allowed emails only).
-- **Saving** goes through `functions/admin/api/[[path]].js`, a Pages Function that checks the Access sign-in and forwards to GitHub with a repo-only token (Pages secret `CMS_GITHUB_TOKEN`). Committee members never need a GitHub account. Each Publish is one commit, tagged with the editor's email.
-- On a branch preview, the editor saves to that branch (`CF_PAGES_BRANCH`), never to `main`.
-
-## Instagram → Events (automatic)
-
-`workers/instagram-sync/` is a Cloudflare Worker that runs every hour, reads @anuasoc's new posts and adds the events to the site (as the same JSON the editor saves):
-
-- **Posts tagged `#asocevent` always become events.** Everything else is classified for free by Cloudflare Workers AI, so sponsor posts, job ads, membership drives and reels are left out.
-- The date, time, venue and title come from the caption, the photo comes from the post, and the caption becomes the description. Events publish straight away.
-- **Several posts about one event** (countdowns, reminders) are merged: one event per date. **Recap posts** add their photos to that event's gallery.
-- **Something wrong?** Fix or delete the event at /admin. The Worker never re-imports a post it has already handled.
-- **Posts with no clear date** are skipped and listed under `needsReview` at `https://asoc-instagram-sync.<account>.workers.dev/status?key=<RUN_KEY>`.
-- **To import older posts**, open `/run?key=<RUN_KEY>&since=2024-01-01` until nothing is `deferred`.
-
-Setup: a Meta developer app with the Instagram product (business login) gives `IG_TOKEN`; the Worker also needs `GITHUB_TOKEN` (fine-grained, this repo only, Contents read/write) and `RUN_KEY` as secrets, and the KV namespace in `wrangler.toml`.
-
-## For developers
+## Running it locally
 
 ```sh
 npm install
-npm run dev     # http://localhost:4321 (the /admin editor needs the Pages Function and Access, so test it on a branch preview)
-npm run build   # outputs dist/
+npm run dev     # http://localhost:4321
+npm run build   # static site in dist/
 ```
 
-- Old Squarespace URLs are redirected in `public/_redirects`.
-- The contact form opens the visitor's email app (`mailto:`).
-- Fonts (Playfair Display, Lato) are self-hosted under the SIL Open Font License.
+The editor at `/admin` needs the Pages Function, its GitHub secret and an Access sign-in, so it only works on www.anuasoc.com. It saves to whichever branch the deployment was built from (`CF_PAGES_BRANCH`).
+
+Fonts are self-hosted under the SIL Open Font License (`public/fonts/`).
