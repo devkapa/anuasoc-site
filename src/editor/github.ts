@@ -30,7 +30,7 @@ async function call<T = any>(url: string, init?: RequestInit): Promise<T> {
 export type Doc = { path: string; sha: string; text: string };
 
 /** Reads every editor document (pages, events, site settings) in one request. */
-export async function loadAll(branch: string): Promise<{ pages: Doc[]; events: Doc[]; site: Doc | null }> {
+export async function loadAll(branch: string): Promise<{ pages: Doc[]; events: Doc[]; site: Doc | null; library: Doc | null }> {
 	const alias = (dir: string) => dir.replace(/\W/g, "_");
 	const entries = (dir: string) => `
 		${alias(dir)}: object(expression: "${branch}:${dir}") {
@@ -40,6 +40,7 @@ export async function loadAll(branch: string): Promise<{ pages: Doc[]; events: D
 		${entries("content/pages")}
 		${entries("content/events")}
 		site: object(expression: "${branch}:content/site.json") { oid ... on Blob { text } }
+		library: object(expression: "${branch}:content/library.json") { oid ... on Blob { text } }
 	} }`;
 	const r = await call<any>("/admin/api/graphql", { method: "POST", body: JSON.stringify({ query: q }) });
 	if (r.errors?.length) throw new Error(r.errors[0].message);
@@ -52,7 +53,31 @@ export async function loadAll(branch: string): Promise<{ pages: Doc[]; events: D
 		pages: list("content/pages"),
 		events: list("content/events"),
 		site: repo.site ? { path: "content/site.json", sha: repo.site.oid, text: repo.site.text } : null,
+		library: repo.library ? { path: "content/library.json", sha: repo.library.oid, text: repo.library.text } : null,
 	};
+}
+
+export type Version = { sha: string; message: string; author: string; date: string };
+
+/** Earlier published versions of a file, newest first. */
+export async function history(branch: string, path: string): Promise<Version[]> {
+	const list = await call<any[]>(`${V3}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=30`);
+	return list.map((c) => ({ sha: c.sha, message: String(c.commit.message).split("\n")[0], author: c.commit.author?.name ?? "", date: c.commit.author?.date ?? "" }));
+}
+
+/** A file's contents as of a given commit. */
+export async function fileAt(sha: string, path: string): Promise<string> {
+	const r = await call<any>(`${V3}/contents/${path}?ref=${sha}`);
+	const bin = atob(String(r.content).replace(/\n/g, ""));
+	return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+}
+
+/** Every image already in the site, for reuse. */
+export async function listImages(branch: string): Promise<string[]> {
+	const r = await call<any>(`${V3}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
+	return (r.tree ?? [])
+		.filter((t: any) => t.type === "blob" && /^public\/images\/.+\.(jpe?g|png|webp|gif|svg)$/i.test(t.path))
+		.map((t: any) => t.path.replace(/^public/, ""));
 }
 
 /** Current blob id of a file on the branch, or null if it doesn't exist. */

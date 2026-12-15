@@ -16,6 +16,10 @@ import {
 	Settings,
 	Smartphone,
 	Trash2,
+	Eye,
+	EyeOff,
+	History,
+	Grid3x3,
 	Undo2,
 	X,
 } from "lucide-react";
@@ -23,12 +27,14 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { createPortal } from "react-dom";
 import type { EventSummary, Metadata, SiteProps } from "../site/chrome";
 import { endKey, fmtDate, nowKey } from "../site/dates";
-import { findBlock } from "./ops";
+import { deleteBlocks, findBlock, pasteBlocks, shiftBlocks, posOf } from "./ops";
+import { EditorContext, type EdCtx } from "./ctx";
+import { EventView, PageView } from "../site/render";
 import type { EventDoc, PageDoc, Section } from "../site/model";
-import { EventCanvas, Frame, PageCanvas, SiteCanvas, type CanvasApi, type Panel, type Sel } from "./canvas";
-import { commit, currentSha, loadAll, whoAmI, type Change, type Doc } from "./github";
+import { EventCanvas, Frame, PageCanvas, SiteCanvas, selectedIds, type CanvasApi, type Panel, type Sel } from "./canvas";
+import { commit, currentSha, fileAt, history as loadHistory, listImages, loadAll, whoAmI, type Change, type Doc, type Version } from "./github";
 import { prepareImage } from "./images";
-import { BlockPanel, EventPanel, PagePanel, PanelShell, SectionPanel, SitePanel } from "./panel";
+import { BlockPanel, EventPanel, HistoryPanel, PagePanel, PanelShell, SectionPanel, SitePanel } from "./panel";
 import "./editor.css";
 
 declare global {
@@ -40,7 +46,7 @@ declare global {
 /* ---------------- Documents ---------------- */
 
 type Kind = "page" | "event" | "site";
-type Docs = { pages: Doc[]; events: Doc[]; site: Doc };
+type Docs = { pages: Doc[]; events: Doc[]; site: Doc; library: Doc | null };
 type Open = { kind: Kind; path: string; sha: string | null; doc: any; isNew: boolean };
 
 const parse = (d: Doc) => JSON.parse(d.text);
@@ -96,7 +102,7 @@ export default function App({ branch }: { branch: string }) {
 	const reload = useCallback(async () => {
 		const r = await loadAll(branch);
 		if (!r.site) throw new Error("Couldn't find content/site.json");
-		const d = { pages: r.pages, events: r.events, site: r.site };
+		const d = { pages: r.pages, events: r.events, site: r.site, library: r.library };
 		setDocs(d);
 		return d;
 	}, [branch]);
@@ -150,11 +156,24 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 	const [past, setPast] = useState<any[]>([]);
 	const [future, setFuture] = useState<any[]>([]);
 	const [saved, setSaved] = useState(open.isNew ? "" : stringify(open.doc));
-	const dirty = stringify(doc) !== saved;
+	let dirty = stringify(doc) !== saved;
 	const [sel, setSel] = useState<Sel>(null);
 	const [editing, setEditing] = useState<string | null>(null);
 	const [panel, setPanel] = useState<Panel>(open.kind === "event" ? { kind: "event" } : open.kind === "site" ? { kind: "site" } : null);
 	const [device, setDevice] = useState<"desktop" | "phone">("desktop");
+	const [grid, setGrid] = useState(false);
+	const [preview, setPreview] = useState(false);
+	/** A new address for this page, applied when it's published. */
+	const [slug, setSlug] = useState(open.kind === "page" ? idOf(open.path) : "");
+	const renamed = open.kind === "page" && !open.isNew && slug !== idOf(open.path);
+	dirty = dirty || renamed;
+	const [library, setLibrary] = useState<{ name: string; section: Section }[]>(() => {
+		try {
+			return docs.library ? JSON.parse(docs.library.text).sections ?? [] : [];
+		} catch {
+			return [];
+		}
+	});
 	const [status, setStatus] = useState<Status>(null);
 	const [publishing, setPublishing] = useState(false);
 	const frameDoc = useRef<Document | null>(null);
@@ -229,6 +248,8 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 	}, []);
 
 	const api: CanvasApi = {
+		doc,
+		grid,
 		device,
 		sel,
 		setSel: (s) => {
@@ -271,26 +292,68 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 			}
 			if (e.key === "Escape") {
 				setSel(null);
+				setPreview(false);
 				setPanel((p) => (p?.kind === "block" || p?.kind === "section" ? null : p));
 			}
-			if (open.kind !== "page" || !sel?.bid) return;
-			const bid = sel.bid;
+			if (e.key.toLowerCase() === "g" && !mod && open.kind === "page") {
+				setGrid((g) => !g);
+				return;
+			}
+			if (open.kind !== "page") return;
+			const page = docRef.current as PageDoc;
+			// Paste copied blocks into the selected section (or the first one).
+			if (mod && e.key.toLowerCase() === "v") {
+				const raw = localStorage.getItem("asoc-clipboard");
+				if (!raw) return;
+				e.preventDefault();
+				const sid = sel?.sid ?? page.sections[0]?.id;
+				if (!sid) return;
+				let ids: string[] = [];
+				change((d: PageDoc) => {
+					const r = pasteBlocks(d, sid, JSON.parse(raw).blocks ?? []);
+					ids = r.ids;
+					return r.doc;
+				});
+				setTimeout(() => setSel(ids.length ? { sid, bid: ids[0], more: ids.slice(1) } : { sid }), 0);
+				return;
+			}
+			const ids = selectedIds(sel);
+			if (!sel?.bid || !ids.length) return;
+			const blocks = page.sections.find((x) => x.id === sel.sid)?.blocks.filter((b) => ids.includes(b.id)) ?? [];
+			if (mod && (e.key.toLowerCase() === "c" || e.key.toLowerCase() === "x")) {
+				e.preventDefault();
+				localStorage.setItem("asoc-clipboard", JSON.stringify({ blocks }));
+				if (e.key.toLowerCase() === "x") {
+					change((d: PageDoc) => deleteBlocks(d, ids));
+					setSel(null);
+				}
+				setStatus({ tone: "ok", text: `${blocks.length === 1 ? "Block" : `${blocks.length} blocks`} copied. Press Ctrl+V in any section, on any page, to paste.` });
+				return;
+			}
+			if (mod && e.key.toLowerCase() === "d") {
+				e.preventDefault();
+				let nids: string[] = [];
+				change((d: PageDoc) => {
+					const r = pasteBlocks(d, sel.sid, blocks);
+					nids = r.ids;
+					return r.doc;
+				});
+				setTimeout(() => setSel(nids.length ? { sid: sel.sid, bid: nids[0], more: nids.slice(1) } : null), 0);
+				return;
+			}
 			if (e.key === "Delete" || e.key === "Backspace") {
 				e.preventDefault();
-				change((d: PageDoc) => ({ ...d, sections: d.sections.map((s) => ({ ...s, blocks: s.blocks.filter((b) => b.id !== bid) })) }));
+				change((d: PageDoc) => deleteBlocks(d, ids));
 				setSel(null);
+				return;
 			}
 			const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-			if (arrows[e.key] && device === "desktop") {
+			if (arrows[e.key] && (device === "desktop" || page.sections.find((x) => x.id === sel.sid)?.mobile)) {
 				e.preventDefault();
 				const [dx, dy] = arrows[e.key];
-				change((d: PageDoc) => {
-					const f = findBlock(d, bid);
-					if (!f) return d;
-					const x = Math.max(0, Math.min(24 - f.b.w, f.b.x + dx));
-					const y = Math.max(0, f.b.y + dy);
-					return { ...d, sections: d.sections.map((s) => (s.id === f.s.id ? { ...s, blocks: s.blocks.map((b) => (b.id === bid ? { ...b, x, y } : b)) } : s)) };
-				});
+				const phone = device === "phone";
+				const start = new Map(blocks.map((b) => [b.id, posOf(b, phone)]));
+				change((d: PageDoc) => shiftBlocks(d, sel.sid, ids, dx, dy, phone, start));
 			}
 		};
 		docs.forEach((d) => d.addEventListener("keydown", onKey));
@@ -310,6 +373,27 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 		const t = setTimeout(() => setStatus(null), 4000);
 		return () => clearTimeout(t);
 	}, [status]);
+
+	/* Autosave: unpublished changes are kept in this browser so a closed tab doesn't lose them. */
+	const draftKey = `asoc-draft:${branch}:${open.path}`;
+	const [draft, setDraft] = useState<{ doc: any; at: number } | null>(() => {
+		try {
+			const d = JSON.parse(localStorage.getItem(`asoc-draft:${branch}:${open.path}`) ?? "null");
+			return d && d.base === (open.isNew ? "" : stringify(open.doc)) && stringify(d.doc) !== stringify(open.doc) ? d : null;
+		} catch {
+			return null;
+		}
+	});
+	useEffect(() => {
+		if (draft) return; // don't overwrite an older draft before the user decides about it
+		const t = setTimeout(() => {
+			try {
+				if (stringify(doc) === saved) localStorage.removeItem(draftKey);
+				else localStorage.setItem(draftKey, JSON.stringify({ doc, base: saved, at: Date.now() }));
+			} catch {}
+		}, 600);
+		return () => clearTimeout(t);
+	}, [doc, saved, draft]);
 
 	const switchTo = (o: Open) => {
 		if (dirty && !confirm("You have unpublished changes on this page. Leave without publishing?")) return;
@@ -337,13 +421,29 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 			const text = stringify(d);
 			const uploads = [...pending.entries()].filter(([pub]) => text.includes(pub));
 			const label = titleOf(open.kind, d, open.path);
-			await commit(branch, `${open.isNew ? "Add" : "Update"} ${open.kind === "site" ? "site settings" : `“${label}”`}${user ? ` (by ${user})` : ""}`, [
-				{ path: open.path, text },
-				...uploads.map(([, c]) => c),
-			]);
+			const changes: Change[] = [];
+			let path = open.path;
+			if (renamed) {
+				// New address: move the file, and point the menu (and links on this page) at it.
+				const to = slugify(slug);
+				if (!to || RESERVED.has(to) || docs.pages.some((p) => idOf(p.path) === to)) throw new Error("That page address is taken. Choose another in Page settings.");
+				path = `content/pages/${to}.json`;
+				changes.push({ path: open.path, delete: true });
+				const from = urlFor("page", open.path);
+				const site = parse(docs.site);
+				site.site.nav = site.site.nav.map((n: { label: string; href: string }) => (n.href === from ? { ...n, href: `/${to}` } : n));
+				changes.push({ path: docs.site.path, text: stringify(site) });
+			}
+			changes.unshift({ path, text }, ...uploads.map(([, c]) => c));
+			await commit(branch, `${open.isNew ? "Add" : renamed ? "Update and move" : "Update"} ${open.kind === "site" ? "site settings" : `“${label}”`}${user ? ` (by ${user})` : ""}`, changes);
 			uploads.forEach(([pub]) => pending.delete(pub));
+			localStorage.removeItem(draftKey);
 			setSaved(text);
-			open.sha = await currentSha(branch, open.path).catch(() => null);
+			if (path !== open.path) {
+				open.path = path;
+				history.replaceState(null, "", `/admin#doc=${encodeURIComponent(path)}`);
+			}
+			open.sha = await currentSha(branch, path).catch(() => null);
 			open.isNew = false;
 			reload().catch(() => {});
 			setStatus({ tone: "ok", text: "Published. Live in about a minute." });
@@ -370,13 +470,42 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 		}
 	}
 
+	async function saveSection(sec: Section, name: string) {
+		const next = [...library.filter((x) => x.name !== name), { name, section: sec }];
+		setStatus({ tone: "busy", text: "Saving section…" });
+		try {
+			await commit(branch, `Save section “${name}”${user ? ` (by ${user})` : ""}`, [{ path: "content/library.json", text: stringify({ sections: next }) }]);
+			setLibrary(next);
+			setStatus({ tone: "ok", text: `Saved. “${name}” is now under Add section on every page.` });
+		} catch (e) {
+			setStatus({ tone: "error", text: e instanceof Error ? e.message : String(e) });
+		}
+	}
+	async function removeSaved(name: string) {
+		const next = library.filter((x) => x.name !== name);
+		await commit(branch, `Remove saved section “${name}”`, [{ path: "content/library.json", text: stringify({ sections: next }) }]);
+		setLibrary(next);
+	}
+
+	const ctx: EdCtx = useMemo(
+		() => ({
+			upload,
+			images: () => listImages(branch).then((list) => [...new Set([...Object.keys(window.__asocUploads ?? {}), ...list])]),
+			links: [
+				...docs.pages.map((p) => ({ label: titleOf("page", parse(p), p.path), url: urlFor("page", p.path) })),
+				...docs.events.map((p) => ({ label: `Event: ${titleOf("event", parse(p), p.path)}`, url: urlFor("event", p.path) })),
+			],
+		}),
+		[docs, branch],
+	);
+
 	/* panel */
 	let panelEl: ReactNode = null;
 	if (panel) {
 		const close = () => setPanel(open.kind === "event" ? null : null);
 		if (panel.kind === "block" && open.kind === "page") {
 			const f = findBlock(doc, panel.bid);
-			const names: Record<string, string> = { text: "Text", image: "Image", button: "Button", accordion: "Expandable list", committee: "Committee", cards: "Link cards", events: "Events list", form: "Contact form" };
+			const names: Record<string, string> = { text: "Text", image: "Image", button: "Button", accordion: "Expandable list", committee: "Committee", cards: "Link cards", events: "Events list", form: "Contact form", video: "Video", gallery: "Gallery", line: "Line", quote: "Quote", social: "Social icons", map: "Map", embed: "Embed code", shape: "Shape" };
 			panelEl = f ? (
 				<PanelShell title={names[f.b.type]} onClose={close}>
 					<BlockPanel doc={doc} bid={panel.bid} change={change} upload={upload} />
@@ -386,19 +515,51 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 			const s = (doc as PageDoc).sections.find((x: Section) => x.id === panel.sid);
 			panelEl = s ? (
 				<PanelShell title="Section" onClose={close}>
-					<SectionPanel s={s} change={change} upload={upload} />
+					<SectionPanel s={s} change={change} upload={upload} select={(bid) => setSel({ sid: s.id, bid })} selected={selectedIds(sel)} onSave={(name) => saveSection(s, name)} saved={library.map((x) => x.name)} onRemoveSaved={removeSaved} />
 				</PanelShell>
 			) : null;
 		} else if (panel.kind === "page" && open.kind === "page") {
 			panelEl = (
 				<PanelShell title="Page settings" onClose={close}>
-					<PagePanel doc={doc} change={change} />
+					<PagePanel
+						doc={doc}
+						change={change}
+						slug={slug}
+						setSlug={setSlug}
+						canRename={!PROTECTED.has(idOf(open.path)) && !open.isNew}
+						onDuplicate={() => {
+							const name = prompt("Name for the copy:", `${titleOf("page", doc, open.path)} copy`);
+							if (!name) return;
+							let id = slugify(name);
+							for (let i = 2; !id || RESERVED.has(id) || docs.pages.some((p) => idOf(p.path) === id); i++) id = `${slugify(name) || "page"}-${i}`;
+							const copy = { ...JSON.parse(JSON.stringify(doc)), title: name };
+							switchTo({ kind: "page", path: `content/pages/${id}.json`, sha: null, isNew: true, doc: copy });
+						}}
+					/>
 				</PanelShell>
 			);
 		} else if (panel.kind === "event" && open.kind === "event") {
 			panelEl = (
 				<PanelShell title="Event details" onClose={close}>
 					<EventPanel doc={doc} change={change} upload={upload} />
+				</PanelShell>
+			);
+		} else if (panel.kind === "history") {
+			panelEl = (
+				<PanelShell title="Version history" onClose={close}>
+					<HistoryPanel
+						load={() => loadHistory(branch, open.path)}
+						onPreview={async (v: Version) => {
+							setStatus({ tone: "busy", text: "Loading that version…" });
+							try {
+								const old = JSON.parse(await fileAt(v.sha, open.path));
+								change(() => old);
+								setStatus({ tone: "ok", text: "That version is now on screen. Publish to restore it, or Undo to go back." });
+							} catch (e) {
+								setStatus({ tone: "error", text: e instanceof Error ? e.message : String(e) });
+							}
+						}}
+					/>
 				</PanelShell>
 			);
 		} else if (panel.kind === "site" && open.kind === "site") {
@@ -431,6 +592,14 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 						</button>
 					</div>
 				)}
+				{open.kind === "page" && (
+					<button className={`ed-icon${grid ? " on" : ""}`} title="Show the grid (G)" onClick={() => setGrid((g) => !g)}>
+						<Grid3x3 size={17} />
+					</button>
+				)}
+				<button className={`ed-icon${preview ? " on" : ""}`} title={preview ? "Back to editing" : "Preview without editing tools"} onClick={() => { setPreview((p) => !p); setSel(null); setEditing(null); }}>
+					{preview ? <EyeOff size={17} /> : <Eye size={17} />}
+				</button>
 				<button className="ed-icon" title="Undo (Ctrl+Z)" disabled={!past.length} onClick={undo}>
 					<Undo2 size={18} />
 				</button>
@@ -452,6 +621,11 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 						<ExternalLink size={18} />
 					</a>
 				)}
+				{!open.isNew && (
+					<button className={`ed-icon${panel?.kind === "history" ? " on" : ""}`} title="Version history" onClick={() => setPanel(panel?.kind === "history" ? null : { kind: "history" })}>
+						<History size={18} />
+					</button>
+				)}
 				<More canDelete={canDelete} kind={open.kind} onDelete={remove} />
 				<button className={`ed-publish${dirty ? " dirty" : ""}`} disabled={publishing || !dirty} onClick={publish}>
 					{publishing ? <LoaderCircle className="ed-spin" size={16} /> : dirty ? <span className="ed-dot" /> : <Check size={16} />}
@@ -461,11 +635,38 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 			<div className="ed-main">
 				<div className={`ed-stage${device === "phone" ? " phone" : ""}`}>
 					<Frame onDoc={(d) => (frameDoc.current = d)}>
-						{open.kind === "page" ? <PageCanvas doc={doc} meta={meta} api={api} /> : open.kind === "event" ? <EventCanvas doc={doc as EventDoc} meta={meta} api={api} /> : <SiteCanvas meta={meta} />}
+						<EditorContext.Provider value={ctx}>
+							{preview ? (
+								open.kind === "event" ? (
+									<EventView doc={doc} meta={{ ...meta, editing: false }} />
+								) : open.kind === "page" ? (
+									<PageView doc={doc} meta={{ ...meta, editing: false }} />
+								) : (
+									<SiteCanvas meta={meta} />
+								)
+							) : open.kind === "page" ? (
+								<PageCanvas doc={doc} meta={meta} api={api} saved={library} />
+							) : open.kind === "event" ? (
+								<EventCanvas doc={doc as EventDoc} meta={meta} api={api} />
+							) : (
+								<SiteCanvas meta={meta} />
+							)}
+						</EditorContext.Provider>
 					</Frame>
 				</div>
-				{panelEl}
+				{panelEl && <EditorContext.Provider value={ctx}>{panelEl}</EditorContext.Provider>}
 			</div>
+			{draft && (
+				<div className="ed-toast busy" role="status">
+					<span>You have unpublished changes from {new Date(draft.at).toLocaleString("en-AU", { weekday: "short", hour: "numeric", minute: "2-digit" })} that weren’t published.</span>
+					<button className="ed-btn small light" onClick={() => { change(() => draft.doc); setDraft(null); }}>
+						Restore them
+					</button>
+					<button className="ed-btn small quiet" onClick={() => { localStorage.removeItem(draftKey); setDraft(null); }}>
+						Discard
+					</button>
+				</div>
+			)}
 			<input
 				ref={picker}
 				type="file"

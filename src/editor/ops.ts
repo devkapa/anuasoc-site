@@ -1,5 +1,5 @@
 // Pure edits on a page document. Each returns a new document.
-import { COLS, uid, type Block, type BlockType, type PageDoc, type Section } from "../site/model";
+import { COLS, MCOLS, contentRows, mobileOrder, uid, type Block, type BlockType, type PageDoc, type Pos, type Section } from "../site/model";
 
 export const findBlock = (doc: PageDoc, bid: string) => {
 	for (const s of doc.sections) {
@@ -91,7 +91,98 @@ export const NEW_BLOCK: Record<BlockType, () => Omit<Block, "id" | "x" | "y">> =
 	cards: () => ({ type: "cards", w: 24, h: 16, items: [{ title: "New card", text: "", url: "", image: "" }] }) as any,
 	events: () => ({ type: "events", w: 24, h: 40, upcomingTitle: "Upcoming events.", emptyHtml: "<p>Our next events will be announced here soon.</p>", pastTitle: "Past events.", pastIntro: "" }) as any,
 	form: () => ({ type: "form", w: 16, h: 40, email: "" }) as any,
+	video: () => ({ type: "video", w: 16, h: 28, url: "", title: "" }) as any,
+	gallery: () => ({ type: "gallery", w: 24, h: 24, images: [], layout: "grid", columns: 3, gap: 12 }) as any,
+	line: () => ({ type: "line", w: 12, h: 2, thickness: 1, color: "", style: "solid", direction: "horizontal" }) as any,
+	quote: () => ({ type: "quote", w: 16, h: 8, text: "A memorable line from a member or sponsor.", cite: "Name, role", align: "left" }) as any,
+	social: () => ({ type: "social", w: 8, h: 3, size: 26, align: "left", color: "" }) as any,
+	map: () => ({ type: "map", w: 12, h: 20, address: "Australian National University, Canberra", zoom: 15 }) as any,
+	embed: () => ({ type: "embed", w: 12, h: 12, html: "" }) as any,
+	shape: () => ({ type: "shape", w: 6, h: 10, shape: "rect", color: "" }) as any,
 };
+
+/* ---------------- Several blocks at once ---------------- */
+
+/** Where a block sits on the desktop grid, or on the phone grid. */
+export const posOf = (b: Block, phone: boolean): Pos => (phone ? (b.m ?? { x: 0, y: 0, w: MCOLS, h: b.h }) : { x: b.x, y: b.y, w: b.w, h: b.h });
+export const withPos = (b: Block, p: Pos, phone: boolean): Block => (phone ? ({ ...b, m: p } as Block) : ({ ...b, ...p } as Block));
+
+/** Moves several blocks in one section by the same number of columns and rows, keeping them on the grid. */
+export function shiftBlocks(doc: PageDoc, sid: string, ids: string[], dx: number, dy: number, phone: boolean, start: Map<string, Pos>): PageDoc {
+	const cols = phone ? MCOLS : COLS;
+	const ps = ids.map((id) => start.get(id)!).filter(Boolean);
+	const minX = Math.min(...ps.map((p) => p.x));
+	const maxX = Math.max(...ps.map((p) => p.x + p.w));
+	const minY = Math.min(...ps.map((p) => p.y));
+	const ddx = Math.max(-minX, Math.min(cols - maxX, dx));
+	const ddy = Math.max(-minY, dy);
+	return mapSection(doc, sid, (s) => ({
+		...s,
+		blocks: s.blocks.map((b) => {
+			const p = start.get(b.id);
+			return p && ids.includes(b.id) ? withPos(b, { ...p, x: p.x + ddx, y: p.y + ddy }, phone) : b;
+		}),
+	}));
+}
+
+export type Align = "left" | "center" | "right" | "top" | "middle" | "bottom";
+export function alignBlocks(doc: PageDoc, sid: string, ids: string[], how: Align, phone: boolean): PageDoc {
+	return mapSection(doc, sid, (s) => {
+		const sel = s.blocks.filter((b) => ids.includes(b.id));
+		const ps = sel.map((b) => posOf(b, phone));
+		const L = Math.min(...ps.map((p) => p.x));
+		const R = Math.max(...ps.map((p) => p.x + p.w));
+		const T = Math.min(...ps.map((p) => p.y));
+		const B = Math.max(...ps.map((p) => p.y + p.h));
+		return {
+			...s,
+			blocks: s.blocks.map((b) => {
+				if (!ids.includes(b.id)) return b;
+				const p = posOf(b, phone);
+				const n = { ...p };
+				if (how === "left") n.x = L;
+				if (how === "right") n.x = R - p.w;
+				if (how === "center") n.x = Math.round((L + R - p.w) / 2);
+				if (how === "top") n.y = T;
+				if (how === "bottom") n.y = B - p.h;
+				if (how === "middle") n.y = Math.round((T + B - p.h) / 2);
+				return withPos(b, n, phone);
+			}),
+		};
+	});
+}
+
+export function deleteBlocks(doc: PageDoc, ids: string[]): PageDoc {
+	return { ...doc, sections: doc.sections.map((s) => ({ ...s, blocks: s.blocks.filter((b) => !ids.includes(b.id)) })) };
+}
+
+/** Pastes copied blocks into a section, keeping their layout; below everything if that spot is taken. */
+export function pasteBlocks(doc: PageDoc, sid: string, blocks: Block[]): { doc: PageDoc; ids: string[] } {
+	const s = doc.sections.find((x) => x.id === sid);
+	if (!s || !blocks.length) return { doc, ids: [] };
+	const top = Math.min(...blocks.map((b) => b.y));
+	const clash = blocks.some((b) => s.blocks.some((o) => o.x === b.x && o.y === b.y));
+	const dy = clash ? contentRows(s) + 2 - top : 0;
+	const copies = blocks.map((b) => ({ ...JSON.parse(JSON.stringify(b)), id: uid(), y: b.y + dy, m: undefined }) as Block);
+	return { doc: mapSection(doc, sid, (sec) => ({ ...sec, blocks: [...sec.blocks, ...copies] })), ids: copies.map((b) => b.id) };
+}
+
+/** Starts a section's own phone layout from how it stacks now (heights measured on the page, in rows). */
+export function customisePhone(doc: PageDoc, sid: string, heights: Map<string, number>): PageDoc {
+	return mapSection(doc, sid, (s) => {
+		let y = 0;
+		const m = new Map<string, Pos>();
+		for (const b of mobileOrder(s.blocks)) {
+			if (b.hide === "phone") continue;
+			const h = Math.max(1, heights.get(b.id) ?? b.h);
+			m.set(b.id, { x: 0, y, w: MCOLS, h });
+			y += h + 1;
+		}
+		return { ...s, mobile: true, mrows: y, blocks: s.blocks.map((b) => (m.has(b.id) ? ({ ...b, m: m.get(b.id) } as Block) : b)) };
+	});
+}
+export const resetPhone = (doc: PageDoc, sid: string): PageDoc =>
+	mapSection(doc, sid, (s) => ({ ...s, mobile: false, mrows: undefined, blocks: s.blocks.map((b) => ({ ...b, m: undefined }) as Block) }));
 
 /** Adds a block below everything else in the section. */
 export function addBlock(doc: PageDoc, sid: string, type: BlockType): { doc: PageDoc; id: string } {

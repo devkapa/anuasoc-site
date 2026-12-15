@@ -7,9 +7,12 @@ import { Extension, type Editor } from "@tiptap/core";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import TextAlign from "@tiptap/extension-text-align";
-import { Color, FontFamily, TextStyle } from "@tiptap/extension-text-style";
+import { BackgroundColor, Color, FontFamily, TextStyle } from "@tiptap/extension-text-style";
+import Superscript from "@tiptap/extension-superscript";
+import Subscript from "@tiptap/extension-subscript";
+import { useEd } from "./ctx";
 import { Placeholder } from "@tiptap/extensions";
-import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, Link2, List, ListOrdered, Minus, Plus, RemoveFormatting, Underline, UnfoldVertical, Unlink } from "lucide-react";
+import { AlignCenter, AlignLeft, AlignRight, Bold, CaseUpper, Highlighter, Italic, Link2, Strikethrough, Subscript as SubIcon, Superscript as SupIcon, List, ListOrdered, Minus, Plus, RemoveFormatting, Underline, UnfoldVertical, Unlink } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const FontSizeVar = Extension.create({
@@ -26,6 +29,33 @@ const FontSizeVar = Extension.create({
 							return Number.isFinite(v) ? v : null;
 						},
 						renderHTML: (a: { fs?: number | null }) => (a.fs ? { style: `--fs: ${a.fs}` } : {}),
+					},
+				},
+			},
+		];
+	},
+});
+
+/** Letter spacing and ALL CAPS on selected words. */
+const LetterCase = Extension.create({
+	name: "letterCase",
+	addGlobalAttributes() {
+		return [
+			{
+				types: ["textStyle"],
+				attributes: {
+					ls: {
+						default: null,
+						parseHTML: (el: HTMLElement) => {
+							const v = parseFloat(el.style.letterSpacing);
+							return Number.isFinite(v) && el.style.letterSpacing.endsWith("em") ? v : null;
+						},
+						renderHTML: (a: { ls?: number | null }) => (a.ls ? { style: `letter-spacing: ${a.ls}em` } : {}),
+					},
+					caps: {
+						default: null,
+						parseHTML: (el: HTMLElement) => (el.style.textTransform === "uppercase" ? true : null),
+						renderHTML: (a: { caps?: boolean | null }) => (a.caps ? { style: "text-transform: uppercase" } : {}),
 					},
 				},
 			},
@@ -100,6 +130,10 @@ export const textExtensions = (placeholder = "Type here…") => [
 	}),
 	TextStyle,
 	Color,
+	BackgroundColor,
+	LetterCase,
+	Superscript,
+	Subscript,
 	FontFamily,
 	TextAlign.configure({ types: ["heading", "paragraph"] }),
 	FontSizeVar,
@@ -228,10 +262,19 @@ export function TextToolbar({ editor, place = "above" }: { editor: Editor; place
 			serif: String(e.getAttributes("textStyle").fontFamily ?? "").includes("serif") && !String(e.getAttributes("textStyle").fontFamily).includes("sans"),
 			sans: String(e.getAttributes("textStyle").fontFamily ?? "").includes("sans"),
 			color: e.getAttributes("textStyle").color as string | undefined,
+			highlight: e.getAttributes("textStyle").backgroundColor as string | undefined,
+			ls: Number(e.getAttributes("textStyle").ls ?? 0),
+			caps: !!e.getAttributes("textStyle").caps,
+			strike: e.isActive("strike"),
+			sup: e.isActive("superscript"),
+			sub: e.isActive("subscript"),
+			newTab: e.getAttributes("link").target === "_blank",
 		}),
 	});
 	const [sizeText, setSizeText] = useState(String(s.size));
-	const [pop, setPop] = useState<null | "color" | "link" | "spacing">(null);
+	const [pop, setPop] = useState<null | "color" | "link" | "spacing" | "more">(null);
+	const [newTab, setNewTab] = useState(false);
+	const { links } = useEd();
 	const [spacing, setSpacing] = useState({ lh: 1.5, sa: 16 });
 	const [href, setHref] = useState("");
 	const bar = useRef<HTMLDivElement>(null);
@@ -271,7 +314,8 @@ export function TextToolbar({ editor, place = "above" }: { editor: Editor; place
 	const setLink = () => {
 		const url = href.trim();
 		const c = editor.chain().focus().extendMarkRange("link");
-		(url ? c.setLink({ href: /^(https?:|mailto:|\/|#)/.test(url) ? url : `https://${url}` }) : c.unsetLink()).run();
+		const full = /^(https?:|mailto:|tel:|\/|#)/.test(url) ? url : `https://${url}`;
+		(url ? c.setLink({ href: full, target: newTab ? "_blank" : null, rel: newTab ? "noopener" : null } as any) : c.unsetLink()).run();
 		setPop(null);
 	};
 
@@ -339,6 +383,62 @@ export function TextToolbar({ editor, place = "above" }: { editor: Editor; place
 				<Underline size={16} />
 			</Btn>
 			<span style={{ position: "relative", display: "inline-flex" }}>
+				<Btn title="More: strikethrough, highlight, letter spacing, capitals" on={pop === "more" || s.strike || s.sup || s.sub || !!s.highlight || s.caps || !!s.ls} onClick={() => setPop(pop === "more" ? null : "more")}>
+					<span style={{ fontWeight: 700, fontSize: 13, letterSpacing: ".04em" }}>Aa+</span>
+				</Btn>
+				{pop === "more" && (
+					<div className="ed-tb-pop ed-spacing" style={{ left: -90, width: 250 }}>
+						<div className="row" style={{ justifyContent: "flex-start", gap: 4 }}>
+							<Btn title="Strikethrough" on={s.strike} onClick={() => editor.chain().focus().toggleStrike().run()}>
+								<Strikethrough size={16} />
+							</Btn>
+							<Btn title="Superscript (like 1st)" on={s.sup} onClick={() => editor.chain().focus().toggleSuperscript().run()}>
+								<SupIcon size={16} />
+							</Btn>
+							<Btn title="Subscript" on={s.sub} onClick={() => editor.chain().focus().toggleSubscript().run()}>
+								<SubIcon size={16} />
+							</Btn>
+							<Btn title="ALL CAPS" on={s.caps} onClick={() => editor.chain().focus().setMark("textStyle", { caps: s.caps ? null : true }).removeEmptyTextStyle().run()}>
+								<CaseUpper size={17} />
+							</Btn>
+						</div>
+						<div className="row">
+							<span>Letter spacing</span>
+							<span className="size">
+								<Btn title="Tighter" onClick={() => editor.chain().focus().setMark("textStyle", { ls: Math.round((s.ls - 0.02) * 100) / 100 || null }).removeEmptyTextStyle().run()}>
+									<Minus size={14} />
+								</Btn>
+								<b>{s.ls.toFixed(2)}</b>
+								<Btn title="Wider" onClick={() => editor.chain().focus().setMark("textStyle", { ls: Math.round((s.ls + 0.02) * 100) / 100 || null }).removeEmptyTextStyle().run()}>
+									<Plus size={14} />
+								</Btn>
+							</span>
+						</div>
+						<div className="row" style={{ display: "block" }}>
+							<span style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
+								<Highlighter size={14} /> Highlight
+							</span>
+							<div className="ed-colors">
+								{[["None", null], ["Gold", "#f6c453"], ["Sage", "#d9e3dd"], ["Navy", "#0f2037"], ["White", "#ffffff"], ["Pink", "#f4c2c2"], ["Blue", "#bcd4f6"]].map(([name, c]) => (
+									<button
+										key={name}
+										type="button"
+										title={name!}
+										className={`ed-color${c ? "" : " none"}`}
+										style={c ? { background: c } : undefined}
+										onMouseDown={(e) => e.preventDefault()}
+										onClick={() => {
+											const ch = editor.chain().focus();
+											(c ? ch.setBackgroundColor(c) : ch.unsetBackgroundColor()).run();
+										}}
+									/>
+								))}
+							</div>
+						</div>
+					</div>
+				)}
+			</span>
+			<span style={{ position: "relative", display: "inline-flex" }}>
 				<Btn title="Text colour" on={pop === "color"} onClick={() => setPop(pop === "color" ? null : "color")}>
 					<span style={{ display: "grid", justifyItems: "center", lineHeight: 1 }}>
 						<span style={{ fontWeight: 700, fontSize: 14 }}>A</span>
@@ -373,6 +473,7 @@ export function TextToolbar({ editor, place = "above" }: { editor: Editor; place
 					on={s.link || pop === "link"}
 					onClick={() => {
 						setHref(s.href ?? "");
+						setNewTab(s.newTab);
 						setPop(pop === "link" ? null : "link");
 					}}
 				>
@@ -387,7 +488,17 @@ export function TextToolbar({ editor, place = "above" }: { editor: Editor; place
 								setLink();
 							}}
 						>
-							<input className="ed-input" autoFocus placeholder="anuasoc.com/events or https://…" value={href} onChange={(e) => setHref(e.currentTarget.value)} />
+							<input className="ed-input" autoFocus list="ed-tb-links" placeholder="Pick a page, or paste https://…" value={href} onChange={(e) => setHref(e.currentTarget.value)} />
+							<datalist id="ed-tb-links">
+								{links.map((l) => (
+									<option key={l.url} value={l.url}>
+										{l.label}
+									</option>
+								))}
+							</datalist>
+							<label className="ed-check" title="Open in a new tab">
+								<input type="checkbox" checked={newTab} onChange={(e) => setNewTab(e.currentTarget.checked)} /> New tab
+							</label>
 							<button className="ed-btn small" type="submit">
 								Apply
 							</button>

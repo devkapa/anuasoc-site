@@ -1,9 +1,12 @@
 /** The settings panel on the right: what the selected block, section, page or event can change. */
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Plus, Trash2, X } from "lucide-react";
-import { useRef, useState, type ReactNode } from "react";
-import type { SiteProps } from "../site/chrome";
+import { ArrowDown, ArrowUp, Bookmark, ChevronDown, ChevronRight, Copy, Eye, EyeOff, LoaderCircle, Plus, Trash2, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { FONTS, type SiteProps } from "../site/chrome";
 import { imgSrc } from "../site/chrome";
-import type { Block, EventDoc, PageDoc, Section } from "../site/model";
+import type { Block, Design, EventDoc, PageDoc, Section } from "../site/model";
+import { useEd } from "./ctx";
+import type { Version } from "./github";
 import { findBlock, updateBlock, updateSection } from "./ops";
 import { RichText } from "./richtext";
 
@@ -46,6 +49,7 @@ export function ImagePick({ value, onChange, upload, empty = "Click or drop an i
 	const [busy, setBusy] = useState(false);
 	const [over, setOver] = useState(false);
 	const [error, setError] = useState("");
+	const [lib, setLib] = useState(false);
 	const pick = async (file?: File | null) => {
 		if (!file) return;
 		setBusy(true);
@@ -78,14 +82,187 @@ export function ImagePick({ value, onChange, upload, empty = "Click or drop an i
 				{value ? <img src={imgSrc(value)} alt="" /> : <span className="empty">{empty}</span>}
 				<span className="cta">{busy ? "Uploading…" : value ? "Replace" : "Choose image"}</span>
 			</button>
-			{value && (
-				<button type="button" className="ed-linkbtn" onClick={() => onChange("")}>
-					Remove image
+			<div style={{ display: "flex", gap: 14 }}>
+				<button type="button" className="ed-linkbtn blue" onClick={() => setLib(true)}>
+					Choose from library
 				</button>
-			)}
+				{value && (
+					<button type="button" className="ed-linkbtn" onClick={() => onChange("")}>
+						Remove image
+					</button>
+				)}
+			</div>
+			{lib && <Library onPick={(v) => { onChange(v); setLib(false); }} onClose={() => setLib(false)} />}
 			<input ref={input} type="file" accept="image/*" hidden onChange={(e) => pick(e.currentTarget.files?.[0])} />
 			{error && <div className="ed-err">{error}</div>}
 		</div>
+	);
+}
+
+/** Every image already on the site, to reuse without uploading again. */
+function Library({ onPick, onClose }: { onPick: (v: string) => void; onClose: () => void }) {
+	const { images } = useEd();
+	const [list, setList] = useState<string[] | null>(null);
+	const [q, setQ] = useState("");
+	useEffect(() => {
+		images().then(setList).catch(() => setList([]));
+	}, []);
+	return createPortal(
+		<div className="ed-modal-bg ed-ui" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+			<div className="ed-pop ed-lib">
+				<div className="ed-modal-h">
+					<strong>Image library</strong>
+					<input className="ed-input" placeholder="Search by file name" value={q} onChange={(e) => setQ(e.currentTarget.value)} style={{ maxWidth: 240, marginLeft: "auto" }} />
+					<button type="button" className="ed-x" onClick={onClose} aria-label="Close">
+						<X size={18} />
+					</button>
+				</div>
+				{!list ? (
+					<div style={{ padding: 40, textAlign: "center" }}>
+						<LoaderCircle className="ed-spin" />
+					</div>
+				) : (
+					<div className="ed-lib-grid">
+						{list
+							.filter((p) => p.toLowerCase().includes(q.toLowerCase()))
+							.map((p) => (
+								<button key={p} type="button" title={p.split("/").pop()} onClick={() => onPick(p)}>
+									<img src={imgSrc(p)} alt="" loading="lazy" />
+								</button>
+							))}
+					</div>
+				)}
+			</div>
+		</div>,
+		document.body,
+	);
+}
+
+/** A link box that suggests the site's own pages and events. */
+export function LinkInput({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
+	const { links } = useEd();
+	const id = useRef("ed-links-" + Math.random().toString(36).slice(2, 8)).current;
+	return (
+		<>
+			<input list={id} value={value} placeholder={placeholder ?? "Pick a page, or paste a web address"} onChange={(e) => onChange(e.currentTarget.value)} />
+			<datalist id={id}>
+				{links.map((l) => (
+					<option key={l.url} value={l.url}>
+						{l.label}
+					</option>
+				))}
+			</datalist>
+		</>
+	);
+}
+
+const SWATCHES: [string, string][] = [
+	["", "None"],
+	["#ffffff", "White"],
+	["#0f2037", "Navy"],
+	["#1d3557", "Blue"],
+	["#d9e3dd", "Sage"],
+	["#dbdee1", "Grey"],
+	["#f6c453", "Gold"],
+	["rgba(255, 255, 255, 0.1)", "Glass"],
+	["rgba(15, 32, 55, 0.6)", "Shade"],
+];
+export function ColorPick({ value, onChange, none = "None" }: { value: string; onChange: (v: string) => void; none?: string }) {
+	return (
+		<div className="ed-colorrow">
+			{SWATCHES.map(([c, name]) => (
+				<button key={name} type="button" title={c ? name : none} className={`ed-color${c ? "" : " none"}${(value || "") === c ? " on" : ""}`} style={c ? { background: c } : undefined} onClick={() => onChange(c)} />
+			))}
+			<label className="ed-color custom" title="Any colour">
+				<input type="color" value={/^#[0-9a-f]{6}$/i.test(value) ? value : "#3b6fd8"} onChange={(e) => onChange(e.currentTarget.value)} />
+			</label>
+		</div>
+	);
+}
+
+function Num({ value, onChange, min = 0, max = 200, step = 1, unit }: { value: number; onChange: (v: number) => void; min?: number; max?: number; step?: number; unit?: string }) {
+	return (
+		<div className="ed-num">
+			<input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.currentTarget.value))} />
+			<span>
+				{value}
+				{unit}
+			</span>
+		</div>
+	);
+}
+
+/** Focal point: which part of a photo stays in view when it's cropped. */
+function Focus({ value, onChange, src }: { value?: string; onChange: (v: string) => void; src?: string }) {
+	const [x, y] = (value ?? "50% 50%").split(" ").map((v) => parseFloat(v));
+	const ref = useRef<HTMLDivElement>(null);
+	const set = (e: React.PointerEvent) => {
+		const r = ref.current!.getBoundingClientRect();
+		const nx = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 100);
+		const ny = Math.round(Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) * 100);
+		onChange(`${nx}% ${ny}%`);
+	};
+	return (
+		<div
+			ref={ref}
+			className="ed-focus"
+			onPointerDown={(e) => {
+				(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+				set(e);
+			}}
+			onPointerMove={(e) => e.buttons && set(e)}
+		>
+			{src && <img src={imgSrc(src)} alt="" draggable={false} />}
+			<span style={{ left: `${x}%`, top: `${y}%` }} />
+		</div>
+	);
+}
+
+/** Settings every block has: background, corners, spacing, animation, pinning, visibility. */
+function CommonDesign({ b, set }: { b: Block; set: (patch: Partial<Block>) => void }) {
+	const d: Design = b.design ?? {};
+	const setD = (patch: Partial<Design>) => set({ design: { ...d, ...patch } } as any);
+	const [open, setOpen] = useState(false);
+	return (
+		<>
+			<div className="ed-sep" />
+			<button type="button" className="ed-group-h" onClick={() => setOpen(!open)}>
+				{open ? <ChevronDown size={15} /> : <ChevronRight size={15} />} Design: background, corners, animation
+			</button>
+			{open && (
+				<>
+					<div className="ed-f">
+						<span>Background</span>
+						<ColorPick value={d.bg ?? ""} onChange={(bg) => setD({ bg })} />
+					</div>
+					<Field label="Rounded corners">
+						<Num value={d.radius ?? 0} onChange={(radius) => setD({ radius })} max={60} unit="px" />
+					</Field>
+					<Field label="Padding inside">
+						<Num value={d.pad ?? 0} onChange={(pad) => setD({ pad })} max={80} unit="px" />
+					</Field>
+					<div className="ed-f">
+						<span>Border</span>
+						<ColorPick value={d.border ?? ""} onChange={(border) => setD({ border })} />
+					</div>
+					<Field label="Shadow">
+						<Seg value={d.shadow ? "yes" : "no"} options={[["no", "No"], ["yes", "Yes"]]} onChange={(v) => setD({ shadow: v === "yes" })} />
+					</Field>
+					<Field label="Opacity">
+						<Num value={Math.round((d.opacity ?? 1) * 100)} onChange={(v) => setD({ opacity: v / 100 })} min={10} max={100} step={5} unit="%" />
+					</Field>
+					<Field label="Animation when it scrolls into view">
+						<Seg value={b.anim ?? ""} options={[["", "None"], ["fade", "Fade"], ["up", "Rise"], ["left", "From left"], ["right", "From right"], ["zoom", "Zoom"]]} onChange={(anim) => set({ anim: (anim || undefined) as any })} />
+					</Field>
+					<Field label="Pin (stays in view while the section scrolls)">
+						<Seg value={b.pin ? "yes" : "no"} options={[["no", "No"], ["yes", "Yes"]]} onChange={(v) => set({ pin: v === "yes" })} />
+					</Field>
+				</>
+			)}
+			<Field label="Show on">
+				<Seg value={b.hide ?? ""} options={[["", "Everywhere"], ["phone", "Desktop only"], ["desktop", "Phones only"]]} onChange={(v) => set({ hide: (v || undefined) as any })} />
+			</Field>
+		</>
 	);
 }
 
@@ -172,7 +349,13 @@ const BACKGROUNDS: [Section["bg"], string, string][] = [
 	["photo-fixed", "Still photo", "url('/images/site/page-header-crowd.jpg')"],
 ];
 
-export function SectionPanel({ s, change, upload }: { s: Section; change: (fn: (d: PageDoc) => PageDoc) => void; upload: Uploader }) {
+const BLOCK_NAMES: Record<string, string> = { text: "Text", image: "Image", button: "Button", accordion: "Expandable list", committee: "Committee", cards: "Link cards", events: "Events list", form: "Contact form", video: "Video", gallery: "Gallery", line: "Line", quote: "Quote", social: "Social icons", map: "Map", embed: "Embed", shape: "Shape" };
+const blockSummary = (b: Block) => {
+	const t = b.type === "text" ? b.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : b.type === "button" ? b.label : b.type === "image" ? b.alt || b.src.split("/").pop() : b.type === "quote" ? b.text : "";
+	return t ? `${BLOCK_NAMES[b.type]}: ${t}` : BLOCK_NAMES[b.type];
+};
+
+export function SectionPanel({ s, change, upload, select, selected, onSave, saved, onRemoveSaved }: { s: Section; change: (fn: (d: PageDoc) => PageDoc) => void; upload: Uploader; select: (bid: string) => void; selected: string[]; onSave: (name: string) => void; saved: string[]; onRemoveSaved: (name: string) => void }) {
 	const set = (patch: Partial<Section>) => change((d) => updateSection(d, s.id, patch));
 	const photo = s.bg.startsWith("photo");
 	return (
@@ -213,13 +396,86 @@ export function SectionPanel({ s, change, upload }: { s: Section; change: (fn: (
 			<Field label="Space below">
 				<Seg value={s.padBottom} options={[["none", "None"], ["small", "S"], ["normal", "M"], ["large", "L"]]} onChange={(padBottom) => set({ padBottom })} />
 			</Field>
+			<Field label="Content width">
+				<Seg value={s.width ?? "normal"} options={[["normal", "Normal"], ["full", "Full width (edge to edge)"]]} onChange={(width) => set({ width })} />
+			</Field>
+			<Field label="Bottom edge">
+				<Seg value={s.divider ?? "none"} options={[["none", "Straight"], ["slant", "Slant"], ["curve", "Curve"], ["wave", "Wave"]]} onChange={(divider) => set({ divider })} />
+			</Field>
+			{photo && s.image && (
+				<Field label="Focal point of the photo">
+					<Focus value={s.bgPos} src={s.image} onChange={(bgPos) => set({ bgPos })} />
+				</Field>
+			)}
+			<div className="ed-sep" />
+			<div className="ed-f">
+				<span>Layers (top is in front)</span>
+				<div className="ed-layers">
+					{[...s.blocks]
+						.sort((a, b) => (b.z ?? 1) - (a.z ?? 1))
+						.map((b) => (
+							<div key={b.id} className={`ed-layer${selected.includes(b.id) ? " on" : ""}`}>
+								<button type="button" className="ed-layer-name" onClick={() => select(b.id)}>
+									{blockSummary(b)}
+								</button>
+								<button
+									type="button"
+									className="ed-mini"
+									title={b.hide ? "Shown on some screens only — click to show everywhere" : "Shown everywhere"}
+									onClick={() => change((d) => updateBlock(d, b.id, { hide: b.hide ? undefined : "desktop" } as any))}
+								>
+									{b.hide ? <EyeOff size={14} /> : <Eye size={14} />}
+								</button>
+							</div>
+						))}
+					{!s.blocks.length && <span className="ed-hint">No blocks yet.</span>}
+				</div>
+			</div>
+			<div className="ed-sep" />
+			<div className="ed-f">
+				<span>Reuse this section on other pages</span>
+				<button
+					type="button"
+					className="ed-btn quiet small"
+					onClick={() => {
+						const name = prompt("Name this saved section:", "My section");
+						if (name?.trim()) onSave(name.trim());
+					}}
+				>
+					<Bookmark size={14} /> Save to my sections
+				</button>
+				{saved.length > 0 && (
+					<div className="ed-layers">
+						{saved.map((n) => (
+							<div key={n} className="ed-layer">
+								<span className="ed-layer-name">{n}</span>
+								<button type="button" className="ed-mini" title="Remove from saved sections" onClick={() => confirm(`Remove “${n}” from saved sections?`) && onRemoveSaved(n)}>
+									<Trash2 size={14} />
+								</button>
+							</div>
+						))}
+					</div>
+				)}
+			</div>
 		</>
 	);
 }
 
-export function BlockPanel({ doc, bid, change, upload }: { doc: PageDoc; bid: string; change: (fn: (d: PageDoc) => PageDoc) => void; upload: Uploader }) {
-	const found = findBlock(doc, bid);
+export function BlockPanel(props: { doc: PageDoc; bid: string; change: (fn: (d: PageDoc) => PageDoc) => void; upload: Uploader }) {
+	const found = findBlock(props.doc, props.bid);
 	if (!found) return <p className="ed-hint">This block was removed.</p>;
+	const set = (patch: Partial<Block>) => props.change((d) => updateBlock(d, props.bid, patch));
+	return (
+		<>
+			<BlockFields {...props} />
+			<CommonDesign b={found.b} set={set} />
+		</>
+	);
+}
+
+function BlockFields({ doc, bid, change, upload }: { doc: PageDoc; bid: string; change: (fn: (d: PageDoc) => PageDoc) => void; upload: Uploader }) {
+	const found = findBlock(doc, bid);
+	if (!found) return null;
 	const b = found.b;
 	const set = (patch: Partial<Block>) => change((d) => updateBlock(d, bid, patch));
 	switch (b.type) {
@@ -247,9 +503,27 @@ export function BlockPanel({ doc, bid, change, upload }: { doc: PageDoc; bid: st
 					<Field label="White background (for logos)">
 						<Seg value={b.frame ? "yes" : "no"} options={[["no", "No"], ["yes", "Yes"]]} onChange={(v) => set({ frame: v === "yes" } as any)} />
 					</Field>
-					<Field label="Link when clicked" hint="Optional. A page like /events, or a full web address.">
-						<Text value={b.link} onChange={(link) => set({ link } as any)} placeholder="/events" />
+					{b.src && b.fit === "cover" && (
+						<Field label="Focal point: click the part of the photo to keep in view">
+							<Focus value={b.focus} src={b.src} onChange={(focus) => set({ focus } as any)} />
+						</Field>
+					)}
+					<div className="ed-f">
+						<span>Colour overlay</span>
+						<ColorPick value={b.overlay?.color ?? ""} none="No overlay" onChange={(color) => set({ overlay: color ? { color, opacity: b.overlay?.opacity ?? 0.4 } : undefined } as any)} />
+						{b.overlay?.color && <Num value={Math.round((b.overlay.opacity ?? 0.4) * 100)} onChange={(v) => set({ overlay: { ...b.overlay!, opacity: v / 100 } } as any)} min={5} max={95} step={5} unit="%" />}
+					</div>
+					<Field label="Caption (optional)">
+						<Text value={b.caption ?? ""} onChange={(caption) => set({ caption } as any)} />
 					</Field>
+					<Field label="Link when clicked" hint="Optional.">
+						<LinkInput value={b.link} onChange={(link) => set({ link } as any)} />
+					</Field>
+					{b.link && (
+						<Field label="Open the link in">
+							<Seg value={b.newTab ? "new" : "same"} options={[["same", "This tab"], ["new", "A new tab"]]} onChange={(v) => set({ newTab: v === "new" } as any)} />
+						</Field>
+					)}
 					<Field label="Description for screen readers">
 						<Text value={b.alt} onChange={(alt) => set({ alt } as any)} placeholder="e.g. Members at the careers night" />
 					</Field>
@@ -261,8 +535,11 @@ export function BlockPanel({ doc, bid, change, upload }: { doc: PageDoc; bid: st
 					<Field label="Label">
 						<Text value={b.label} onChange={(label) => set({ label } as any)} />
 					</Field>
-					<Field label="Link" hint="A page like /events, a web address, or mailto:someone@example.com">
-						<Text value={b.url} onChange={(url) => set({ url } as any)} />
+					<Field label="Link" hint="Pick a page, paste a web address, or mailto:someone@example.com">
+						<LinkInput value={b.url} onChange={(url) => set({ url } as any)} />
+					</Field>
+					<Field label="Open the link in">
+						<Seg value={b.newTab ? "new" : "same"} options={[["same", "This tab"], ["new", "A new tab"]]} onChange={(v) => set({ newTab: v === "new" } as any)} />
 					</Field>
 					<div className="ed-f">
 						<span>Style</span>
@@ -391,6 +668,130 @@ export function BlockPanel({ doc, bid, change, upload }: { doc: PageDoc; bid: st
 					</Field>
 				</>
 			);
+		case "video":
+			return (
+				<>
+					<Field label="YouTube or Vimeo link">
+						<Text value={b.url} onChange={(url) => set({ url } as any)} placeholder="https://www.youtube.com/watch?v=…" />
+					</Field>
+					<Field label="Title (for screen readers)">
+						<Text value={b.title} onChange={(title) => set({ title } as any)} />
+					</Field>
+				</>
+			);
+		case "gallery":
+			return (
+				<>
+					<Field label="Layout">
+						<Seg value={b.layout} options={[["grid", "Grid"], ["slideshow", "Slideshow"]]} onChange={(layout) => set({ layout } as any)} />
+					</Field>
+					{b.layout === "grid" && (
+						<>
+							<Field label="Columns">
+								<Num value={b.columns} onChange={(columns) => set({ columns } as any)} min={1} max={6} />
+							</Field>
+							<Field label="Gap">
+								<Num value={b.gap} onChange={(gap) => set({ gap } as any)} max={40} unit="px" />
+							</Field>
+						</>
+					)}
+					<div className="ed-f">
+						<span>Photos</span>
+						<ListEditor
+							items={b.images}
+							onChange={(images) => set({ images } as any)}
+							title={(im, i) => im.alt || `Photo ${i + 1}`}
+							make={() => ({ src: "", alt: "" })}
+							addLabel="Add photo"
+							render={(im, s2) => (
+								<>
+									<ImagePick value={im.src} onChange={(src) => s2({ src })} upload={upload} />
+									<Field label="Description">
+										<Text value={im.alt} onChange={(alt) => s2({ alt })} />
+									</Field>
+								</>
+							)}
+						/>
+					</div>
+				</>
+			);
+		case "line":
+			return (
+				<>
+					<Field label="Direction">
+						<Seg value={b.direction} options={[["horizontal", "Across"], ["vertical", "Down"]]} onChange={(direction) => set({ direction } as any)} />
+					</Field>
+					<Field label="Thickness">
+						<Num value={b.thickness} onChange={(thickness) => set({ thickness } as any)} min={1} max={12} unit="px" />
+					</Field>
+					<Field label="Style">
+						<Seg value={b.style} options={[["solid", "Solid"], ["dashed", "Dashed"], ["dotted", "Dotted"]]} onChange={(style) => set({ style } as any)} />
+					</Field>
+					<div className="ed-f">
+						<span>Colour</span>
+						<ColorPick value={b.color} none="Same as text" onChange={(color) => set({ color } as any)} />
+					</div>
+				</>
+			);
+		case "quote":
+			return (
+				<>
+					<Field label="Quote">
+						<Text area value={b.text} onChange={(text) => set({ text } as any)} />
+					</Field>
+					<Field label="Who said it">
+						<Text value={b.cite} onChange={(cite) => set({ cite } as any)} />
+					</Field>
+					<Field label="Alignment">
+						<Seg value={b.align} options={[["left", "Left"], ["center", "Centre"], ["right", "Right"]]} onChange={(align) => set({ align } as any)} />
+					</Field>
+				</>
+			);
+		case "social":
+			return (
+				<>
+					<p className="ed-hint">Shows the social links and email from Site settings.</p>
+					<Field label="Icon size">
+						<Num value={b.size} onChange={(size) => set({ size } as any)} min={14} max={64} unit="px" />
+					</Field>
+					<Field label="Alignment">
+						<Seg value={b.align} options={[["left", "Left"], ["center", "Centre"], ["right", "Right"]]} onChange={(align) => set({ align } as any)} />
+					</Field>
+					<div className="ed-f">
+						<span>Colour</span>
+						<ColorPick value={b.color} none="Same as text" onChange={(color) => set({ color } as any)} />
+					</div>
+				</>
+			);
+		case "map":
+			return (
+				<>
+					<Field label="Address or place">
+						<Text value={b.address} onChange={(address) => set({ address } as any)} />
+					</Field>
+					<Field label="Zoom">
+						<Num value={b.zoom} onChange={(zoom) => set({ zoom } as any)} min={3} max={20} />
+					</Field>
+				</>
+			);
+		case "embed":
+			return (
+				<Field label="Embed code" hint="Paste the code a service gives you to embed something (a form, a calendar, a playlist…).">
+					<Text area value={b.html} onChange={(html) => set({ html } as any)} placeholder="<iframe …></iframe>" />
+				</Field>
+			);
+		case "shape":
+			return (
+				<>
+					<Field label="Shape">
+						<Seg value={b.shape} options={[["rect", "Rectangle"], ["pill", "Pill"], ["circle", "Circle"]]} onChange={(shape) => set({ shape } as any)} />
+					</Field>
+					<div className="ed-f">
+						<span>Colour</span>
+						<ColorPick value={b.color} none="Sage" onChange={(color) => set({ color } as any)} />
+					</div>
+				</>
+			);
 		case "form":
 			return (
 				<Field label="Send messages to" hint="Leave blank to use the general email from Site settings.">
@@ -400,7 +801,8 @@ export function BlockPanel({ doc, bid, change, upload }: { doc: PageDoc; bid: st
 	}
 }
 
-export function PagePanel({ doc, change }: { doc: PageDoc; change: (fn: (d: PageDoc) => PageDoc) => void }) {
+export function PagePanel({ doc, change, slug, setSlug, canRename, onDuplicate }: { doc: PageDoc; change: (fn: (d: PageDoc) => PageDoc) => void; slug: string; setSlug: (v: string) => void; canRename: boolean; onDuplicate: () => void }) {
+	const { upload } = useEd();
 	return (
 		<>
 			<Field label="Browser tab title">
@@ -409,6 +811,58 @@ export function PagePanel({ doc, change }: { doc: PageDoc; change: (fn: (d: Page
 			<Field label="Description for Google and link previews">
 				<Text area value={doc.description} onChange={(description) => change((d) => ({ ...d, description }))} />
 			</Field>
+			{canRename && (
+				<Field label="Page address" hint={`anuasoc.com/${slug.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}. Changes when you publish; the menu link updates too.`}>
+					<Text value={slug} onChange={setSlug} />
+				</Field>
+			)}
+			<Field label="Image shown when the page is shared">
+				<ImagePick value={doc.image ?? ""} onChange={(image) => change((d) => ({ ...d, image }))} upload={upload} />
+			</Field>
+			<Field label="Show in Google search">
+				<Seg value={doc.noindex ? "no" : "yes"} options={[["yes", "Yes"], ["no", "No, hide it"]]} onChange={(v) => change((d) => ({ ...d, noindex: v === "no" }))} />
+			</Field>
+			<div className="ed-sep" />
+			<button type="button" className="ed-btn quiet small" onClick={onDuplicate}>
+				<Copy size={14} /> Duplicate this page
+			</button>
+		</>
+	);
+}
+
+export function HistoryPanel({ load, onPreview }: { load: () => Promise<Version[]>; onPreview: (v: Version) => void }) {
+	const [list, setList] = useState<Version[] | null>(null);
+	const [error, setError] = useState("");
+	useEffect(() => {
+		load().then(setList).catch((e) => setError(e instanceof Error ? e.message : String(e)));
+	}, []);
+	if (error) return <p className="ed-err">{error}</p>;
+	if (!list)
+		return (
+			<div style={{ padding: 30, textAlign: "center" }}>
+				<LoaderCircle className="ed-spin" />
+			</div>
+		);
+	return (
+		<>
+			<p className="ed-hint">Every published version of this page. Open one to see it; publish to put it back on the site.</p>
+			<div className="ed-layers">
+				{list.map((v, i) => (
+					<div key={v.sha} className="ed-version">
+						<div>
+							<strong>{new Date(v.date).toLocaleString("en-AU", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" })}</strong>
+							{i === 0 && <span className="ed-sw-tag" style={{ marginLeft: 6 }}>Live</span>}
+							<div className="ed-hint">{v.message.replace(/\s*\(by [^)]+\)/, "")}</div>
+							<div className="ed-hint">{(v.message.match(/\(by ([^)]+)\)/) ?? [])[1] ?? v.author}</div>
+						</div>
+						{i > 0 && (
+							<button type="button" className="ed-btn quiet small" onClick={() => onPreview(v)}>
+								Open
+							</button>
+						)}
+					</div>
+				))}
+			</div>
 		</>
 	);
 }
@@ -462,6 +916,60 @@ export function SitePanel({ site, change }: { site: SiteProps; change: (fn: (s: 
 			<Field label="Society name">
 				<Text value={site.siteName} onChange={(siteName) => set({ siteName })} />
 			</Field>
+			<div className="ed-f">
+				<span>Announcement bar (top of every page)</span>
+				<Seg value={site.announcement?.on ? "on" : "off"} options={[["off", "Off"], ["on", "On"]]} onChange={(v) => set({ announcement: { text: "", url: "", ...site.announcement, on: v === "on" } })} />
+				{site.announcement?.on && (
+					<>
+						<Text value={site.announcement.text} onChange={(text) => set({ announcement: { ...site.announcement!, text } })} placeholder="e.g. Tickets for the Annual Ball are on sale" />
+						<LinkInput value={site.announcement.url} onChange={(url) => set({ announcement: { ...site.announcement!, url } })} placeholder="Link (optional)" />
+					</>
+				)}
+			</div>
+			<div className="ed-sep" />
+			<div className="ed-f">
+				<span>Site colours</span>
+				<div className="ed-palette">
+					{(
+						[
+							["navy", "Main (navy)", "#0f2037"],
+							["navy2", "Second (blue)", "#1d3557"],
+							["sage", "Sage", "#d9e3dd"],
+							["mist", "Grey", "#dbdee1"],
+							["accent", "Accent (announcement)", "#f6c453"],
+						] as const
+					).map(([k, name, def]) => (
+						<label key={k} className="ed-palette-row">
+							<input type="color" value={site.palette?.[k] || def} onChange={(e) => set({ palette: { ...site.palette, [k]: e.currentTarget.value } })} />
+							<span>{name}</span>
+							{site.palette?.[k] && (
+								<button type="button" className="ed-linkbtn blue" onClick={() => set({ palette: { ...site.palette, [k]: "" } })}>
+									Reset
+								</button>
+							)}
+						</label>
+					))}
+				</div>
+			</div>
+			<Field label="Heading font">
+				<select className="ed-input" value={site.fonts?.heading ?? "Playfair Display"} onChange={(e) => set({ fonts: { ...site.fonts, heading: e.currentTarget.value } })}>
+					{Object.keys(FONTS).map((f) => (
+						<option key={f} value={f} style={{ fontFamily: FONTS[f].stack }}>
+							{f}
+						</option>
+					))}
+				</select>
+			</Field>
+			<Field label="Body font">
+				<select className="ed-input" value={site.fonts?.body ?? "Lato"} onChange={(e) => set({ fonts: { ...site.fonts, body: e.currentTarget.value } })}>
+					{Object.keys(FONTS).map((f) => (
+						<option key={f} value={f}>
+							{f}
+						</option>
+					))}
+				</select>
+			</Field>
+			<div className="ed-sep" />
 			<Field label="Tagline (used by Google)">
 				<Text value={site.tagline} onChange={(tagline) => set({ tagline })} />
 			</Field>

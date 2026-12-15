@@ -209,3 +209,49 @@
 .ed-btnstyles button { display: grid; justify-items: center; gap: 6px; padding: 12px 6px 8px; border: 1px solid #d3d8e0; border-radius: 10px; background: #1d3557; cursor: pointer; }
 .ed-btnstyles button.on { outline: 2px solid #3b6fd8; outline-offset: 2px; }
 .ed-btnstyles small { color: #dbe3f3; font-size: 11px; }
+
+.ed-box { position: absolute; z-index: 50; border: 1px solid #3b6fd8; background: rgba(59,111,216,.12); pointer-events: none; }
+.ed-addmenu.two { width: 400px; display: grid; grid-template-columns: 1fr 1fr; }
+.ed-menu-h { padding: 10px 10px 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8b93a3; }
+.ed-pill.quiet { background: #fff; color: #0f2037; }
+.ed-canvas .blk.ed-hidden-desktop, .ed-canvas .blk.ed-hidden-phone { outline: 1px dashed rgba(246,196,83,.9); outline-offset: -1px; }
+.ed-canvas .blk.hide-d { display: flex; opacity: .35; }
+.ed-canvas .blk.anim { opacity: 1; transform: none; }
+
+/* ---- shared panel controls ---- */
+.ed-colorrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.ed-color.on { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #3b6fd8; }
+.ed-color.custom { position: relative; overflow: hidden; background: conic-gradient(#f66, #fc6, #6c6, #6cf, #66f, #c6f, #f66); }
+.ed-color.custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ed-num { display: flex; align-items: center; gap: 10px; }
+.ed-num input[type=range] { flex: 1; accent-color: #3b6fd8; }
+.ed-num span { min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; color: #4a5568; }
+.ed-group-h { display: flex; align-items: center; gap: 6px; width: 100%; padding: 6px 0; border: 0; background: none; font: inherit; font-weight: 600; font-size: 13px; color: #0f2037; cursor: pointer; text-align: left; }
+.ed-focus { position: relative; border-radius: 8px; overflow: hidden; background: #e8ebf0; cursor: crosshair; touch-action: none; min-height: 60px; }
+.ed-focus img { display: block; width: 100%; max-height: 220px; object-fit: contain; user-select: none; pointer-events: none; }
+.ed-focus span { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.4); background: rgba(59,111,216,.6); pointer-events: none; }
+.ed-layers { display: grid; gap: 4px; }
+.ed-layer { display: flex; align-items: center; gap: 4px; border: 1px solid #e2e6ec; border-radius: 8px; background: #fff; }
+.ed-layer.on { border-color: #3b6fd8; background: #eef3fd; }
+.ed-layer-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 8px 10px; border: 0; background: none; font: inherit; font-size: 13px; text-align: left; cursor: pointer; color: #0f2037; }
+.ed-version { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #e2e6ec; border-radius: 8px; font-size: 13px; }
+.ed-version .ed-hint { margin: 2px 0 0; }
+.ed-palette { display: grid; gap: 6px; }
+.ed-palette-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.ed-palette-row input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid #d5dae1; border-radius: 6px; background: none; cursor: pointer; }
+.ed-palette-row span { flex: 1; }
+.ed-linkbtn.blue { color: #3b6fd8; }
+.ed-check { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; color: #4a5568; }
+.ed-toast .ed-btn { margin-left: 8px; }
+
+/* ---- image library ---- */
+.ed-lib { width: min(860px, 92vw); max-height: 80vh; display: flex; flex-direction: column; padding: 0; }
+.ed-lib .ed-modal-h { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #e2e6ec; }
+.ed-lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; padding: 16px; overflow: auto; }
+.ed-lib-grid button { aspect-ratio: 1; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #e8ebf0; cursor: pointer; }
+.ed-lib-grid button:hover { border-color: #3b6fd8; }
+.ed-lib-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Confirmation toasts shouldn't block clicks on the page under them. */
+.ed-toast.ok { pointer-events: none; }
+.ed-toast.ok button { pointer-events: auto; }
+.ed-toast .ed-btn { opacity: 1; display: inline-flex; padding: 6px 10px; }

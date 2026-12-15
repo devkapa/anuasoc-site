@@ -8,6 +8,6 @@ export function getStaticPaths() {
 }
 const { page } = Astro.props;
 ---
-<Layout title={page.doc.title} description={page.doc.description || undefined}>
+<Layout title={page.doc.title} description={page.doc.description || undefined} image={page.doc.image || undefined} noindex={!!page.doc.noindex}>
   <PageView doc={page.doc} meta={metaFor(pagePath(page.id))} />
 </Layout>

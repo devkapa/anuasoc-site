@@ -5,8 +5,8 @@
  */
 import type { CSSProperties, ReactNode } from "react";
 import { endKey, fmtDate, fmtRange, nowKey, yearOf } from "./dates";
-import { Chrome, ext, imgSrc, initials, type EventSummary, type Metadata } from "./chrome";
-import { COLS, GAP, ROW, mobileGaps, mobileOrder, rowsOf, type Block, type EventDoc, type PageDoc, type Section } from "./model";
+import { Chrome, ext, imgSrc, initials, type EventSummary, type Metadata, type SiteProps } from "./chrome";
+import { COLS, GAP, ROW, mobileGaps, mobileOrder, mobileRows, rowsOf, type Block, type EventDoc, type PageDoc, type Section } from "./model";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -26,21 +26,67 @@ export const BG_CLASS: Record<string, string> = {
 
 const DESKTOP_STEP = (1128 + GAP) / COLS; // column pitch at full width, for image proportions on phones
 
+const safeColor = (v?: string) => (v && /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|transparent|var\(--[\w-]+\))$/i.test(v.trim()) ? v.trim() : undefined);
+
 export function blockStyle(b: Block, order: number, gap = 0): CSSProperties {
-	return {
-		"--mt": gap,
+	const d = b.design ?? {};
+	const st: Record<string, string | number | undefined> = {
 		"--x": b.x + 1,
 		"--w": b.w,
 		"--y": b.y + 1,
 		"--h": b.h,
 		"--z": b.z ?? 1,
 		"--o": order,
+		"--mt": gap,
 		"--ar": ((b.w * DESKTOP_STEP - GAP) / (b.h * ROW)).toFixed(3),
-	} as CSSProperties;
+	};
+	if (b.m) Object.assign(st, { "--mx": b.m.x + 1, "--mw": b.m.w, "--my": b.m.y + 1, "--mh": b.m.h });
+	if (safeColor(d.bg)) st.background = safeColor(d.bg);
+	if (d.radius) st.borderRadius = d.radius;
+	if (d.pad) st.padding = d.pad;
+	if (safeColor(d.border)) st.border = `1px solid ${safeColor(d.border)}`;
+	if (d.shadow) st.boxShadow = "0 10px 30px rgba(0, 0, 0, .25)";
+	if (d.opacity != null && d.opacity < 1) st.opacity = d.opacity;
+	if (d.radius && (b.type === "image" || b.type === "video" || b.type === "map" || b.type === "gallery")) st.overflow = "hidden";
+	return st as CSSProperties;
 }
 
 export function blockClass(b: Block) {
-	return cx("blk", `blk-${b.type}`, b.type === "text" && b.valign && b.valign !== "top" && `v-${b.valign}`);
+	return cx(
+		"blk",
+		`blk-${b.type}`,
+		b.type === "text" && b.valign && b.valign !== "top" && `v-${b.valign}`,
+		b.hide === "desktop" && "hide-d",
+		b.hide === "phone" && "hide-m",
+		b.anim && `anim anim-${b.anim}`,
+		b.pin && "pin",
+	);
+}
+
+/** YouTube / Vimeo page links become their embeddable player URLs. */
+export function videoEmbed(url: string): string | null {
+	const u = url.trim();
+	let m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+	if (m) return `https://www.youtube-nocookie.com/embed/${m[1]}`;
+	m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+	if (m) return `https://player.vimeo.com/video/${m[1]}`;
+	return null;
+}
+
+const SOCIAL_ICONS: Record<string, string> = {
+	instagram: "M12 7.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2zm0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.8-8.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM20 7.2c0-1.6-.6-2.9-1.6-3.7C17.6 2.6 16.3 2 14.7 2H9.3C7.7 2 6.4 2.6 5.6 3.4 4.6 4.3 4 5.6 4 7.2v9.6c0 1.6.6 2.9 1.6 3.8.9.8 2.1 1.4 3.7 1.4h5.4c1.6 0 2.9-.6 3.7-1.4 1-.9 1.6-2.2 1.6-3.8V7.2zm-1.6 9.6c0 1.1-.4 2-1 2.6-.6.6-1.5.9-2.7.9H9.3c-1.2 0-2.1-.3-2.7-.9-.6-.6-1-1.5-1-2.6V7.2c0-1.1.4-2 1-2.6.6-.6 1.5-.9 2.7-.9h5.4c1.2 0 2.1.3 2.7.9.6.6 1 1.5 1 2.6v9.6z",
+	linkedin: "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5c0-1.2 0-2.73-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21H9.5V9.75z",
+	facebook: "M14 8.5V6.6c0-.8.2-1.3 1.4-1.3H17V2.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.6v3.3h2.7V22H14v-10.2h2.7l.4-3.3H14z",
+	linktree: "M13.5 7.2l3.3-3.4 1.9 2-3.5 3.3h4.9v2.8h-4.9l3.5 3.4-1.9 1.9-4.7-4.7-4.7 4.7-1.9-1.9 3.5-3.4H4.1V9.1H9L5.5 5.8l1.9-2 3.3 3.4V2.5h2.8v4.7zm-2.8 8h2.8V22h-2.8v-6.8z",
+	email: "M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.6 7 12 11.2 18.4 7H5.6z",
+	link: "M10.6 13.4a1 1 0 0 1 0-1.4l3.6-3.6a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 19a4.5 4.5 0 0 1-3.2-7.7l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1A4.5 4.5 0 0 1 8.5 19zm7.4-5a1 1 0 0 1-.7-1.7l2.1-2.1a2.5 2.5 0 0 0-3.5-3.5l-2.1 2.1a1 1 0 1 1-1.4-1.4l2.1-2.1a4.5 4.5 0 0 1 6.4 6.4l-2.1 2.1a1 1 0 0 1-.8.2z",
+};
+const iconFor = (name: string) => {
+	const n = name.toLowerCase();
+	return SOCIAL_ICONS[Object.keys(SOCIAL_ICONS).find((k) => n.includes(k)) ?? "link"];
+};
+export function socialLinks(site: SiteProps) {
+	return [...site.socials.map((s) => ({ name: s.name, url: s.url })), { name: "Email", url: `mailto:${site.generalEmail}` }];
 }
 
 function EventCard({ e }: { e: EventSummary }) {
@@ -73,19 +119,21 @@ export function BlockContent({ b, meta }: { b: Block; meta: Metadata }) {
 			return <div className="tx" dangerouslySetInnerHTML={{ __html: b.html }} />;
 		case "image": {
 			const img = b.src ? (
-				<img src={imgSrc(b.src)} alt={b.alt} loading="lazy" />
+				<img src={imgSrc(b.src)} alt={b.alt} loading="lazy" style={b.focus ? { objectPosition: b.focus } : undefined} />
 			) : (
 				<div className="img-empty">{editing ? "Double-click to add an image" : ""}</div>
 			);
 			return (
 				<div className={cx("img", `fit-${b.fit}`, `shape-${b.shape}`, b.frame && "framed")}>
 					{b.link && !editing ? (
-						<a href={b.link} {...ext(b.link)}>
+						<a href={b.link} {...(b.newTab ? { target: "_blank", rel: "noopener" } : ext(b.link))}>
 							{img}
 						</a>
 					) : (
 						img
 					)}
+					{b.overlay && b.overlay.opacity > 0 && safeColor(b.overlay.color) && <span className="img-overlay" style={{ background: safeColor(b.overlay.color), opacity: b.overlay.opacity }} />}
+					{b.caption ? <span className="img-caption">{b.caption}</span> : null}
 				</div>
 			);
 		}
@@ -93,7 +141,7 @@ export function BlockContent({ b, meta }: { b: Block; meta: Metadata }) {
 			const cls = ({ pill: "btn btn-pill", "pill-navy": "btn btn-pill-dark btn-sans", navy: "btn btn-dark", outline: "btn btn-outline" } as Record<string, string>)[b.style];
 			return (
 				<div className="bt" style={{ textAlign: b.align }}>
-					<a className={cls ?? "btn btn-pill"} href={b.url || "#"} {...ext(b.url)}>
+					<a className={cls ?? "btn btn-pill"} href={b.url || "#"} {...(b.newTab ? { target: "_blank", rel: "noopener" } : ext(b.url))}>
 						{b.label}
 					</a>
 				</div>
@@ -183,6 +231,93 @@ export function BlockContent({ b, meta }: { b: Block; meta: Metadata }) {
 				</div>
 			);
 		}
+		case "video": {
+			const src = videoEmbed(b.url);
+			return (
+				<div className="vid">
+					{src ? (
+						<iframe src={src} title={b.title || "Video"} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen style={editing ? { pointerEvents: "none" } : undefined} />
+					) : (
+						<div className="img-empty">{editing ? "Paste a YouTube or Vimeo link in the panel" : ""}</div>
+					)}
+				</div>
+			);
+		}
+		case "gallery": {
+			const imgs = b.images.filter((i) => i.src);
+			if (!imgs.length) return <div className="img-empty">{editing ? "Add photos in the panel" : ""}</div>;
+			if (b.layout === "slideshow")
+				return (
+					<div className="slides" data-slides>
+						{imgs.map((i, n) => (
+							<img key={n} src={imgSrc(i.src)} alt={i.alt} loading="lazy" className={n === 0 ? "on" : undefined} />
+						))}
+						{imgs.length > 1 && (
+							<>
+								<button type="button" className="sl-prev" aria-label="Previous photo">
+									‹
+								</button>
+								<button type="button" className="sl-next" aria-label="Next photo">
+									›
+								</button>
+							</>
+						)}
+					</div>
+				);
+			return (
+				<div className="gal" style={{ gridTemplateColumns: `repeat(${Math.max(1, b.columns)}, 1fr)`, gap: b.gap }}>
+					{imgs.map((i, n) => (
+						<img key={n} src={imgSrc(i.src)} alt={i.alt} loading="lazy" />
+					))}
+				</div>
+			);
+		}
+		case "line": {
+			const border = `${b.thickness}px ${b.style} ${safeColor(b.color) ?? "currentColor"}`;
+			return <div className="ln" style={b.direction === "vertical" ? { borderLeft: border, height: "100%", width: 0, margin: "0 auto" } : { borderTop: border, width: "100%" }} />;
+		}
+		case "quote":
+			return (
+				<figure className="qt" style={{ textAlign: b.align }}>
+					<blockquote>{b.text}</blockquote>
+					{b.cite ? <figcaption>— {b.cite}</figcaption> : null}
+				</figure>
+			);
+		case "social":
+			return (
+				<div className="soc" style={{ justifyContent: b.align === "center" ? "center" : b.align === "right" ? "flex-end" : "flex-start" }}>
+					{socialLinks(meta.site).map((l) => (
+						<a key={l.name} href={l.url} aria-label={l.name} {...ext(l.url)} style={{ color: safeColor(b.color) }}>
+							<svg viewBox="0 0 24 24" width={b.size} height={b.size} aria-hidden="true">
+								<path d={iconFor(l.name)} fill="currentColor" />
+							</svg>
+						</a>
+					))}
+				</div>
+			);
+		case "map":
+			return (
+				<div className="vid">
+					{b.address ? (
+						<iframe
+							title={`Map: ${b.address}`}
+							loading="lazy"
+							src={`https://maps.google.com/maps?q=${encodeURIComponent(b.address)}&z=${b.zoom || 15}&output=embed`}
+							style={editing ? { pointerEvents: "none" } : undefined}
+						/>
+					) : (
+						<div className="img-empty">{editing ? "Type an address in the panel" : ""}</div>
+					)}
+				</div>
+			);
+		case "embed":
+			return b.html ? (
+				<div className="emb" style={editing ? { pointerEvents: "none" } : undefined} dangerouslySetInnerHTML={{ __html: b.html }} />
+			) : (
+				<div className="img-empty">{editing ? "Paste embed code in the panel" : ""}</div>
+			);
+		case "shape":
+			return <div className={`shp shp-${b.shape}`} style={{ background: safeColor(b.color) ?? "var(--sage)" }} />;
 		case "form": {
 			const to = b.email || meta.site.generalEmail;
 			return (
@@ -235,10 +370,22 @@ const plainWrapper: BlockWrapper = (b, { className, style, children }) => (
 
 export function sectionClass(s: Section) {
 	const photo = s.bg.startsWith("photo");
-	return cx("sec", BG_CLASS[s.bg] ?? "on-navy", photo && `ov-${s.overlay}`, `pt-${s.padTop}`, `pb-${s.padBottom}`, s.height !== "auto" && `ht-${s.height}`);
+	return cx(
+		"sec",
+		BG_CLASS[s.bg] ?? "on-navy",
+		photo && `ov-${s.overlay}`,
+		`pt-${s.padTop}`,
+		`pb-${s.padBottom}`,
+		s.height !== "auto" && `ht-${s.height}`,
+		s.divider && s.divider !== "none" && "has-div",
+	);
 }
+/** Sections with a shaped bottom edge paint their background on a separate layer, so only the background is cut. */
+const DividerBg = ({ s }: { s: Section }) =>
+	s.divider && s.divider !== "none" ? <div aria-hidden className={cx("sec-bg", BG_CLASS[s.bg] ?? "on-navy", s.bg.startsWith("photo") && `ov-${s.overlay}`, `div-${s.divider}`)} style={sectionStyle(s)} /> : null;
 export function sectionStyle(s: Section): CSSProperties | undefined {
-	return s.bg.startsWith("photo") && s.image ? { backgroundImage: `url('${imgSrc(s.image)}')` } : undefined;
+	if (!s.bg.startsWith("photo") || !s.image) return undefined;
+	return { backgroundImage: `url('${imgSrc(s.image)}')`, ...(s.bgPos ? { backgroundPosition: s.bgPos } : {}) };
 }
 
 export function SectionView({ s, meta, wrap = plainWrapper, extraRows = 0, gridRef, children }: { s: Section; meta: Metadata; wrap?: BlockWrapper; extraRows?: number; gridRef?: (el: HTMLDivElement | null) => void; children?: ReactNode }) {
@@ -246,9 +393,10 @@ export function SectionView({ s, meta, wrap = plainWrapper, extraRows = 0, gridR
 	const order = new Map(ordered.map((b, i) => [b.id, i]));
 	const gaps = mobileGaps(ordered);
 	return (
-		<section className={sectionClass(s)} style={sectionStyle(s)} data-sid={s.id}>
-			<div className="wrap">
-				<div className="g" ref={gridRef} style={{ "--rows": rowsOf(s) + extraRows } as CSSProperties}>
+		<section className={sectionClass(s)} style={s.divider && s.divider !== "none" ? undefined : sectionStyle(s)} data-sid={s.id}>
+			<DividerBg s={s} />
+			<div className={cx("wrap", s.width === "full" && "full")}>
+				<div className={cx("g", s.mobile && "mgrid")} ref={gridRef} style={{ "--rows": rowsOf(s) + extraRows, "--mrows": mobileRows(s) } as CSSProperties}>
 					{s.blocks.map((b) => wrap(b, { className: blockClass(b), style: blockStyle(b, order.get(b.id) ?? 0, gaps.get(b.id) ?? 0), children: <BlockContent b={b} meta={meta} /> }))}
 				</div>
 			</div>

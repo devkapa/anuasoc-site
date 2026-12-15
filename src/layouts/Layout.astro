@@ -31,6 +31,25 @@ const canonical = new URL(path, Astro.site).href;
   <slot />
   <script is:inline>
     (function () {
+      // Blocks with an entrance animation appear as they scroll into view.
+      var anim = document.querySelectorAll('.anim');
+      if (anim.length && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('anim-on');
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.15 });
+        anim.forEach(function (el) { io.observe(el); });
+      }
+      // Gallery slideshows.
+      document.querySelectorAll('[data-slides]').forEach(function (s) {
+        var imgs = s.querySelectorAll('img'), i = 0;
+        function go(n) { imgs[i].classList.remove('on'); i = (n + imgs.length) % imgs.length; imgs[i].classList.add('on'); }
+        var p = s.querySelector('.sl-prev'), n = s.querySelector('.sl-next');
+        if (p) p.addEventListener('click', function () { go(i - 1); });
+        if (n) n.addEventListener('click', function () { go(i + 1); });
+      });
+    })();
+    (function () {
       var b = document.querySelector('.burger');
       if (!b) return;
       b.addEventListener('click', function () {

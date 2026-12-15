@@ -5,22 +5,78 @@
  * minimum height and grow to fit their content, so text that wraps pushes things down.
  */
 export const COLS = 24;
+export const MCOLS = 8; // phone grid, as in Squarespace
 export const ROW = 16; // px, minimum row height
 export const GAP = 16; // px, gap between columns
 
 export type Bg = "navy" | "navy2" | "sage" | "light" | "mist" | "shapes" | "pattern" | "photo" | "photo-fixed";
 export type Space = "none" | "small" | "normal" | "large";
 
-type Base = { id: string; x: number; y: number; w: number; h: number; z?: number };
+export type Pos = { x: number; y: number; w: number; h: number };
+export type Design = {
+	bg?: string; // background colour
+	radius?: number; // corner radius, px
+	pad?: number; // inner padding, px
+	border?: string; // border colour ("" = none)
+	shadow?: boolean;
+	opacity?: number; // 0.1–1
+};
+type Base = Pos & {
+	id: string;
+	z?: number;
+	/** Position on the phone grid, once the section has its own phone layout. */
+	m?: Pos;
+	hide?: "desktop" | "phone";
+	design?: Design;
+	anim?: "fade" | "up" | "left" | "right" | "zoom";
+	/** Stays in view while the rest of the section scrolls past. */
+	pin?: boolean;
+};
 export type TextBlock = Base & { type: "text"; html: string; valign?: "top" | "middle" | "bottom" };
-export type ImageBlock = Base & { type: "image"; src: string; alt: string; fit: "cover" | "contain"; shape: "plain" | "slant" | "rounded" | "circle"; frame: boolean; link: string };
-export type ButtonBlock = Base & { type: "button"; label: string; url: string; style: "pill" | "pill-navy" | "navy" | "outline"; align: "left" | "center" | "right" };
+export type ImageBlock = Base & {
+	type: "image";
+	src: string;
+	alt: string;
+	fit: "cover" | "contain";
+	shape: "plain" | "slant" | "rounded" | "circle";
+	frame: boolean;
+	link: string;
+	newTab?: boolean;
+	focus?: string; // object-position, e.g. "50% 30%"
+	overlay?: { color: string; opacity: number };
+	caption?: string;
+};
+export type ButtonBlock = Base & { type: "button"; label: string; url: string; newTab?: boolean; style: "pill" | "pill-navy" | "navy" | "outline"; align: "left" | "center" | "right" };
 export type AccordionBlock = Base & { type: "accordion"; items: { title: string; html: string; open: boolean }[]; columns: 1 | 2 };
 export type CommitteeBlock = Base & { type: "committee"; members: { name: string; role: string; photo: string; linkedin: string }[] };
 export type CardsBlock = Base & { type: "cards"; items: { title: string; text: string; url: string; image: string }[] };
 export type EventsBlock = Base & { type: "events"; upcomingTitle: string; emptyHtml: string; pastTitle: string; pastIntro: string };
 export type FormBlock = Base & { type: "form"; email: string };
-export type Block = TextBlock | ImageBlock | ButtonBlock | AccordionBlock | CommitteeBlock | CardsBlock | EventsBlock | FormBlock;
+export type VideoBlock = Base & { type: "video"; url: string; title: string };
+export type GalleryBlock = Base & { type: "gallery"; images: { src: string; alt: string }[]; layout: "grid" | "slideshow"; columns: number; gap: number };
+export type LineBlock = Base & { type: "line"; thickness: number; color: string; style: "solid" | "dashed" | "dotted"; direction: "horizontal" | "vertical" };
+export type QuoteBlock = Base & { type: "quote"; text: string; cite: string; align: "left" | "center" | "right" };
+export type SocialBlock = Base & { type: "social"; size: number; align: "left" | "center" | "right"; color: string };
+export type MapBlock = Base & { type: "map"; address: string; zoom: number };
+export type EmbedBlock = Base & { type: "embed"; html: string };
+export type ShapeBlock = Base & { type: "shape"; shape: "rect" | "circle" | "pill"; color: string };
+export type Block =
+	| TextBlock
+	| ImageBlock
+	| ButtonBlock
+	| AccordionBlock
+	| CommitteeBlock
+	| CardsBlock
+	| EventsBlock
+	| FormBlock
+	| VideoBlock
+	| GalleryBlock
+	| LineBlock
+	| QuoteBlock
+	| SocialBlock
+	| MapBlock
+	| EmbedBlock
+	| ShapeBlock;
 export type BlockType = Block["type"];
 
 export type Section = {
@@ -33,9 +89,17 @@ export type Section = {
 	padBottom: Space;
 	/** Height of the grid in rows. Moving blocks up doesn't shrink the section; drag its bottom edge to change it. */
 	rows?: number;
+	/** "full" lets blocks reach the edges of the screen. */
+	width?: "normal" | "full";
+	divider?: "none" | "slant" | "curve" | "wave";
+	/** Which part of the background photo stays in view, e.g. "50% 30%". */
+	bgPos?: string;
+	/** The section has its own phone layout (blocks' `m` positions) instead of stacking automatically. */
+	mobile?: boolean;
+	mrows?: number;
 	blocks: Block[];
 };
-export type PageDoc = { title: string; description: string; sections: Section[] };
+export type PageDoc = { title: string; description: string; image?: string; noindex?: boolean; sections: Section[] };
 
 export type EventDetails = {
 	title: string;
@@ -54,6 +118,7 @@ export type EventDoc = { details: EventDetails; body: string };
 export const DARK_BGS = new Set<Bg>(["navy", "navy2", "pattern", "photo", "photo-fixed"]);
 
 export const contentRows = (s: Section) => Math.max(0, ...s.blocks.map((b) => b.y + b.h));
+export const mobileRows = (s: Section) => Math.max(1, s.mrows ?? 0, ...s.blocks.map((b) => (b.m ? b.m.y + b.m.h : 0)));
 export const rowsOf = (s: Section) => Math.max(1, s.rows ?? 0, contentRows(s));
 
 /**

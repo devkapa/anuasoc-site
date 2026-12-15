@@ -12,6 +12,10 @@ export type SiteProps = {
 	location: string;
 	nav: NavItem[];
 	socials: Social[];
+	/** Site-wide colours; empty keeps the default. */
+	palette?: { navy?: string; navy2?: string; sage?: string; mist?: string; accent?: string };
+	fonts?: { heading?: string; body?: string };
+	announcement?: { on: boolean; text: string; url: string };
 };
 export type EventSummary = { id: string; title: string; start: string; end?: string; image?: string };
 export type Metadata = { site: SiteProps; events: EventSummary[]; path: string; editing?: boolean };
@@ -121,9 +125,52 @@ export function SiteFooter({ site, path = "/" }: { site: SiteProps; path?: strin
 	);
 }
 
+/** Fonts the site can use (all self-hosted under /fonts, SIL Open Font License). */
+export const FONTS: Record<string, { stack: string; kind: "serif" | "sans" }> = {
+	"Playfair Display": { stack: "'Playfair Display', Georgia, serif", kind: "serif" },
+	"DM Serif Display": { stack: "'DM Serif Display', Georgia, serif", kind: "serif" },
+	Lora: { stack: "'Lora', Georgia, serif", kind: "serif" },
+	Lato: { stack: "'Lato', 'Helvetica Neue', Arial, sans-serif", kind: "sans" },
+	Inter: { stack: "'Inter', 'Helvetica Neue', Arial, sans-serif", kind: "sans" },
+	Montserrat: { stack: "'Montserrat', 'Helvetica Neue', Arial, sans-serif", kind: "sans" },
+};
+const cssColor = (v?: string) => (v && /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\))$/i.test(v.trim()) ? v.trim() : "");
+
+/** Site-wide colours and fonts from Site settings. */
+export function SiteStyle({ site }: { site: SiteProps }) {
+	const p = site.palette ?? {};
+	const vars: string[] = [];
+	if (cssColor(p.navy)) vars.push(`--navy:${cssColor(p.navy)};--ink:${cssColor(p.navy)}`);
+	if (cssColor(p.navy2)) vars.push(`--navy-2:${cssColor(p.navy2)}`);
+	if (cssColor(p.sage)) vars.push(`--sage:${cssColor(p.sage)}`);
+	if (cssColor(p.mist)) vars.push(`--mist:${cssColor(p.mist)}`);
+	if (cssColor(p.accent)) vars.push(`--accent:${cssColor(p.accent)}`);
+	if (site.fonts?.heading && FONTS[site.fonts.heading]) vars.push(`--serif:${FONTS[site.fonts.heading].stack}`);
+	if (site.fonts?.body && FONTS[site.fonts.body]) vars.push(`--sans:${FONTS[site.fonts.body].stack}`);
+	return vars.length ? <style dangerouslySetInnerHTML={{ __html: `:root{${vars.join(";")}}` }} /> : null;
+}
+
+export function Announcement({ site }: { site: SiteProps }) {
+	const a = site.announcement;
+	if (!a?.on || !a.text) return null;
+	return (
+		<div className="announce">
+			{a.url ? (
+				<a href={a.url} {...ext(a.url)}>
+					{a.text} <span aria-hidden="true">→</span>
+				</a>
+			) : (
+				<span>{a.text}</span>
+			)}
+		</div>
+	);
+}
+
 export function Chrome({ meta, children }: { meta: Metadata; children: ReactNode }) {
 	return (
 		<>
+			<SiteStyle site={meta.site} />
+			<Announcement site={meta.site} />
 			<SiteHeader site={meta.site} path={meta.path} />
 			<main id="main">{children}</main>
 			<SiteFooter site={meta.site} path={meta.path} />
