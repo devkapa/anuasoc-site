@@ -264,33 +264,24 @@ export function BlockPanel({ doc, bid, change, upload }: { doc: PageDoc; bid: st
 					<Field label="Link" hint="A page like /events, a web address, or mailto:someone@example.com">
 						<Text value={b.url} onChange={(url) => set({ url } as any)} />
 					</Field>
-					<Field label="Style">
-						<div className="ed-seg" style={{ background: "#0f2037", gap: 6, padding: 8 }}>
+					<div className="ed-f">
+						<span>Style</span>
+						<div className="ed-btnstyles">
 							{(
 								[
-									["pill", "btn btn-pill"],
-									["pill-navy", "btn btn-pill-dark btn-sans"],
-									["navy", "btn btn-dark"],
-									["outline", "btn btn-outline"],
+									["pill", "White", { background: "#fff", color: "#0f2037", borderRadius: 99 }],
+									["pill-navy", "Navy, round", { background: "#0f2037", color: "#fff", borderRadius: 99, boxShadow: "0 0 0 1px rgba(255,255,255,.35)" }],
+									["navy", "Navy, square", { background: "#0f2037", color: "#fff", borderRadius: 0, boxShadow: "0 0 0 1px rgba(255,255,255,.35)" }],
+									["outline", "Outline", { background: "transparent", color: "#fff", borderRadius: 99, boxShadow: "inset 0 0 0 1px #fff" }],
 								] as const
-							).map(([v, cls]) => (
-								<button
-									key={v}
-									type="button"
-									className={b.style === v ? "on" : undefined}
-									style={{ background: b.style === v ? "rgba(255,255,255,.18)" : "transparent", height: 44 }}
-									onClick={() => set({ style: v } as any)}
-								>
-									<span
-										className={cls}
-										style={{ padding: "6px 12px", fontSize: 12, pointerEvents: "none", fontFamily: "Georgia, serif", ...(v === "navy" ? { outline: "1px solid rgba(255,255,255,.3)" } : {}), ...(v === "outline" ? { color: "#fff" } : {}) }}
-									>
-										Aa
-									</span>
+							).map(([v, name, st]) => (
+								<button key={v} type="button" className={b.style === v ? "on" : undefined} onClick={() => set({ style: v } as any)}>
+									<span style={{ ...st, display: "inline-block", padding: "7px 16px", fontFamily: "Georgia, serif", fontSize: 13 }}>Button</span>
+									<small>{name}</small>
 								</button>
 							))}
 						</div>
-					</Field>
+					</div>
 					<Field label="Position in its box">
 						<Seg value={b.align} options={[["left", "Left"], ["center", "Centre"], ["right", "Right"]]} onChange={(align) => set({ align } as any)} />
 					</Field>

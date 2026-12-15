@@ -9,7 +9,7 @@ import { ArrowDown, ArrowUp, BringToFront, Copy, ImageUp, Pencil, Plus, SendToBa
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Chrome, type Metadata } from "../site/chrome";
-import { COLS, ROW, type Block, type BlockType, type EventDoc, type PageDoc, type Section } from "../site/model";
+import { COLS, ROW, contentRows, rowsOf, type Block, type BlockType, type EventDoc, type PageDoc, type Section } from "../site/model";
 import { EventBody, SectionView, cx } from "../site/render";
 import { RichText } from "./richtext";
 import { SECTION_TEMPLATES, addBlock, deleteBlock, deleteSection, duplicateBlock, duplicateSection, findBlock, insertSection, moveSection, placeBlock, restack, updateBlock } from "./ops";
@@ -48,6 +48,15 @@ export function Frame({ children, onDoc }: { children: ReactNode; onDoc?: (d: Do
 			`<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="${siteCss}"><link rel="stylesheet" href="${edCss}"></head><body class="ed-canvas"><div id="ed-root"></div></body></html>`,
 		);
 		doc.close();
+		// Links and buttons in the preview are for editing, not following.
+		doc.addEventListener(
+			"click",
+			(e) => {
+				if ((e.target as Element)?.closest?.("a[href], button[type=submit]") && !(e.target as Element).closest(".ed-ui")) e.preventDefault();
+			},
+			true,
+		);
+		doc.addEventListener("submit", (e) => e.preventDefault(), true);
 		setMount(doc.getElementById("ed-root"));
 		onDoc?.(doc);
 		return () => onDoc?.(null);
@@ -137,7 +146,13 @@ export function PageCanvas({ doc, meta, api }: { doc: PageDoc; meta: Metadata; a
 		let moved = false;
 		let finish: (() => void) | null = null;
 		let cur = { sid: s.id, x: b.x, y: b.y, w: b.w, h: b.h };
-		const startRows = Math.max(0, ...s.blocks.filter((o) => o.id !== b.id).map((o) => o.y + o.h), b.y);
+		const pinned = new Set<string>();
+		// Like Squarespace, a section keeps its height while you move things around inside it.
+		const pin = (sid: string) => {
+			if (pinned.has(sid)) return;
+			pinned.add(sid);
+			api.live((d) => ({ ...d, sections: d.sections.map((z: Section) => (z.id === sid ? { ...z, rows: rowsOf(z) } : z)) }));
+		};
 
 		const onMove = (ev: PointerEvent) => {
 			const dx = ev.clientX - start.x;
@@ -146,6 +161,7 @@ export function PageCanvas({ doc, meta, api }: { doc: PageDoc; meta: Metadata; a
 			if (!moved) {
 				moved = true;
 				finish = api.begin();
+				pin(s.id);
 			}
 			if (!handle) {
 				// Moving: follow the pointer into whichever section it's over.
@@ -156,8 +172,10 @@ export function PageCanvas({ doc, meta, api }: { doc: PageDoc; meta: Metadata; a
 				const top = m0.rect.top + box.top + dy - m.rect.top;
 				const x = Math.max(0, Math.min(COLS - b.w, nearest(m.xs, left)));
 				// A block can sit a little below the others; drag further and it moves into the next section.
-				const others = docRef.current.sections.find((z) => z.id === sid)?.blocks.filter((o) => o.id !== b.id) ?? [];
-				const floor = Math.max(sid === s.id ? startRows : 0, others.length ? Math.max(...others.map((o) => o.y + o.h)) : 0) + 6;
+				pin(sid);
+				const target = docRef.current.sections.find((z) => z.id === sid);
+				const others = target?.blocks.filter((o) => o.id !== b.id) ?? [];
+				const floor = Math.max((target?.rows ?? 0) - b.h, others.length ? Math.max(...others.map((o) => o.y + o.h)) : 0) + 6;
 				const y = Math.max(0, Math.min(floor, rowLine(m, top)));
 				if (sid !== cur.sid || x !== cur.x || y !== cur.y) {
 					cur = { ...cur, sid, x, y };
@@ -204,6 +222,10 @@ export function PageCanvas({ doc, meta, api }: { doc: PageDoc; meta: Metadata; a
 
 	function primary(b: Block) {
 		if (b.type === "text") api.setEditing(b.id);
+		else if (b.type === "button") {
+			api.setEditing(b.id);
+			api.openPanel({ kind: "block", bid: b.id });
+		}
 		else if (b.type === "image") api.pickImage((src) => api.change((d) => updateBlock(d, b.id, { src } as any)));
 		else api.openPanel({ kind: "block", bid: b.id });
 	}
@@ -219,13 +241,16 @@ export function PageCanvas({ doc, meta, api }: { doc: PageDoc; meta: Metadata; a
 				style={p.style}
 				onPointerDown={(e) => startDrag(e, s, b)}
 				onDoubleClick={(e) => {
+					e.preventDefault();
 					if (b.type === "text" && !editing) {
 						clickAt.current = { x: e.clientX, y: e.clientY };
 						api.setEditing(b.id);
 					} else if (!editing) primary(b);
 				}}
 			>
-				{editing && b.type === "text" ? (
+				{editing && b.type === "button" ? (
+					<ButtonEditing b={b} api={api} />
+				) : editing && b.type === "text" ? (
 					<TextEditing
 						b={b}
 						api={api}
@@ -341,6 +366,32 @@ export function PageCanvas({ doc, meta, api }: { doc: PageDoc; meta: Metadata; a
 												</div>
 											</div>
 												</div>
+											</div>
+											<div
+												className="ed-sec-resize ed-ui"
+												title="Drag to make the section taller or shorter"
+												onPointerDown={(e) => {
+													e.stopPropagation();
+													e.preventDefault();
+													const win = (e.currentTarget as HTMLElement).ownerDocument.defaultView!;
+													const startY = e.clientY;
+													const startRows = rowsOf(s);
+													const min = Math.max(1, contentRows(s));
+													const finish = api.begin();
+													const move = (ev: PointerEvent) => {
+														const rows = Math.max(min, startRows + Math.round((ev.clientY - startY) / ROW));
+														api.live((d) => ({ ...d, sections: d.sections.map((z: Section) => (z.id === s.id ? { ...z, rows } : z)) }));
+													};
+													const up = () => {
+														win.removeEventListener("pointermove", move);
+														win.removeEventListener("pointerup", up);
+														finish();
+													};
+													win.addEventListener("pointermove", move);
+													win.addEventListener("pointerup", up);
+												}}
+											>
+												<span />
 											</div>
 											<div className="ed-add-sec ed-ui" onPointerDown={(e) => e.stopPropagation()}>
 												<button className="ed-pill" onClick={() => setMenu(menu?.kind === "section" && menu.sid === s.id ? null : { kind: "section", sid: s.id })}>
@@ -510,6 +561,47 @@ function TextEditing({ b, api, clickAt, place }: { b: Block & { type: "text" }; 
 				editor.commands.focus();
 			}}
 		/>
+	);
+}
+
+/** Type straight into a button's label; its link and style are in the panel. */
+function ButtonEditing({ b, api }: { b: Block & { type: "button" }; api: CanvasApi }) {
+	const ref = useRef<HTMLSpanElement>(null);
+	useEffect(() => {
+		const el = ref.current;
+		if (!el) return;
+		el.textContent = b.label; // set once; React doesn't re-render it while typing (that moved the cursor)
+		el.focus();
+		const sel = el.ownerDocument.getSelection();
+		const range = el.ownerDocument.createRange();
+		range.selectNodeContents(el);
+		sel?.removeAllRanges();
+		sel?.addRange(range);
+		const finish = api.begin();
+		return () => finish();
+	}, []);
+	const cls = ({ pill: "btn btn-pill", "pill-navy": "btn btn-pill-dark btn-sans", navy: "btn btn-dark", outline: "btn btn-outline" } as Record<string, string>)[b.style];
+	return (
+		<div className="bt" style={{ textAlign: b.align }}>
+			<span className={cls ?? "btn btn-pill"} style={{ cursor: "text" }}>
+				<span
+					ref={ref}
+					contentEditable
+					suppressContentEditableWarning
+					style={{ outline: "none" }}
+					onInput={(e) => {
+						const label = (e.currentTarget.textContent ?? "").replace(/\s+/g, " ");
+						api.live((d) => updateBlock(d, b.id, { label } as any));
+					}}
+					onKeyDown={(e) => {
+						if (e.key === "Enter") {
+							e.preventDefault();
+							api.setEditing(null);
+						}
+					}}
+				/>
+			</span>
+		</div>
 	);
 }
 

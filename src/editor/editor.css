@@ -199,3 +199,13 @@
 .ed-spacing .size button:hover { background: #dfe4ec; }
 .ed-spacing .size b { min-width: 34px; text-align: center; font-size: 13px; }
 .ed-spacing .reset { justify-self: start; border: 0; background: none; padding: 0; color: #3b6fd8; font-size: 12px; cursor: pointer; }
+
+/* Drag the bottom edge of a section to change its height */
+.ed-sec-resize { position: absolute; z-index: 56; right: 24px; bottom: -6px; width: 120px; height: 12px; cursor: ns-resize; display: grid; place-items: center; }
+.ed-sec-resize span { width: 48px; height: 6px; border-radius: 3px; background: #3b6fd8; box-shadow: 0 0 0 2px #fff; }
+.ed-sec-resize:hover span { background: #2f5fc4; }
+
+.ed-btnstyles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ed-btnstyles button { display: grid; justify-items: center; gap: 6px; padding: 12px 6px 8px; border: 1px solid #d3d8e0; border-radius: 10px; background: #1d3557; cursor: pointer; }
+.ed-btnstyles button.on { outline: 2px solid #3b6fd8; outline-offset: 2px; }
+.ed-btnstyles small { color: #dbe3f3; font-size: 11px; }

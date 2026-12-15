@@ -31,6 +31,8 @@ export type Section = {
 	height: "auto" | "short" | "tall";
 	padTop: Space;
 	padBottom: Space;
+	/** Height of the grid in rows. Moving blocks up doesn't shrink the section; drag its bottom edge to change it. */
+	rows?: number;
 	blocks: Block[];
 };
 export type PageDoc = { title: string; description: string; sections: Section[] };
@@ -51,7 +53,8 @@ export type EventDoc = { details: EventDetails; body: string };
 
 export const DARK_BGS = new Set<Bg>(["navy", "navy2", "pattern", "photo", "photo-fixed"]);
 
-export const rowsOf = (s: Section) => Math.max(1, ...s.blocks.map((b) => b.y + b.h));
+export const contentRows = (s: Section) => Math.max(0, ...s.blocks.map((b) => b.y + b.h));
+export const rowsOf = (s: Section) => Math.max(1, s.rows ?? 0, contentRows(s));
 
 /**
  * Phones stack blocks in reading order. Blocks that sit side by side (their rows overlap)
