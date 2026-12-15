@@ -20,7 +20,7 @@ I built this when I became ASOC Secretary in 2026, to move the society off Squar
 - **Safety:** undo/redo, autosaved drafts, preview mode, and version history with restore. Every Publish is one Git commit tagged with who made it.
 - **Sign-in:** Google or an emailed code, limited to the committee's society accounts. Nobody needs a GitHub account.
 
-**Automatically:** new Instagram posts about ASOC events become events on the site within the hour (see below).
+**Automatically:** new Instagram posts about ASOC events become events on the site within 15 minutes (see below).
 
 ## How it works
 
@@ -28,7 +28,7 @@ I built this when I became ASOC Secretary in 2026, to move the society off Squar
 Visitors ──▶ Cloudflare Pages (static HTML from Astro)
 Committee ─▶ /admin ─▶ Cloudflare Access (Google / email code)
                    └─▶ Pages Function ─▶ GitHub API ─▶ commit to main ─▶ Pages rebuilds (~1 min)
-Instagram ─▶ Worker (hourly) ─▶ Workers AI sorts posts ─▶ commits new events
+Instagram ─▶ Worker (every 15 min) ─▶ Workers AI sorts posts ─▶ commits new events
 ```
 
 - **Content is JSON in Git.** There's no database. `content/pages/*.json` holds the pages (sections → blocks with grid positions), `content/events/*.json` the events, `content/site.json` the menu, header, footer, colours and contact details, and `content/library.json` the saved sections. Images go in `public/images/`.
@@ -38,7 +38,7 @@ Instagram ─▶ Worker (hourly) ─▶ Workers AI sorts posts ─▶ commits ne
 
 ## Instagram → events
 
-`workers/instagram-sync/` is a Cloudflare Worker that runs hourly:
+`workers/instagram-sync/` is a Cloudflare Worker that runs every 15 minutes:
 
 1. It reads @anuasoc's posts through the Graph API, using a Meta Business Suite system-user token that never expires.
 2. Posts tagged `#asocevent` are always events. Everything else is classified by Workers AI (free tier) as event, sponsor opportunity, admin or other, and gets a title, date, time and venue pulled from the caption.

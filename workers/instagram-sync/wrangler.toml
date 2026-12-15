@@ -14,7 +14,7 @@ binding = "STATE"
 id = "942bc83e3e2041e1afc57ed14db39d95"   # KV namespace "asoc-instagram-sync"
 
 [triggers]
-crons = ["17 * * * *"]     # hourly (each run handles up to MAX_AI_PER_RUN new posts)
+crons = ["*/15 * * * *"]   # every 15 minutes (each run handles up to MAX_AI_PER_RUN new posts)
 
 [vars]
 GITHUB_REPO = "devkapa/anuasoc-site"     # owner/repo of the website
