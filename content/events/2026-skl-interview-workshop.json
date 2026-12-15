@@ -1,0 +1,25 @@
+{
+  "root": {
+    "props": {
+      "title": "Interview Walkthrough & Preparation Workshop with SKL",
+      "start": "2026-09-23T18:00",
+      "end": "2026-09-23T20:00",
+      "location": "Baldessin Precinct W121",
+      "image": "",
+      "ticketUrl": "",
+      "instagramUrl": "",
+      "gallery": [],
+      "draft": "no",
+      "source": "ASOC LinkedIn"
+    }
+  },
+  "content": [
+    {
+      "type": "Text",
+      "props": {
+        "id": "Text-1",
+        "body": "<p>Are you nervous about interviews and unsure how to get prepared? Come along to our Interview Walkthrough &amp; Preparation Workshop featuring representatives from SKL! A chance to learn essential skills and interview techniques directly from SKL experts. There will be opportunities for you to practice with peers and with live mock interviews.</p>\n<p>📅 23rd Sep | 6-8PM<br>📍 Baldessin Precinct W121<br>🍕 Food provided</p>\n<p>The night will include:<br>→ 30min Presentation from SKL<br>→ 30min Peer interview practice<br>→ 15min Live mock interviews<br>→ 15min Additional questions and discussions</p>"
+      }
+    }
+  ]
+}

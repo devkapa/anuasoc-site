@@ -1,0 +1,29 @@
+{
+  "root": {
+    "props": {
+      "title": "Events",
+      "description": "Upcoming and past ANU Actuarial Society events."
+    }
+  },
+  "content": [
+    {
+      "type": "PageHero",
+      "props": {
+        "id": "PageHero-15",
+        "title": "Events_._",
+        "subtitle": "Socials, workshops, careers nights and trips — run by students, with our sponsors.",
+        "image": "/images/site/page-header-crowd.jpg"
+      }
+    },
+    {
+      "type": "EventsList",
+      "props": {
+        "id": "EventsList-16",
+        "upcomingTitle": "Upcoming events.",
+        "emptyText": "<p>Our next events will be announced here soon. Follow us on <a href=\"https://www.instagram.com/anuasoc/\" target=\"_blank\" rel=\"noopener\">Instagram</a> and <a href=\"https://campus.hellorubric.com/?tab=memberships&s=3422\" target=\"_blank\" rel=\"noopener\">become a member</a> to hear first.</p>",
+        "pastTitle": "Past events.",
+        "pastIntro": "A record of what ASOC has run over the years."
+      }
+    }
+  ]
+}

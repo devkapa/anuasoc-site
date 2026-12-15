@@ -1,0 +1,54 @@
+/* The editor's own screens. The page preview uses the website's stylesheet instead. */
+/* Puck copies these styles into the preview frame too, so nothing here may target body or plain elements. */
+.adm, .adm-splash, .adm-status { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.adm { min-height: 100vh; color: #1c2434; background: #f4f5f7; }
+
+.adm-splash { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; background: #0f2037; color: #fff; }
+.adm-splash .adm-muted { color: #b9c2d3; }
+
+.adm-top { display: flex; align-items: center; gap: 14px; padding: 12px 24px; background: #0f2037; color: #fff; }
+.adm-top h1 { font-size: 18px; font-weight: 600; margin: 0; }
+.adm-spacer { flex: 1; }
+.adm-user { font-size: 13px; color: #b9c2d3; }
+
+.adm-main { max-width: 860px; margin: 0 auto; padding: 24px 20px 64px; }
+.adm-card { background: #fff; border: 1px solid #e1e4ea; border-radius: 12px; padding: 18px 20px; margin: 18px 0; }
+.adm-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.adm-card h2 { font-size: 18px; margin: 0; }
+.adm-card h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #6b7385; margin: 18px 0 6px; }
+.adm-card details { margin-top: 14px; }
+.adm-card summary { cursor: pointer; font-size: 14px; color: #3b4559; }
+
+.adm-list { list-style: none; margin: 6px 0 0; padding: 0; }
+.adm-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid #eef0f3; }
+.adm-row:first-child { border-top: 0; }
+.adm-row-main { flex: 1; display: grid; gap: 2px; text-align: left; padding: 10px 8px; border: 0; background: none; cursor: pointer; border-radius: 8px; font: inherit; color: inherit; }
+.adm-row-main:hover { background: #f1f4f9; }
+.adm-row-title { font-weight: 600; font-size: 15px; }
+.adm-row-sub { font-size: 13px; color: #6b7385; }
+.adm-badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: #fde9c8; color: #7a4b00; font-size: 11px; font-weight: 600; vertical-align: 2px; }
+
+.adm-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid #0f2037; background: #0f2037; color: #fff; font: 600 14px/1.2 inherit; font-family: inherit; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.adm-btn:disabled { opacity: .6; cursor: default; }
+.adm-btn-quiet { background: #fff; color: #0f2037; border-color: #c9ccd1; }
+.adm-link { padding: 6px 8px; border: 0; background: none; color: #2550a8; font: inherit; font-size: 13px; cursor: pointer; text-decoration: none; }
+.adm-link:hover { text-decoration: underline; }
+.adm-light { color: #dbe3f3; }
+.adm-danger { color: #b42318; }
+
+.adm-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 14px 0 4px; padding: 14px; background: #f6f8fb; border-radius: 10px; }
+.adm-form label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+.adm-form input { padding: 8px 10px; border: 1px solid #c9ccd1; border-radius: 8px; font: inherit; font-weight: 400; min-width: 220px; }
+.adm-error { flex-basis: 100%; margin: 0; color: #b42318; font-size: 13px; }
+
+.adm-muted { color: #6b7385; font-size: 14px; line-height: 1.5; }
+.adm-note { padding: 10px 14px; border-radius: 10px; background: #fff4d6; color: #5c4300; font-size: 14px; }
+
+.adm-editor { position: relative; height: 100vh; }
+.adm-actions { display: flex; gap: 8px; align-items: center; }
+.adm-status { position: fixed; z-index: 1000; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; max-width: min(640px, 92vw); padding: 10px 14px; border-radius: 10px; font-size: 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); }
+.adm-status button { border: 0; background: none; font-size: 18px; cursor: pointer; color: inherit; }
+.adm-status a { color: inherit; font-weight: 600; }
+.adm-status-info { background: #0f2037; color: #fff; }
+.adm-status-ok { background: #e3f4e8; color: #14532d; }
+.adm-status-error { background: #fde8e6; color: #8a1c12; }

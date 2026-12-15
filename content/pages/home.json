@@ -1,0 +1,72 @@
+{
+  "root": {
+    "props": {
+      "title": "",
+      "description": "Connecting ANU students to the actuarial world."
+    }
+  },
+  "content": [
+    {
+      "type": "HomeHero",
+      "props": {
+        "id": "HomeHero-1",
+        "title": "The ANU Actuarial Society",
+        "subtitle": "Connecting students to the Actuarial World."
+      }
+    },
+    {
+      "type": "Intro",
+      "props": {
+        "id": "Intro-2",
+        "text": "<p>The ANU Actuarial Society is a student-run and led society that focuses on the social, educational and professional development of its members.</p>"
+      }
+    },
+    {
+      "type": "Feature",
+      "props": {
+        "id": "Feature-3",
+        "eyebrow": "Discover the latest opportunities.",
+        "title": "See the latest news, updates, and opportunities provided by our sponsors.",
+        "buttonLabel": "Learn More",
+        "buttonUrl": "/sponsors",
+        "image": "/images/site/home-opportunities.jpg",
+        "background": "sage",
+        "imageSide": "right"
+      }
+    },
+    {
+      "type": "Feature",
+      "props": {
+        "id": "Feature-4",
+        "eyebrow": "Get involved.",
+        "title": "Meet new friends and further develop your career at one of our events.",
+        "buttonLabel": "Learn More",
+        "buttonUrl": "/events",
+        "image": "/images/site/home-events.jpg",
+        "background": "light",
+        "imageSide": "left"
+      }
+    },
+    {
+      "type": "CallToAction",
+      "props": {
+        "id": "CallToAction-5",
+        "title": "Become a member.",
+        "text": "Membership is free. Join on Rubric to hear first about our events, newsletters and opportunities from our sponsors.",
+        "buttonLabel": "Sign Up",
+        "buttonUrl": "https://campus.hellorubric.com/?tab=memberships&s=3422",
+        "style": "band"
+      }
+    },
+    {
+      "type": "ContactBand",
+      "props": {
+        "id": "ContactBand-6",
+        "title": "Contact us.",
+        "text": "Feel free to contact us at any time if you have any questions or simply want to reach out!",
+        "buttonLabel": "Get in Touch",
+        "buttonUrl": "/contact"
+      }
+    }
+  ]
+}

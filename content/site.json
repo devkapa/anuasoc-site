@@ -1,0 +1,58 @@
+{
+  "root": {
+    "props": {
+      "siteName": "ANU Actuarial Society",
+      "tagline": "Connecting ANU students to the actuarial world.",
+      "membershipLabel": "Sign Up",
+      "membershipUrl": "https://campus.hellorubric.com/?tab=memberships&s=3422",
+      "generalEmail": "asoc@anu.edu.au",
+      "sponsorshipEmail": "corporaterelations.anuasoc@gmail.com",
+      "location": "The Australian National University, Canberra, Acton, ACT, 2601.",
+      "nav": [
+        {
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Sponsors",
+          "href": "/sponsors"
+        },
+        {
+          "label": "Events",
+          "href": "/events"
+        },
+        {
+          "label": "Publications",
+          "href": "/publications"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact"
+        },
+        {
+          "label": "Resources",
+          "href": "/resources"
+        }
+      ],
+      "socials": [
+        {
+          "name": "Instagram",
+          "url": "https://www.instagram.com/anuasoc/"
+        },
+        {
+          "name": "LinkedIn",
+          "url": "https://www.linkedin.com/company/anuasoc/"
+        },
+        {
+          "name": "Facebook",
+          "url": "https://www.facebook.com/ANUASOC"
+        },
+        {
+          "name": "Linktree",
+          "url": "https://linktr.ee/anuasoc"
+        }
+      ]
+    }
+  },
+  "content": []
+}

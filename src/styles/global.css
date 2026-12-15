@@ -140,6 +140,7 @@ em, .italic { font-style: italic; }
 .year-heading h3 { margin: 0; font-size: 2rem; }
 .year-heading span { opacity: .6; font-size: 14px; }
 .empty { border: 1px dashed rgba(255,255,255,.35); padding: 36px; text-align: center; color: var(--muted); }
+.empty > :first-child { margin-top: 0; } .empty > :last-child { margin-bottom: 0; }
 .event-detail { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
 .event-detail .poster { width: 100%; height: auto; }
 .event-detail.solo { grid-template-columns: minmax(0, 760px); }

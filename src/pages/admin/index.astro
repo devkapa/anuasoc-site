@@ -1,0 +1,18 @@
+---
+import Admin from '../../puck/admin/Admin';
+// Cloudflare Pages sets this while building; edits from a test deployment go to its own branch.
+const branch = process.env.CF_PAGES_BRANCH || process.env.ASOC_EDIT_BRANCH || 'main';
+---
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Edit the website — ANU Actuarial Society</title>
+  <link rel="icon" href="/images/site/favicon.ico" />
+</head>
+<body style="margin:0">
+  <Admin client:only="react" branch={branch} />
+</body>
+</html>

@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { site } from '../puck/content';
+
+interface Props { title?: string; description?: string; image?: string; noindex?: boolean; }
+const { title, description = site.tagline, image = '/images/site/social-share.png', noindex = false } = Astro.props;
+const pageTitle = title && title !== site.siteName ? `${title} — ${site.siteName}` : site.siteName;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(path, Astro.site).href;
+---
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/images/site/favicon.ico" />
+  <meta property="og:site_name" content={site.siteName} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(image, Astro.site).href} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="preload" href="/fonts/playfair-display-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/lato-300.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body>
+  <slot />
+  <script is:inline>
+    (function () {
+      var b = document.querySelector('.burger');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var open = document.body.classList.toggle('menu-open');
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "root": {
+    "props": {
+      "title": "Department of Treasury Interview Workshop",
+      "start": "2024-04-23T18:00",
+      "end": "2024-04-23T20:00",
+      "location": "",
+      "image": "/images/events/department-of-treasury-interview-workshop.jpeg",
+      "ticketUrl": "",
+      "instagramUrl": "",
+      "gallery": [],
+      "draft": "no",
+      "source": "anuasoc.com (Squarespace)"
+    }
+  },
+  "content": [
+    {
+      "type": "Text",
+      "props": {
+        "id": "Text-1",
+        "body": "<p>ASOC has some exciting news to share! We have collaborated with the Department of Treasury to conduct an interview workshop. This workshop will include a presentation on the following:</p>\n<ul>\n<li><p>How to prepare for interviews</p>\n</li>\n<li><p>What are the ideal responses for certain questions</p>\n</li>\n<li><p>How to manage nerves</p>\n</li>\n<li><p>How to choose good referees for applications</p>\n</li>\n<li><p>Psychometric testing</p>\n</li>\n</ul>\n<p>Further, we will break off into groups, with each group having one representative. They will go through some general questions and conduct mock interviews as well as provide feedback on them.</p>\n<p>🗓️Date: 23rd April</p>\n<p>⏰ Time: 6- 8pm</p>\n<p>🏢 Location: Marie Reay Room 2.02</p>\n<p>Don’t forget to save the date and we will see you all there!</p>"
+      }
+    }
+  ]
+}

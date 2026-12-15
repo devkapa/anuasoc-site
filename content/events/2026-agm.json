@@ -1,0 +1,25 @@
+{
+  "root": {
+    "props": {
+      "title": "2026 AGM & Elections",
+      "start": "2026-10-15T18:00",
+      "end": "2026-10-15T20:00",
+      "location": "Marie Reay Superfloor",
+      "image": "",
+      "ticketUrl": "",
+      "instagramUrl": "",
+      "gallery": [],
+      "draft": "no",
+      "source": "ASOC LinkedIn"
+    }
+  },
+  "content": [
+    {
+      "type": "Text",
+      "props": {
+        "id": "Text-1",
+        "body": "<p>🗳️ ANU Actuarial Society | 2026 AGM &amp; Elections</p>\n<p>The ANU Actuarial Society’s 2026 AGM and Elections are coming up!</p>\n<p>Join us on 6–8 PM, Thursday 15 October at the Marie Reay Superfloor as we reflect on the year, celebrate our achievements, and elect the next committee to lead the Society into 2027.</p>\n<p>📅 Date: Thursday, 15 October<br>⏰ Time: 6–8 PM<br>📍 Location: Marie Reay Superfloor</p>\n<p>Thank you for coming to ASOC’s 2026 Annual General Meeting (AGM). We greatly appreciate your participation 😊 Meet the new executive team for 2027 on our <a href=\"/about\">About page</a>.</p>"
+      }
+    }
+  ]
+}

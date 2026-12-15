@@ -1,0 +1,49 @@
+{
+  "root": {
+    "props": {
+      "title": "Contact",
+      "description": "Get in touch with the ANU Actuarial Society."
+    }
+  },
+  "content": [
+    {
+      "type": "PageHero",
+      "props": {
+        "id": "PageHero-22",
+        "title": "Contact _us_.",
+        "subtitle": "",
+        "image": "/images/site/page-header-crowd.jpg"
+      }
+    },
+    {
+      "type": "ContactForm",
+      "props": {
+        "id": "ContactForm-23"
+      }
+    },
+    {
+      "type": "InfoList",
+      "props": {
+        "id": "InfoList-24",
+        "title": "Feel free to contact us at any time if you have any questions or simply want to reach out!",
+        "items": [
+          {
+            "title": "Location",
+            "body": "<p>The Australian National University, Canberra, Acton, ACT, 2601.</p>",
+            "open": "yes"
+          },
+          {
+            "title": "General Inquiries",
+            "body": "<p>If you have any questions or want to reach out, feel free to contact us by the email below.<br><a href=\"mailto:asoc@anu.edu.au\">asoc@anu.edu.au</a></p>",
+            "open": "no"
+          },
+          {
+            "title": "Sponsorship Inquiries",
+            "body": "<p>If you have any questions about our available sponsorship packages or are interested in becoming a sponsor, feel free to contact us!<br><a href=\"mailto:corporaterelations.anuasoc@gmail.com\">corporaterelations.anuasoc@gmail.com</a></p>",
+            "open": "no"
+          }
+        ]
+      }
+    }
+  ]
+}

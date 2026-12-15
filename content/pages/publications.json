@@ -1,0 +1,56 @@
+{
+  "root": {
+    "props": {
+      "title": "Publications",
+      "description": "Get an insight into ASOC’s monthly events, progress, achievements, news and updates through the finely-tailored publications."
+    }
+  },
+  "content": [
+    {
+      "type": "PageHero",
+      "props": {
+        "id": "PageHero-17",
+        "title": "_Publications_",
+        "subtitle": "Get an insight into ASOC’s monthly events, progress, achievements, news and updates through the finely-tailored publications.",
+        "image": "/images/site/pattern-dark.png"
+      }
+    },
+    {
+      "type": "LinkCards",
+      "props": {
+        "id": "LinkCards-18",
+        "items": [
+          {
+            "title": "2026 Careers Guidebook",
+            "description": "Application processes, career pathways and Q&As from our sponsors. Available to members.",
+            "url": "https://linktr.ee/anuasoc",
+            "image": ""
+          },
+          {
+            "title": "Newsletter Vol. 1",
+            "description": "",
+            "url": "https://drive.google.com/file/d/1vPaDUBPCcfgcrmnBH4JzF6E-EGD4tNEL/view?usp=sharing",
+            "image": "/images/publications/newsletter-cover.png"
+          },
+          {
+            "title": "Newsletter Vol. 2",
+            "description": "",
+            "url": "https://drive.google.com/file/d/1yfA6QK4Stewkk4cLG_XEaq0RlcnY802J/view?usp=sharing",
+            "image": "/images/publications/newsletter-cover.png"
+          }
+        ]
+      }
+    },
+    {
+      "type": "CallToAction",
+      "props": {
+        "id": "CallToAction-19",
+        "title": "Subscribe to our Newsletter.",
+        "text": "Become an ASOC member to receive our newsletters.",
+        "buttonLabel": "Sign Up",
+        "buttonUrl": "https://campus.hellorubric.com/?tab=memberships&s=3422",
+        "style": "band"
+      }
+    }
+  ]
+}

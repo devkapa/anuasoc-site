@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageRender from '../puck/PageRender';
+import { pages, pagePath, metaFor } from '../puck/content';
+
+export function getStaticPaths() {
+  return pages.map((p) => ({ params: { slug: p.id === 'home' ? undefined : p.id }, props: { page: p } }));
+}
+const { page } = Astro.props;
+const { title, description } = page.data.root.props;
+---
+<Layout title={title} description={description || undefined}>
+  <PageRender kind="page" data={page.data} meta={metaFor(pagePath(page.id))} />
+</Layout>

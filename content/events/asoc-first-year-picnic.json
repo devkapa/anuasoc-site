@@ -1,0 +1,25 @@
+{
+  "root": {
+    "props": {
+      "title": "ASOC First Year Picnic",
+      "start": "2024-02-19T12:30",
+      "end": "2024-02-19T14:00",
+      "location": "",
+      "image": "/images/events/asoc-first-year-picnic.png",
+      "ticketUrl": "",
+      "instagramUrl": "",
+      "gallery": [],
+      "draft": "no",
+      "source": "anuasoc.com (Squarespace)"
+    }
+  },
+  "content": [
+    {
+      "type": "Text",
+      "props": {
+        "id": "Text-1",
+        "body": "<p>🧃 Ready to ditch the classroom and hit the great outdoors for a picnic? Get ready for some much-needed fun, fresh air, and friendship. Join us for our first-year picnic, where laughter, games, and good food await! It’s also the perfect opportunity to meet ASOC executives as well and ask questions about uni life!🧃 </p>\n<p>Details \n📅 Date: Monday 19th February (Week 1) \n⏰ Time: 12:30pm - 2pm \n📍 Location: Fellows Oval</p>"
+      }
+    }
+  ]
+}

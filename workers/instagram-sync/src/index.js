@@ -4,7 +4,7 @@
  * Every few hours it reads @anuasoc's recent posts through the Instagram API,
  * decides which ones are ASOC events (the #asocevent hashtag always counts;
  * everything else is classified by Cloudflare Workers AI, which is free at this volume),
- * and commits a Markdown event + photo to the website repo on GitHub.
+ * and commits an event (the same JSON the website editor saves) + photo to the website repo on GitHub.
  * Cloudflare Pages then rebuilds the site, so the event appears within a few minutes.
  *
  * - Several posts about the same event (countdowns, reminders) are merged: one event per date.
@@ -19,7 +19,7 @@
 const IG = 'https://graph.instagram.com';
 const GH = 'https://api.github.com';
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
-const EVENTS_DIR = 'src/content/events';
+const EVENTS_DIR = 'content/events';
 const IMAGES_DIR = 'public/images/events';
 
 export default {
@@ -207,12 +207,12 @@ async function loadEventIndex(env) {
   const branch = env.GITHUB_BRANCH || 'main';
   const files = (await gh(env, `/contents/${EVENTS_DIR}?ref=${branch}`)) || [];
   const index = new Map();
-  for (const f of files.filter((x) => x.name.endsWith('.md'))) {
+  for (const f of files.filter((x) => x.name.endsWith('.json'))) {
     const cacheKey = `meta:${f.sha}`;
     let start = await env.STATE.get(cacheKey);
     if (!start) {
       const text = await (await fetch(f.download_url)).text();
-      start = (text.match(/^start:\s*"?(\d{4}-\d{2}-\d{2})/m) || [])[1] || 'none';
+      try { start = String(JSON.parse(text).root.props.start || '').slice(0, 10) || 'none'; } catch { start = 'none'; }
       await env.STATE.put(cacheKey, start, { expirationTtl: 60 * 864e2 });
     }
     if (start !== 'none') index.set(start, { path: f.path, sha: f.sha });
@@ -229,27 +229,27 @@ async function upsertEvent(env, index, post, info, dry) {
   if (existing) {
     // Same date → same event. Add a poster if it has none; add recap photos to the gallery.
     const file = await gh(env, `/contents/${existing.path}?ref=${branch}`);
-    let text = b64decode(file.content);
-    const slug = existing.path.split('/').pop().replace(/\.md$/, '');
-    const imgPath = (text.match(/^image:\s*"?(\/images\/events\/[^"\s]+)/m) || [])[1];
+    const doc = JSON.parse(b64decode(file.content));
+    const props = doc.root.props;
+    const slug = existing.path.split('/').pop().replace(/\.json$/, '');
+    const imgPath = props.image || '';
     // A poster is "missing" if none is set, or the file it points to isn't in the repo yet.
     const imageMissing = !imgPath || !(await gh(env, `/contents/public${imgPath}?ref=${branch}`));
     let changed = false;
     if (imageMissing && imgs[0]) {
       const p = await putImage(env, imgPath ? imgPath.split('/').pop() : `${slug}.jpg`, imgs[0], dry);
-      if (!imgPath) { text = setField(text, 'image', `"${p}"`); changed = true; }
+      if (!imgPath) { props.image = p; changed = true; }
     }
     if (info.kind === 'recap' && imgs.length) {
-      const gallery = [...text.matchAll(/^\s+-\s+"?(\/images\/events\/[^"\n]+)"?$/gm)].map((m) => m[1]);
-      const add = [];
-      for (let i = 0; i < imgs.length && gallery.length + add.length < 8; i++) {
-        add.push(await putImage(env, `${slug}-recap-${post.id.slice(-6)}-${i + 1}.jpg`, imgs[i], dry));
+      const gallery = (props.gallery || []).filter((g) => g && g.image);
+      for (let i = 0; i < imgs.length && gallery.length < 8; i++) {
+        gallery.push({ image: await putImage(env, `${slug}-recap-${post.id.slice(-6)}-${i + 1}.jpg`, imgs[i], dry) });
       }
-      if (add.length) { text = setGallery(text, [...gallery, ...add]); changed = true; }
+      if (gallery.length !== (props.gallery || []).length) { props.gallery = gallery; changed = true; }
     }
-    if (!/^instagramUrl:/m.test(text)) { text = setField(text, 'instagramUrl', `"${post.permalink}"`); changed = true; }
+    if (!props.instagramUrl) { props.instagramUrl = post.permalink; changed = true; }
     if (changed && !dry) {
-      await gh(env, `/contents/${existing.path}`, { method: 'PUT', body: JSON.stringify({ message: `Instagram sync: update ${slug}`, content: b64encodeText(text), sha: file.sha, branch }) });
+      await gh(env, `/contents/${existing.path}`, { method: 'PUT', body: JSON.stringify({ message: `Instagram sync: update ${slug}`, content: b64encodeText(JSON.stringify(doc, null, 2) + '\n'), sha: file.sha, branch }) });
     }
     return { action: 'updated', path: existing.path };
   }
@@ -257,25 +257,28 @@ async function upsertEvent(env, index, post, info, dry) {
   const slug = `${date}-${slugify(info.title)}`.slice(0, 80);
   const image = imgs[0] ? await putImage(env, `${slug}.jpg`, imgs[0], dry) : '';
   const gallery = [];
-  for (let i = 1; i < Math.min(imgs.length, 5); i++) gallery.push(await putImage(env, `${slug}-${i + 1}.jpg`, imgs[i], dry));
-  const fm = [
-    '---',
-    `title: ${JSON.stringify(info.title)}`,
-    `start: ${info.start}`,
-    ...(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(info.end || '') ? [`end: ${info.end}`] : []),
-    `location: ${JSON.stringify(info.location || '')}`,
-    `image: ${JSON.stringify(image)}`,
-    ...(gallery.length ? ['gallery:', ...gallery.map((g) => `  - ${JSON.stringify(g)}`)] : []),
-    ...(info.ticketUrl ? [`ticketUrl: ${JSON.stringify(info.ticketUrl)}`] : []),
-    `instagramUrl: ${JSON.stringify(post.permalink)}`,
-    'source: "Instagram (auto-imported)"',
-    '---',
-    '',
-    cleanCaption(post.caption || ''),
-    '',
-  ].join('\n');
-  const path = `${EVENTS_DIR}/${slug}.md`;
-  if (!dry) await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `Instagram sync: add ${info.title}`, content: b64encodeText(fm), branch }) });
+  for (let i = 1; i < Math.min(imgs.length, 5); i++) gallery.push({ image: await putImage(env, `${slug}-${i + 1}.jpg`, imgs[i], dry) });
+  // Same shape as an event made in the website editor (/admin).
+  const doc = {
+    root: {
+      props: {
+        title: info.title,
+        start: info.start,
+        end: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(info.end || '') ? info.end : '',
+        location: info.location || '',
+        image,
+        ticketUrl: info.ticketUrl || '',
+        instagramUrl: post.permalink,
+        gallery,
+        draft: 'no',
+        source: 'Instagram (auto-imported)',
+      },
+    },
+    content: [{ type: 'Text', props: { id: 'Text-1', body: captionHtml(post.caption || '') } }],
+    zones: {},
+  };
+  const path = `${EVENTS_DIR}/${slug}.json`;
+  if (!dry) await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `Instagram sync: add ${info.title}`, content: b64encodeText(JSON.stringify(doc, null, 2) + '\n'), branch }) });
   index.set(date, { path });
   return { action: 'created', path };
 }
@@ -304,23 +307,22 @@ function cleanCaption(c) {
     .join('\n')
     .replace(/(^|\s)#asocevent\b/gi, '')
     .replace(/\n{3,}/g, '\n\n')
-    .trim()
-    .replace(/\n(?!\n)/g, '  \n'); // keep Instagram's line breaks in Markdown
+    .trim();
+}
+/** Instagram caption → paragraphs of HTML for the event's Text block. */
+function captionHtml(c) {
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const link = (t) => t.replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  return cleanCaption(c)
+    .split(/\n\s*\n/)
+    .map((para) => `<p>${link(esc(para.trim())).replace(/\n/g, '<br>')}</p>`)
+    .join('\n');
 }
 function canberra(iso) {
   return new Date(iso).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 function slugify(s) {
   return (s || 'event').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-') || 'event';
-}
-function setField(text, key, value) {
-  const re = new RegExp(`^${key}:.*$`, 'm');
-  return re.test(text) ? text.replace(re, `${key}: ${value}`) : text.replace(/^---\n/, `---\n${key}: ${value}\n`);
-}
-function setGallery(text, list) {
-  const block = `gallery:\n${list.map((g) => `  - "${g}"`).join('\n')}`;
-  if (/^gallery:\n(?:\s+-.*\n?)*/m.test(text)) return text.replace(/^gallery:\n(?:\s+-.*\n?)*/m, block + '\n');
-  return text.replace(/^---\n/, `---\n${block}\n`);
 }
 function b64encodeBytes(bytes) {
   let s = '';

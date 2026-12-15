@@ -1,0 +1,25 @@
+{
+  "root": {
+    "props": {
+      "title": "Trading Night with ANUQT",
+      "start": "2026-03-11T18:30",
+      "end": "2026-03-11T21:00",
+      "location": "Yukeembruk Village Hall",
+      "image": "",
+      "ticketUrl": "",
+      "instagramUrl": "",
+      "gallery": [],
+      "draft": "no",
+      "source": "ASOC LinkedIn"
+    }
+  },
+  "content": [
+    {
+      "type": "Text",
+      "props": {
+        "id": "Text-1",
+        "body": "<p>ASOC and ANUQT invite you to Trading Night! 📊⚡</p>\n<p>Ready to dive into the world of high-frequency trading and quantitative finance? This is your premier opportunity to network with the industry’s heavyweights and discover what it takes to succeed in the markets.</p>\n<p>We’re bringing the biggest names in the game directly to you. Whether you’re a math whiz, a coding pro, or just curious about the fast-paced world of quant, come grab a taco and start a conversation that could launch your career.</p>\n<p>Represented Firms:<br>✨ Optiver | Jane Street | Citadel Securities | Susquehanna International Group | IMC Trading</p>\n<p>🌮 Full Taco Bar<br>🍹 Free alcoholic and non-alcoholic beverages</p>\n<p>Event Details:<br>📅 Date: Wednesday, 11th March 2026<br>⏰ Time: 6:30 PM – 9:00 PM<br>📍 Location: Yukeembruk Village Hall<br>👔 Dress Code: Business casual</p>"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "root": {
+    "props": {
+      "title": "Oliver Wyman Case Competition (ASOC × FMAA)",
+      "start": "2026-09-30T18:00",
+      "end": "2026-09-30T21:00",
+      "location": "Oliver Wyman Canberra Office",
+      "image": "",
+      "ticketUrl": "",
+      "instagramUrl": "",
+      "gallery": [],
+      "draft": "no",
+      "source": "ASOC LinkedIn"
+    }
+  },
+  "content": [
+    {
+      "type": "Text",
+      "props": {
+        "id": "Text-1",
+        "body": "<p>ASOC × FMAA are excited to partner with Oliver Wyman for an exclusive Case Competition on Wednesday, 30 September.</p>\n<p>Form a team of 3-4 students, take on a real-world business case provided by Oliver Wyman, and pitch your recommendations to a panel of Oliver Wyman professionals. You’ll have the opportunity to:</p>\n<ul>\n<li>Develop and present a consulting-style solution</li>\n<li>Put your problem-solving skills to the test</li>\n<li>Receive questions from industry professionals</li>\n<li>Network with the Oliver Wyman team</li>\n<li>Enjoy complimentary light refreshments and drinks</li>\n</ul>\n<p>Teams will receive the case study approximately one week before the competition to prepare your presentations.</p>\n<p>📅 Wednesday, 30 September @ 6-9PM<br>👥 Teams of 3-4<br>📍 Oliver Wyman Canberra Office<br>📊 10-minute presentation, max 5 slides<br>🏆 Winning members each get a one-on-one coffee catch-up with a senior Oliver Wyman professional</p>"
+      }
+    }
+  ]
+}

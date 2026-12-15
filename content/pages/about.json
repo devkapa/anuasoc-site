@@ -1,0 +1,141 @@
+{
+  "root": {
+    "props": {
+      "title": "About",
+      "description": "Our vision is to support the social and professional growth of actuarial students at the ANU."
+    }
+  },
+  "content": [
+    {
+      "type": "Vision",
+      "props": {
+        "id": "Vision-7",
+        "title": "Our vision is to support the social and professional growth of actuarial students at the ANU.",
+        "text": "With continual support from our sponsors, ASOC aims to actively facilitate social interaction within the actuarial cohort and promote career awareness. Since our initial establishment in 2016, ASOC has gathered a strong membership of 500+ and has rapidly grown to be one of Canberra’s largest student societies."
+      }
+    },
+    {
+      "type": "TextImage",
+      "props": {
+        "id": "TextImage-8",
+        "body": "<h2>What we do.</h2><p>ASOC frequently organises social events, connecting actuarial students of all backgrounds and ages. Highlights include the annual ball, welcome parties and games nights. These events allow students to have fun and be more involved and engaged in the actuarial community.</p><p>With our array of events hosted throughout the year, students have the opportunity to gain further insight into the industry and network with experienced professionals during our office visits, the annual Actuarial Trip to firms in Sydney, workshops, and the annual careers fair.</p><p>ASOC acts as an excellent medium in providing students with the latest news and opportunities in the Actuarial, Finance and Data Science industries. Frequently highlighting graduate, internship and cadetship opportunities throughout the year, ASOC allows actuarial students to thrive and reach for their career aspirations.</p>",
+        "image": "/images/site/about-what-we-do.jpeg",
+        "alt": "ASOC members at an event"
+      }
+    },
+    {
+      "type": "Committee",
+      "props": {
+        "id": "Committee-9",
+        "title": "Meet the 2027 Committee.",
+        "members": [
+          {
+            "name": "Brian Chen",
+            "role": "President",
+            "photo": "/images/committee/brian-chen.jpeg",
+            "linkedin": "https://www.linkedin.com/in/brian-chen2357"
+          },
+          {
+            "name": "Shubh Srivastava",
+            "role": "Vice President (Corporate Relations)",
+            "photo": "",
+            "linkedin": ""
+          },
+          {
+            "name": "Emma Intrada",
+            "role": "Vice President (Events)",
+            "photo": "",
+            "linkedin": ""
+          },
+          {
+            "name": "Daniel Kan",
+            "role": "Treasurer",
+            "photo": "",
+            "linkedin": ""
+          },
+          {
+            "name": "Dev Kapadia",
+            "role": "Secretary",
+            "photo": "/images/committee/dev-kapadia.jpeg",
+            "linkedin": "https://www.linkedin.com/in/devkapa/"
+          },
+          {
+            "name": "Rosie Do",
+            "role": "Marketing Director",
+            "photo": "",
+            "linkedin": ""
+          },
+          {
+            "name": "Daniel Fan",
+            "role": "Academics Director",
+            "photo": "",
+            "linkedin": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "PastCommittees",
+      "props": {
+        "id": "PastCommittees-10",
+        "title": "Past committees.",
+        "years": [
+          {
+            "year": "2026",
+            "members": "President – Kaitlyn Lee\nVice President (Corporate Relations) – Lance Perera\nVice President (Events) – Brian Chen\nTreasurer – Mireille Kho\nVice President (Internal Relations) – Oscar Hu\nMarketing Director – Dev Kapadia\nAcademics Director – Kian Cox"
+          },
+          {
+            "year": "2025",
+            "members": "President – Alfred Wang\nVice President (Corporate Relations) – Andrew Chen\nVice President (Events) – Kaitlyn Lee\nVice President (Legacy) – Cynthia He\nTreasurer – Andy Tran\nMarketing Director – Pranavi Korrapati\nSecretary – Aryan Karwa"
+          },
+          {
+            "year": "2024",
+            "members": "President – Khubaib Qureshi\nVice President (Corporate Relations) – Rahul Yarlagadda\nVice President (Events) – Cynthia He\nTreasurer – Alfred Wang\nMarketing Director – Richard Tang\nSecretary – Pragya Garag"
+          },
+          {
+            "year": "2023",
+            "members": "President – Jireh Alivio\nVice President (Corporate Relations) – Shrey Maheshwari\nVice President (Events) – Gordon Chan/Humpshinie Baskaran\nTreasurer – Khubaib Qureshi\nMarketing Director – Ethan Tay"
+          },
+          {
+            "year": "2022",
+            "members": "President – James Gray\nVice President – Michael Zhang\nTreasurer – Nagulan Gnanavel\nMarketing Director – Sol Svenson-Little\nEvents Director – Neem Pillai"
+          },
+          {
+            "year": "2021",
+            "members": "President – Jason Yang\nVice President – Diya Shikaram\nTreasurer – Edison Zheng\nMarketing Director – Wesley Yang\nEvents Director – Anastassia Storozhev\nCorporate Relations Director – Brandon Skewes"
+          },
+          {
+            "year": "2020",
+            "members": "President – Angela Xiao\nVice President of Administration – James Laurence\nDirector of Marketing – Victor Zhong\nDirector of Corporate Relations – Kate Lee\nDirector of Finance – Qi Jiang\nDirector of Events – Jayden Pham\nDirector of International Relations – Kelly Yong"
+          },
+          {
+            "year": "2019",
+            "members": "President – Daniel Lok and Eric Pan\nVice President of Administration – Eric Pan and Daniel Lok\nDirector of Marketing – Marcus Fong\nDirector of Corporate Relations – James Lindesay\nDirector of Finance – Yuting Wei\nDirector of Events – Angela Xiao\nDirector of International Relations – Sunny HongYing Sun"
+          },
+          {
+            "year": "2018",
+            "members": "President – Grover Lin\nVice President – Michelle Hao\nSecretary – Felix Ryan\nTreasurer – Charles Zhang\nDirector of Corporate Relations – Edward Tong\nDirector of Events – Derek Im"
+          },
+          {
+            "year": "2017",
+            "members": "President – Lumia Ma\nVice President – Michelle Hao\nSecretary – Adnin Zahid\nTreasurer – Benny Lim\nDirector of Corporate Relations – Grover Lin\nDirector of Events – Yuwen Gu and Emily Yip\nMarketing Director – Fariha Hoque"
+          },
+          {
+            "year": "2016",
+            "members": "President – Yinli Wang\nVice President – Xun Chun Tee\nSecretary – Afeeya Akhand\nTreasurer – Holly Li\nDirector of Corporate Relations – Shonal Dutt\nDirector of Events – Wen Dou\nMarketing Director – Ivy Chik"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ContactBand",
+      "props": {
+        "id": "ContactBand-11",
+        "title": "Contact us.",
+        "text": "Feel free to contact us at any time if you have any questions or simply want to reach out!",
+        "buttonLabel": "Get in Touch",
+        "buttonUrl": "/contact"
+      }
+    }
+  ]
+}
