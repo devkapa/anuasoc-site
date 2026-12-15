@@ -14,13 +14,13 @@ binding = "STATE"
 id = "942bc83e3e2041e1afc57ed14db39d95"   # KV namespace "asoc-instagram-sync"
 
 [triggers]
-crons = ["17 */6 * * *"]   # every 6 hours
+crons = ["17 * * * *"]     # hourly (each run handles up to MAX_AI_PER_RUN new posts)
 
 [vars]
 GITHUB_REPO = "devkapa/anuasoc-site"     # owner/repo of the website
 GITHUB_BRANCH = "main"
 EVENT_HASHTAG = "#asocevent"             # posts with this tag are always treated as events
-BACKFILL_SINCE = "2025-01-01"            # how far back the very first run reads
+BACKFILL_SINCE = "2024-01-01"            # how far back the very first run reads
 MAX_AI_PER_RUN = "30"                    # keeps well inside Workers AI's free daily allowance
 MIN_CONFIDENCE = "0.6"
 

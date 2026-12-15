@@ -38,7 +38,7 @@ Who can sign in is set in Cloudflare Zero Trust → Access → Applications → 
 
 ## Instagram → Events (automatic)
 
-`workers/instagram-sync/` is a Cloudflare Worker that runs every 6 hours, reads @anuasoc's new posts and adds the events to the site (as the same JSON the editor saves):
+`workers/instagram-sync/` is a Cloudflare Worker that runs every hour, reads @anuasoc's new posts and adds the events to the site (as the same JSON the editor saves):
 
 - **Posts tagged `#asocevent` always become events.** Everything else is classified for free by Cloudflare Workers AI, so sponsor posts, job ads, membership drives and reels are left out.
 - The date, time, venue and title come from the caption, the photo comes from the post, and the caption becomes the description. Events publish straight away.
