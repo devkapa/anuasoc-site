@@ -1,250 +1,178 @@
 {
-  "root": {
-    "props": {
-      "title": "Sponsors",
-      "description": "Thank you to the organisations that support ASOC and our members."
+  "title": "Sponsors",
+  "description": "Thank you to the organisations that support ASOC and our members.",
+  "sections": [
+    {
+      "id": "s3",
+      "bg": "photo",
+      "image": "/images/site/page-header-crowd.jpg",
+      "overlay": "light",
+      "height": "short",
+      "padTop": "small",
+      "padBottom": "small",
+      "blocks": [
+        {
+          "id": "b1",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 5,
+          "type": "text",
+          "html": "<h1 style=\"text-align: center\">Our <em>sponsors</em>.</h1>"
+        },
+        {
+          "id": "b2",
+          "x": 4,
+          "y": 6,
+          "w": 16,
+          "h": 2,
+          "type": "text",
+          "html": "<p style=\"text-align: center\"><span style=\"color: rgba(255, 255, 255, 0.78)\">Thank you to the organisations that support ASOC and our members.</span></p>"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "bg": "photo-fixed",
+      "image": "/images/site/page-header-crowd.jpg",
+      "overlay": "strong",
+      "height": "auto",
+      "padTop": "small",
+      "padBottom": "small",
+      "blocks": [
+        {
+          "id": "b4",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 3,
+          "type": "text",
+          "html": "<h2 style=\"--fs: 29; text-align: center\"><strong><em>Gold Sponsors.</em></strong></h2>"
+        },
+        {
+          "id": "b5",
+          "x": 4,
+          "y": 3,
+          "w": 16,
+          "h": 25,
+          "type": "image",
+          "src": "/images/sponsors/gold.jpg",
+          "alt": "Taylor Fry, Finity, Jane Street, Quantium, Actuaries Institute, SKL Actuarial, Optiver",
+          "fit": "contain",
+          "shape": "plain",
+          "frame": true,
+          "link": ""
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "bg": "photo-fixed",
+      "image": "/images/site/page-header-crowd.jpg",
+      "overlay": "strong",
+      "height": "auto",
+      "padTop": "small",
+      "padBottom": "small",
+      "blocks": [
+        {
+          "id": "b7",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 3,
+          "type": "text",
+          "html": "<h2 style=\"--fs: 29; text-align: center\"><strong><em>Silver Sponsors.</em></strong></h2>"
+        },
+        {
+          "id": "b8",
+          "x": 4,
+          "y": 3,
+          "w": 16,
+          "h": 25,
+          "type": "image",
+          "src": "/images/sponsors/silver.jpg",
+          "alt": "EY, Dynamo, KPMG, Ember Advisors, Oliver Wyman",
+          "fit": "contain",
+          "shape": "plain",
+          "frame": true,
+          "link": ""
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "bg": "photo-fixed",
+      "image": "/images/site/page-header-crowd.jpg",
+      "overlay": "strong",
+      "height": "auto",
+      "padTop": "small",
+      "padBottom": "small",
+      "blocks": [
+        {
+          "id": "b10",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 3,
+          "type": "text",
+          "html": "<h2 style=\"--fs: 29; text-align: center\"><strong><em>Bronze Sponsors.</em></strong></h2>"
+        },
+        {
+          "id": "b11",
+          "x": 4,
+          "y": 3,
+          "w": 16,
+          "h": 25,
+          "type": "image",
+          "src": "/images/sponsors/bronze.jpg",
+          "alt": "Pacific Life Re, AIA, Flow Traders, NDIS, Mercer",
+          "fit": "contain",
+          "shape": "plain",
+          "frame": true,
+          "link": ""
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "bg": "navy",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b13",
+          "x": 4,
+          "y": 0,
+          "w": 16,
+          "h": 4,
+          "type": "text",
+          "html": "<h2 style=\"text-align: center\">Partner with ASOC.</h2>"
+        },
+        {
+          "id": "b14",
+          "x": 4,
+          "y": 5,
+          "w": 16,
+          "h": 2,
+          "type": "text",
+          "html": "<p style=\"--fs: 15; text-align: center\">Interested in sponsoring the ANU Actuarial Society? Get in touch with our Corporate Relations team.</p>"
+        },
+        {
+          "id": "b15",
+          "x": 4,
+          "y": 7,
+          "w": 16,
+          "h": 4,
+          "type": "button",
+          "label": "corporaterelations.anuasoc@gmail.com",
+          "url": "mailto:corporaterelations.anuasoc@gmail.com",
+          "style": "pill",
+          "align": "center"
+        }
+      ]
     }
-  },
-  "content": [
-    {
-      "type": "Section",
-      "props": {
-        "id": "Section-3",
-        "background": "photo",
-        "image": "/images/site/page-header-crowd.jpg",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "center",
-        "spaceTop": "small",
-        "spaceBottom": "small",
-        "height": "short",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-1",
-              "text": "<p>Our <em>sponsors</em>.</p>",
-              "size": "title",
-              "level": "h1",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Text",
-            "props": {
-              "id": "Text-2",
-              "body": "<p>Thank you to the organisations that support ASOC and our members.</p>",
-              "size": "normal",
-              "align": "inherit",
-              "tone": "muted",
-              "width": "medium"
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
-    },
-    {
-      "type": "Section",
-      "props": {
-        "id": "Section-6",
-        "background": "photo-fixed",
-        "image": "/images/site/page-header-crowd.jpg",
-        "overlay": "strong",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "center",
-        "spaceTop": "small",
-        "spaceBottom": "small",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-4",
-              "text": "<p><strong><em>Gold Sponsors.</em></strong></p>",
-              "size": "small",
-              "level": "h2",
-              "align": "center",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Image",
-            "props": {
-              "id": "Image-5",
-              "image": "/images/sponsors/gold.jpg",
-              "alt": "Taylor Fry, Finity, Jane Street, Quantium, Actuaries Institute, SKL Actuarial, Optiver",
-              "ratio": "original",
-              "shape": "plain",
-              "size": "large",
-              "frame": "yes",
-              "link": "",
-              "caption": ""
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
-    },
-    {
-      "type": "Section",
-      "props": {
-        "id": "Section-9",
-        "background": "photo-fixed",
-        "image": "/images/site/page-header-crowd.jpg",
-        "overlay": "strong",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "center",
-        "spaceTop": "small",
-        "spaceBottom": "small",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-7",
-              "text": "<p><strong><em>Silver Sponsors.</em></strong></p>",
-              "size": "small",
-              "level": "h2",
-              "align": "center",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Image",
-            "props": {
-              "id": "Image-8",
-              "image": "/images/sponsors/silver.jpg",
-              "alt": "EY, Dynamo, KPMG, Ember Advisors, Oliver Wyman",
-              "ratio": "original",
-              "shape": "plain",
-              "size": "large",
-              "frame": "yes",
-              "link": "",
-              "caption": ""
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
-    },
-    {
-      "type": "Section",
-      "props": {
-        "id": "Section-12",
-        "background": "photo-fixed",
-        "image": "/images/site/page-header-crowd.jpg",
-        "overlay": "strong",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "center",
-        "spaceTop": "small",
-        "spaceBottom": "small",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-10",
-              "text": "<p><strong><em>Bronze Sponsors.</em></strong></p>",
-              "size": "small",
-              "level": "h2",
-              "align": "center",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Image",
-            "props": {
-              "id": "Image-11",
-              "image": "/images/sponsors/bronze.jpg",
-              "alt": "Pacific Life Re, AIA, Flow Traders, NDIS, Mercer",
-              "ratio": "original",
-              "shape": "plain",
-              "size": "large",
-              "frame": "yes",
-              "link": "",
-              "caption": ""
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
-    },
-    {
-      "type": "Section",
-      "props": {
-        "id": "Section-16",
-        "background": "navy",
-        "image": "",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "narrow",
-        "align": "center",
-        "spaceTop": "normal",
-        "spaceBottom": "normal",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-13",
-              "text": "<p>Partner with ASOC.</p>",
-              "size": "large",
-              "level": "h2",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Text",
-            "props": {
-              "id": "Text-14",
-              "body": "<p>Interested in sponsoring the ANU Actuarial Society? Get in touch with our Corporate Relations team.</p>",
-              "size": "small",
-              "align": "inherit",
-              "tone": "auto",
-              "width": "full"
-            }
-          },
-          {
-            "type": "Button",
-            "props": {
-              "id": "Button-15",
-              "label": "corporaterelations.anuasoc@gmail.com",
-              "url": "mailto:corporaterelations.anuasoc@gmail.com",
-              "style": "pill",
-              "align": "inherit"
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
-    }
-  ],
-  "zones": {}
+  ]
 }

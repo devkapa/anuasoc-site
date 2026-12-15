@@ -1,5 +1,5 @@
 ---
-import Admin from '../../puck/admin/Admin';
+import App from '../../editor/App';
 // Cloudflare Pages sets this while building; edits from a test deployment go to its own branch.
 const branch = process.env.CF_PAGES_BRANCH || process.env.ASOC_EDIT_BRANCH || 'main';
 ---
@@ -13,6 +13,6 @@ const branch = process.env.CF_PAGES_BRANCH || process.env.ASOC_EDIT_BRANCH || 'm
   <link rel="icon" href="/images/site/favicon.ico" />
 </head>
 <body style="margin:0">
-  <Admin client:only="react" branch={branch} />
+  <App client:only="react" branch={branch} />
 </body>
 </html>

@@ -212,7 +212,7 @@ async function loadEventIndex(env) {
     let start = await env.STATE.get(cacheKey);
     if (!start) {
       const text = await (await fetch(f.download_url)).text();
-      try { start = String(JSON.parse(text).root.props.start || '').slice(0, 10) || 'none'; } catch { start = 'none'; }
+      try { start = String(JSON.parse(text).details.start || '').slice(0, 10) || 'none'; } catch { start = 'none'; }
       await env.STATE.put(cacheKey, start, { expirationTtl: 60 * 864e2 });
     }
     if (start !== 'none') index.set(start, { path: f.path, sha: f.sha });
@@ -230,7 +230,7 @@ async function upsertEvent(env, index, post, info, dry) {
     // Same date → same event. Add a poster if it has none; add recap photos to the gallery.
     const file = await gh(env, `/contents/${existing.path}?ref=${branch}`);
     const doc = JSON.parse(b64decode(file.content));
-    const props = doc.root.props;
+    const props = doc.details;
     const slug = existing.path.split('/').pop().replace(/\.json$/, '');
     const imgPath = props.image || '';
     // A poster is "missing" if none is set, or the file it points to isn't in the repo yet.
@@ -260,22 +260,19 @@ async function upsertEvent(env, index, post, info, dry) {
   for (let i = 1; i < Math.min(imgs.length, 5); i++) gallery.push({ image: await putImage(env, `${slug}-${i + 1}.jpg`, imgs[i], dry) });
   // Same shape as an event made in the website editor (/admin).
   const doc = {
-    root: {
-      props: {
-        title: info.title,
-        start: info.start,
-        end: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(info.end || '') ? info.end : '',
-        location: info.location || '',
-        image,
-        ticketUrl: info.ticketUrl || '',
-        instagramUrl: post.permalink,
-        gallery,
-        draft: 'no',
-        source: 'Instagram (auto-imported)',
-      },
+    details: {
+      title: info.title,
+      start: info.start,
+      end: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(info.end || '') ? info.end : '',
+      location: info.location || '',
+      image,
+      ticketUrl: info.ticketUrl || '',
+      instagramUrl: post.permalink,
+      gallery,
+      draft: 'no',
+      source: 'Instagram (auto-imported)',
     },
-    content: [{ type: 'Text', props: { id: 'Text-1', body: captionHtml(post.caption || ''), size: 'normal', align: 'inherit', tone: 'auto', width: 'full' } }],
-    zones: {},
+    body: captionHtml(post.caption || ''),
   };
   const path = `${EVENTS_DIR}/${slug}.json`;
   if (!dry) await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `Instagram sync: add ${info.title}`, content: b64encodeText(JSON.stringify(doc, null, 2) + '\n'), branch }) });

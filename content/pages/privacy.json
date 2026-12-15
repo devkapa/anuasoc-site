@@ -1,55 +1,35 @@
 {
-  "root": {
-    "props": {
-      "title": "Privacy",
-      "description": "How the ANU Actuarial Society website handles your information."
-    }
-  },
-  "content": [
+  "title": "Privacy",
+  "description": "How the ANU Actuarial Society website handles your information.",
+  "sections": [
     {
-      "type": "Section",
-      "props": {
-        "id": "Section-3",
-        "background": "navy",
-        "image": "",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "left",
-        "spaceTop": "normal",
-        "spaceBottom": "normal",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-1",
-              "text": "<p>Privacy</p>",
-              "size": "title",
-              "level": "h1",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Text",
-            "props": {
-              "id": "Text-2",
-              "body": "<p>This website is run by the ANU Actuarial Society (ASOC). It does not use tracking cookies or advertising, and it does not collect personal information from visitors.</p><p><strong>Contact form.</strong> The contact form opens your own email app. Nothing you type is stored by this website; we only receive what you choose to send.</p><p><strong>Memberships and tickets.</strong> These are handled by Rubric. Their own privacy policy applies to anything you enter there.</p><p><strong>Committee login.</strong> Committee members can sign in with Google or an emailed code to edit this website. We only receive the signed-in email address, which is checked against the list of current committee accounts and recorded next to each change they make. We do not access anything else in your Google account.</p><p>Questions? Email <a href=\"mailto:asoc@anu.edu.au\">asoc@anu.edu.au</a>.</p>",
-              "size": "small",
-              "align": "inherit",
-              "tone": "auto",
-              "width": "full"
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
+      "id": "s3",
+      "bg": "navy",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b1",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 5,
+          "type": "text",
+          "html": "<h1>Privacy</h1>"
+        },
+        {
+          "id": "b2",
+          "x": 0,
+          "y": 6,
+          "w": 24,
+          "h": 14,
+          "type": "text",
+          "html": "<p style=\"--fs: 15\">This website is run by the ANU Actuarial Society (ASOC). It does not use tracking cookies or advertising, and it does not collect personal information from visitors.</p><p style=\"--fs: 15\"><strong>Contact form.</strong> The contact form opens your own email app. Nothing you type is stored by this website; we only receive what you choose to send.</p><p style=\"--fs: 15\"><strong>Memberships and tickets.</strong> These are handled by Rubric. Their own privacy policy applies to anything you enter there.</p><p style=\"--fs: 15\"><strong>Committee login.</strong> Committee members can sign in with Google or an emailed code to edit this website. We only receive the signed-in email address, which is checked against the list of current committee accounts and recorded next to each change they make. We do not access anything else in your Google account.</p><p style=\"--fs: 15\">Questions? Email <a href=\"mailto:asoc@anu.edu.au\">asoc@anu.edu.au</a>.</p>"
+        }
+      ]
     }
-  ],
-  "zones": {}
+  ]
 }

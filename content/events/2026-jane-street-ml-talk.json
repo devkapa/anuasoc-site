@@ -1,29 +1,15 @@
 {
-  "root": {
-    "props": {
-      "title": "Jane Street: How (Not) to Train a Neural Network",
-      "start": "2026-08-17T17:00",
-      "end": "2026-08-17T18:30",
-      "location": "ANU Campus",
-      "image": "",
-      "ticketUrl": "",
-      "instagramUrl": "",
-      "gallery": [],
-      "draft": "no",
-      "source": "ASOC LinkedIn"
-    }
+  "details": {
+    "title": "Jane Street: How (Not) to Train a Neural Network",
+    "start": "2026-08-17T17:00",
+    "end": "2026-08-17T18:30",
+    "location": "ANU Campus",
+    "image": "",
+    "ticketUrl": "",
+    "instagramUrl": "",
+    "gallery": [],
+    "draft": "no",
+    "source": "ASOC LinkedIn"
   },
-  "content": [
-    {
-      "type": "Text",
-      "props": {
-        "id": "Text-1",
-        "body": "<p>Jane Street is coming to ANU for How (Not) to Train a Neural Network, a Machine Learning Talk you won’t want to miss!</p>\n<p>Hear from David as he explores what happens when machine learning leaves the classroom and enters the real world — including some of the surprising ways LLMs and deep learning models can go off the rails.</p>\n<p>If you’re into ML, finance, tech, or just curious to hear from Jane Street, this one’s for you.</p>\n<p>ANU Campus<br>Monday, 17 August<br>5:00–6:30 PM</p>",
-        "size": "normal",
-        "align": "inherit",
-        "tone": "auto",
-        "width": "full"
-      }
-    }
-  ]
+  "body": "<p>Jane Street is coming to ANU for How (Not) to Train a Neural Network, a Machine Learning Talk you won’t want to miss!</p>\n<p>Hear from David as he explores what happens when machine learning leaves the classroom and enters the real world — including some of the surprising ways LLMs and deep learning models can go off the rails.</p>\n<p>If you’re into ML, finance, tech, or just curious to hear from Jane Street, this one’s for you.</p>\n<p>ANU Campus<br>Monday, 17 August<br>5:00–6:30 PM</p>"
 }

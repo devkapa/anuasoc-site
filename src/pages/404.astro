@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import NotFound from '../puck/NotFound';
-import { metaFor } from '../puck/content';
+import NotFound from '../site/NotFound';
+import { metaFor } from '../site/content';
 ---
 <Layout title="Page not found" noindex>
   <NotFound meta={metaFor('/404')} />

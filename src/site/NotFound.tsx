@@ -1,4 +1,4 @@
-import { Chrome, type Metadata } from "./shared";
+import { Chrome, type Metadata } from "./chrome";
 
 export default function NotFound({ meta }: { meta: Metadata }) {
 	return (

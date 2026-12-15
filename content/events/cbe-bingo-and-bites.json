@@ -1,29 +1,15 @@
 {
-  "root": {
-    "props": {
-      "title": "CBE Bingo and Bites",
-      "start": "2024-02-16T18:00",
-      "end": "2024-02-16T20:00",
-      "location": "",
-      "image": "/images/events/cbe-bingo-and-bites.png",
-      "ticketUrl": "",
-      "instagramUrl": "",
-      "gallery": [],
-      "draft": "no",
-      "source": "anuasoc.com (Squarespace)"
-    }
+  "details": {
+    "title": "CBE Bingo and Bites",
+    "start": "2024-02-16T18:00",
+    "end": "2024-02-16T20:00",
+    "location": "",
+    "image": "/images/events/cbe-bingo-and-bites.png",
+    "ticketUrl": "",
+    "instagramUrl": "",
+    "gallery": [],
+    "draft": "no",
+    "source": "anuasoc.com (Squarespace)"
   },
-  "content": [
-    {
-      "type": "Text",
-      "props": {
-        "id": "Text-1",
-        "body": "<p>There’s no better way to dive into the year than our 5 way collaborative event: BINGO &amp; BITES. Presented to you by all of the CBE student societies: ASOC, AFEC, ANUCS &amp; FMAA as well as your 2024 CBE College Representatives, we’ll be running a BINGO night to allow you to network and connect with one another! It doesn’t matter whether you’re a first year or a seasoned uni student - come along to grow your social network, make new friends and eat the FREE FOOD that we’ll have on the night!</p>\n<p>📍 Location: Superfloor in the Marie Reay Teaching Centre</p>\n<p>🗓 Date: Friday 16th of February (O-WEEK)</p>\n<p>⏰ Time: 6PM-8PM</p>",
-        "size": "normal",
-        "align": "inherit",
-        "tone": "auto",
-        "width": "full"
-      }
-    }
-  ]
+  "body": "<p>There’s no better way to dive into the year than our 5 way collaborative event: BINGO &amp; BITES. Presented to you by all of the CBE student societies: ASOC, AFEC, ANUCS &amp; FMAA as well as your 2024 CBE College Representatives, we’ll be running a BINGO night to allow you to network and connect with one another! It doesn’t matter whether you’re a first year or a seasoned uni student - come along to grow your social network, make new friends and eat the FREE FOOD that we’ll have on the night!</p>\n<p>📍 Location: Superfloor in the Marie Reay Teaching Centre</p>\n<p>🗓 Date: Friday 16th of February (O-WEEK)</p>\n<p>⏰ Time: 6PM-8PM</p>"
 }

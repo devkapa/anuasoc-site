@@ -1,4 +1,4 @@
-import { pages, events, pagePath } from '../puck/content';
+import { pages, events, pagePath } from '../site/content';
 
 export async function GET({ site }: { site: URL }) {
   const paths = [...pages.filter((p) => p.id !== 'privacy').map((p) => pagePath(p.id)), ...events.map((e) => `/events/${e.id}`)];

@@ -16,19 +16,6 @@ export type SiteProps = {
 export type EventSummary = { id: string; title: string; start: string; end?: string; image?: string };
 export type Metadata = { site: SiteProps; events: EventSummary[]; path: string; editing?: boolean };
 
-/** Inline-editable text is a string on the live site and a React node inside the editor. */
-export type Txt = string | ReactNode;
-
-const escapeHtml = (s: string) =>
-	s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-
-/** Renders `_word_` as italics on the live site; in the editor the text stays editable as typed. */
-export function Emph({ text }: { text: Txt }) {
-	if (typeof text !== "string") return <>{text}</>;
-	const html = escapeHtml(text).replace(/_([^_]+)_/g, "<em>$1</em>");
-	return <span dangerouslySetInnerHTML={{ __html: html }} />;
-}
-
 declare global {
 	interface Window {
 		__asocUploads?: Record<string, string>;
@@ -52,9 +39,6 @@ export function imgSrc(path?: string): string {
 	}
 	return path;
 }
-
-/** Rich text is an HTML string on the live site and an editable React node inside the editor. */
-export const html = (v: Txt) => (typeof v === "string" ? { dangerouslySetInnerHTML: { __html: v } } : { children: v });
 
 export const initials = (name: unknown) =>
 	String(name ?? "")

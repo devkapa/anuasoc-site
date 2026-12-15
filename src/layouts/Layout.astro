@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site } from '../puck/content';
+import { site } from '../site/content';
 
 interface Props { title?: string; description?: string; image?: string; noindex?: boolean; }
 const { title, description = site.tagline, image = '/images/site/social-share.png', noindex = false } = Astro.props;

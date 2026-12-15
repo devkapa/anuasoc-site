@@ -1,169 +1,115 @@
 {
-  "root": {
-    "props": {
-      "title": "Publications",
-      "description": "Get an insight into ASOC’s monthly events, progress, achievements, news and updates through the finely-tailored publications."
-    }
-  },
-  "content": [
+  "title": "Publications",
+  "description": "Get an insight into ASOC’s monthly events, progress, achievements, news and updates through the finely-tailored publications.",
+  "sections": [
     {
-      "type": "Section",
-      "props": {
-        "id": "Section-3",
-        "background": "photo",
-        "image": "/images/site/pattern-dark.png",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "center",
-        "spaceTop": "small",
-        "spaceBottom": "small",
-        "height": "short",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-1",
-              "text": "<p><em>Publications</em></p>",
-              "size": "title",
-              "level": "h1",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Text",
-            "props": {
-              "id": "Text-2",
-              "body": "<p>Get an insight into ASOC’s monthly events, progress, achievements, news and updates through the finely-tailored publications.</p>",
-              "size": "normal",
-              "align": "inherit",
-              "tone": "muted",
-              "width": "medium"
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
+      "id": "s3",
+      "bg": "photo",
+      "image": "/images/site/pattern-dark.png",
+      "overlay": "light",
+      "height": "short",
+      "padTop": "small",
+      "padBottom": "small",
+      "blocks": [
+        {
+          "id": "b1",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 5,
+          "type": "text",
+          "html": "<h1 style=\"text-align: center\"><em>Publications</em></h1>"
+        },
+        {
+          "id": "b2",
+          "x": 4,
+          "y": 6,
+          "w": 16,
+          "h": 4,
+          "type": "text",
+          "html": "<p style=\"text-align: center\"><span style=\"color: rgba(255, 255, 255, 0.78)\">Get an insight into ASOC’s monthly events, progress, achievements, news and updates through the finely-tailored publications.</span></p>"
+        }
+      ]
     },
     {
-      "type": "Section",
-      "props": {
-        "id": "Section-8",
-        "background": "navy",
-        "image": "",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "left",
-        "spaceTop": "normal",
-        "spaceBottom": "normal",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "CardGrid",
-            "props": {
-              "id": "CardGrid-7",
-              "cards": [
-                {
-                  "type": "Card",
-                  "props": {
-                    "id": "Card-4",
-                    "title": "2026 Careers Guidebook",
-                    "text": "Application processes, career pathways and Q&As from our sponsors. Available to members.",
-                    "url": "https://linktr.ee/anuasoc",
-                    "image": ""
-                  }
-                },
-                {
-                  "type": "Card",
-                  "props": {
-                    "id": "Card-5",
-                    "title": "Newsletter Vol. 1",
-                    "text": "",
-                    "url": "https://drive.google.com/file/d/1vPaDUBPCcfgcrmnBH4JzF6E-EGD4tNEL/view?usp=sharing",
-                    "image": "/images/publications/newsletter-cover.png"
-                  }
-                },
-                {
-                  "type": "Card",
-                  "props": {
-                    "id": "Card-6",
-                    "title": "Newsletter Vol. 2",
-                    "text": "",
-                    "url": "https://drive.google.com/file/d/1yfA6QK4Stewkk4cLG_XEaq0RlcnY802J/view?usp=sharing",
-                    "image": "/images/publications/newsletter-cover.png"
-                  }
-                }
-              ]
+      "id": "s5",
+      "bg": "navy",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b4",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 18,
+          "type": "cards",
+          "items": [
+            {
+              "title": "2026 Careers Guidebook",
+              "text": "Application processes, career pathways and Q&As from our sponsors. Available to members.",
+              "url": "https://linktr.ee/anuasoc",
+              "image": ""
+            },
+            {
+              "title": "Newsletter Vol. 1",
+              "text": "",
+              "url": "https://drive.google.com/file/d/1vPaDUBPCcfgcrmnBH4JzF6E-EGD4tNEL/view?usp=sharing",
+              "image": "/images/publications/newsletter-cover.png"
+            },
+            {
+              "title": "Newsletter Vol. 2",
+              "text": "",
+              "url": "https://drive.google.com/file/d/1yfA6QK4Stewkk4cLG_XEaq0RlcnY802J/view?usp=sharing",
+              "image": "/images/publications/newsletter-cover.png"
             }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
+          ]
+        }
+      ]
     },
     {
-      "type": "Section",
-      "props": {
-        "id": "Section-12",
-        "background": "navy",
-        "image": "",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "narrow",
-        "align": "center",
-        "spaceTop": "normal",
-        "spaceBottom": "normal",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-9",
-              "text": "<p>Subscribe to our Newsletter.</p>",
-              "size": "large",
-              "level": "h2",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Text",
-            "props": {
-              "id": "Text-10",
-              "body": "<p>Become an ASOC member to receive our newsletters.</p>",
-              "size": "small",
-              "align": "inherit",
-              "tone": "muted",
-              "width": "narrow"
-            }
-          },
-          {
-            "type": "Button",
-            "props": {
-              "id": "Button-11",
-              "label": "Sign Up",
-              "url": "https://campus.hellorubric.com/?tab=memberships&s=3422",
-              "style": "pill",
-              "align": "inherit"
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
+      "id": "s9",
+      "bg": "navy",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b6",
+          "x": 4,
+          "y": 0,
+          "w": 16,
+          "h": 4,
+          "type": "text",
+          "html": "<h2 style=\"text-align: center\">Subscribe to our Newsletter.</h2>"
+        },
+        {
+          "id": "b7",
+          "x": 6,
+          "y": 5,
+          "w": 12,
+          "h": 2,
+          "type": "text",
+          "html": "<p style=\"--fs: 15; text-align: center\"><span style=\"color: rgba(255, 255, 255, 0.78)\">Become an ASOC member to receive our newsletters.</span></p>"
+        },
+        {
+          "id": "b8",
+          "x": 4,
+          "y": 7,
+          "w": 16,
+          "h": 4,
+          "type": "button",
+          "label": "Sign Up",
+          "url": "https://campus.hellorubric.com/?tab=memberships&s=3422",
+          "style": "pill",
+          "align": "center"
+        }
+      ]
     }
-  ],
-  "zones": {}
+  ]
 }

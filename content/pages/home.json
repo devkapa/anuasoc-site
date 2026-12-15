@@ -1,323 +1,238 @@
 {
-  "root": {
-    "props": {
-      "title": "",
-      "description": "Connecting ANU students to the actuarial world."
+  "title": "",
+  "description": "Connecting ANU students to the actuarial world.",
+  "sections": [
+    {
+      "id": "s2",
+      "bg": "shapes",
+      "image": "",
+      "overlay": "light",
+      "height": "tall",
+      "padTop": "none",
+      "padBottom": "none",
+      "blocks": [
+        {
+          "id": "b1",
+          "x": 6,
+          "y": 0,
+          "w": 18,
+          "h": 23,
+          "type": "text",
+          "html": "<h1 style=\"--fs: 74; text-align: right\"><strong>The ANU Actuarial Society<br>Connecting students to the Actuarial World.</strong></h1>"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "bg": "pattern",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b3",
+          "x": 4,
+          "y": 11,
+          "w": 16,
+          "h": 4,
+          "type": "text",
+          "html": "<p style=\"--fs: 20; text-align: center\"><span style=\"font-family: var(--serif)\">The ANU Actuarial Society is a student-run and led society that focuses on the social, educational and professional development of its members.</span></p>"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "bg": "sage",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b8",
+          "x": 13,
+          "y": 0,
+          "w": 11,
+          "h": 24,
+          "type": "image",
+          "src": "/images/site/home-opportunities.jpg",
+          "alt": "",
+          "fit": "cover",
+          "shape": "plain",
+          "frame": false,
+          "link": ""
+        },
+        {
+          "id": "b5",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "h": 2,
+          "type": "text",
+          "html": "<p style=\"--fs: 18\"><span style=\"font-family: var(--serif)\">Discover the latest opportunities.</span></p>"
+        },
+        {
+          "id": "b6",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "h": 9,
+          "type": "text",
+          "html": "<h2 style=\"--fs: 37\">See the latest news, updates, and opportunities provided by our sponsors.</h2>"
+        },
+        {
+          "id": "b7",
+          "x": 0,
+          "y": 16,
+          "w": 11,
+          "h": 4,
+          "type": "button",
+          "label": "Learn More",
+          "url": "/sponsors",
+          "style": "navy",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "bg": "light",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b10",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "h": 24,
+          "type": "image",
+          "src": "/images/site/home-events.jpg",
+          "alt": "",
+          "fit": "cover",
+          "shape": "plain",
+          "frame": false,
+          "link": ""
+        },
+        {
+          "id": "b11",
+          "x": 13,
+          "y": 4,
+          "w": 11,
+          "h": 2,
+          "type": "text",
+          "html": "<p style=\"--fs: 18\"><span style=\"font-family: var(--serif)\">Get involved.</span></p>"
+        },
+        {
+          "id": "b12",
+          "x": 13,
+          "y": 6,
+          "w": 11,
+          "h": 9,
+          "type": "text",
+          "html": "<h2 style=\"--fs: 37\">Meet new friends and further develop your career at one of our events.</h2>"
+        },
+        {
+          "id": "b13",
+          "x": 13,
+          "y": 16,
+          "w": 11,
+          "h": 4,
+          "type": "button",
+          "label": "Learn More",
+          "url": "/events",
+          "style": "navy",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "bg": "navy",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b15",
+          "x": 4,
+          "y": 0,
+          "w": 16,
+          "h": 4,
+          "type": "text",
+          "html": "<h2 style=\"text-align: center\">Become a member.</h2>"
+        },
+        {
+          "id": "b16",
+          "x": 6,
+          "y": 5,
+          "w": 12,
+          "h": 4,
+          "type": "text",
+          "html": "<p style=\"--fs: 15; text-align: center\"><span style=\"color: rgba(255, 255, 255, 0.78)\">Membership is free. Join on Rubric to hear first about our events, newsletters and opportunities from our sponsors.</span></p>"
+        },
+        {
+          "id": "b17",
+          "x": 4,
+          "y": 9,
+          "w": 16,
+          "h": 4,
+          "type": "button",
+          "label": "Sign Up",
+          "url": "https://campus.hellorubric.com/?tab=memberships&s=3422",
+          "style": "pill",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "s22",
+      "bg": "navy",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b19",
+          "x": 4,
+          "y": 0,
+          "w": 16,
+          "h": 4,
+          "type": "text",
+          "html": "<h2 style=\"text-align: center\"><em>Contact us.</em></h2>"
+        },
+        {
+          "id": "b20",
+          "x": 4,
+          "y": 5,
+          "w": 16,
+          "h": 2,
+          "type": "text",
+          "html": "<p style=\"--fs: 15; text-align: center\">Feel free to contact us at any time if you have any questions or simply want to reach out!</p>"
+        },
+        {
+          "id": "b21",
+          "x": 4,
+          "y": 7,
+          "w": 16,
+          "h": 4,
+          "type": "button",
+          "label": "Get in Touch",
+          "url": "/contact",
+          "style": "pill",
+          "align": "center"
+        }
+      ]
     }
-  },
-  "content": [
-    {
-      "type": "Section",
-      "props": {
-        "id": "Section-2",
-        "background": "shapes",
-        "image": "",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "right",
-        "spaceTop": "none",
-        "spaceBottom": "none",
-        "height": "tall",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-1",
-              "text": "<p>The ANU Actuarial Society</p><p>Connecting students to the Actuarial World.</p>",
-              "size": "display",
-              "level": "h1",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
-    },
-    {
-      "type": "Section",
-      "props": {
-        "id": "Section-4",
-        "background": "pattern",
-        "image": "",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "center",
-        "spaceTop": "normal",
-        "spaceBottom": "normal",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "Text",
-            "props": {
-              "id": "Text-3",
-              "body": "<p>The ANU Actuarial Society is a student-run and led society that focuses on the social, educational and professional development of its members.</p>",
-              "size": "lead",
-              "align": "inherit",
-              "tone": "auto",
-              "width": "medium"
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
-    },
-    {
-      "type": "Section",
-      "props": {
-        "id": "Section-9",
-        "background": "sage",
-        "image": "",
-        "overlay": "light",
-        "columns": "2",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "left",
-        "spaceTop": "normal",
-        "spaceBottom": "normal",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-5",
-              "text": "<p>Discover the latest opportunities.</p>",
-              "size": "eyebrow",
-              "level": "p",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-6",
-              "text": "<p>See the latest news, updates, and opportunities provided by our sponsors.</p>",
-              "size": "medium",
-              "level": "h2",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Button",
-            "props": {
-              "id": "Button-7",
-              "label": "Learn More",
-              "url": "/sponsors",
-              "style": "navy",
-              "align": "inherit"
-            }
-          }
-        ],
-        "col2": [
-          {
-            "type": "Image",
-            "props": {
-              "id": "Image-8",
-              "image": "/images/site/home-opportunities.jpg",
-              "alt": "",
-              "ratio": "landscape",
-              "shape": "plain",
-              "size": "full",
-              "frame": "no",
-              "link": "",
-              "caption": ""
-            }
-          }
-        ],
-        "col3": []
-      }
-    },
-    {
-      "type": "Section",
-      "props": {
-        "id": "Section-14",
-        "background": "light",
-        "image": "",
-        "overlay": "light",
-        "columns": "2",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "reverse",
-        "width": "normal",
-        "align": "left",
-        "spaceTop": "normal",
-        "spaceBottom": "normal",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "Image",
-            "props": {
-              "id": "Image-13",
-              "image": "/images/site/home-events.jpg",
-              "alt": "",
-              "ratio": "landscape",
-              "shape": "plain",
-              "size": "full",
-              "frame": "no",
-              "link": "",
-              "caption": ""
-            }
-          }
-        ],
-        "col2": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-10",
-              "text": "<p>Get involved.</p>",
-              "size": "eyebrow",
-              "level": "p",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-11",
-              "text": "<p>Meet new friends and further develop your career at one of our events.</p>",
-              "size": "medium",
-              "level": "h2",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Button",
-            "props": {
-              "id": "Button-12",
-              "label": "Learn More",
-              "url": "/events",
-              "style": "navy",
-              "align": "inherit"
-            }
-          }
-        ],
-        "col3": []
-      }
-    },
-    {
-      "type": "Section",
-      "props": {
-        "id": "Section-18",
-        "background": "navy",
-        "image": "",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "narrow",
-        "align": "center",
-        "spaceTop": "normal",
-        "spaceBottom": "normal",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-15",
-              "text": "<p>Become a member.</p>",
-              "size": "large",
-              "level": "h2",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Text",
-            "props": {
-              "id": "Text-16",
-              "body": "<p>Membership is free. Join on Rubric to hear first about our events, newsletters and opportunities from our sponsors.</p>",
-              "size": "small",
-              "align": "inherit",
-              "tone": "muted",
-              "width": "narrow"
-            }
-          },
-          {
-            "type": "Button",
-            "props": {
-              "id": "Button-17",
-              "label": "Sign Up",
-              "url": "https://campus.hellorubric.com/?tab=memberships&s=3422",
-              "style": "pill",
-              "align": "inherit"
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
-    },
-    {
-      "type": "Section",
-      "props": {
-        "id": "Section-22",
-        "background": "navy",
-        "image": "",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "narrow",
-        "align": "center",
-        "spaceTop": "normal",
-        "spaceBottom": "normal",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-19",
-              "text": "<p><em>Contact us.</em></p>",
-              "size": "large",
-              "level": "h2",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Text",
-            "props": {
-              "id": "Text-20",
-              "body": "<p>Feel free to contact us at any time if you have any questions or simply want to reach out!</p>",
-              "size": "small",
-              "align": "inherit",
-              "tone": "auto",
-              "width": "full"
-            }
-          },
-          {
-            "type": "Button",
-            "props": {
-              "id": "Button-21",
-              "label": "Get in Touch",
-              "url": "/contact",
-              "style": "pill",
-              "align": "inherit"
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
-    }
-  ],
-  "zones": {}
+  ]
 }

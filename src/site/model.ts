@@ -1,0 +1,89 @@
+/**
+ * Page model, after Squarespace's Fluid Engine: a page is a list of sections, and each
+ * section is a 24-column grid. Every block stores its own grid position (x, y, w, h in
+ * grid cells), so blocks can be placed anywhere, resized and overlapped. Rows have a
+ * minimum height and grow to fit their content, so text that wraps pushes things down.
+ */
+export const COLS = 24;
+export const ROW = 16; // px, minimum row height
+export const GAP = 16; // px, gap between columns
+
+export type Bg = "navy" | "navy2" | "sage" | "light" | "mist" | "shapes" | "pattern" | "photo" | "photo-fixed";
+export type Space = "none" | "small" | "normal" | "large";
+
+type Base = { id: string; x: number; y: number; w: number; h: number; z?: number };
+export type TextBlock = Base & { type: "text"; html: string; valign?: "top" | "middle" | "bottom" };
+export type ImageBlock = Base & { type: "image"; src: string; alt: string; fit: "cover" | "contain"; shape: "plain" | "slant" | "rounded" | "circle"; frame: boolean; link: string };
+export type ButtonBlock = Base & { type: "button"; label: string; url: string; style: "pill" | "pill-navy" | "navy" | "outline"; align: "left" | "center" | "right" };
+export type AccordionBlock = Base & { type: "accordion"; items: { title: string; html: string; open: boolean }[]; columns: 1 | 2 };
+export type CommitteeBlock = Base & { type: "committee"; members: { name: string; role: string; photo: string; linkedin: string }[] };
+export type CardsBlock = Base & { type: "cards"; items: { title: string; text: string; url: string; image: string }[] };
+export type EventsBlock = Base & { type: "events"; upcomingTitle: string; emptyHtml: string; pastTitle: string; pastIntro: string };
+export type FormBlock = Base & { type: "form"; email: string };
+export type Block = TextBlock | ImageBlock | ButtonBlock | AccordionBlock | CommitteeBlock | CardsBlock | EventsBlock | FormBlock;
+export type BlockType = Block["type"];
+
+export type Section = {
+	id: string;
+	bg: Bg;
+	image: string;
+	overlay: "light" | "strong" | "none";
+	height: "auto" | "short" | "tall";
+	padTop: Space;
+	padBottom: Space;
+	blocks: Block[];
+};
+export type PageDoc = { title: string; description: string; sections: Section[] };
+
+export type EventDetails = {
+	title: string;
+	start: string;
+	end: string;
+	location: string;
+	image: string;
+	ticketUrl: string;
+	instagramUrl: string;
+	gallery: { image: string }[];
+	draft: "yes" | "no";
+	source?: string;
+};
+export type EventDoc = { details: EventDetails; body: string };
+
+export const DARK_BGS = new Set<Bg>(["navy", "navy2", "pattern", "photo", "photo-fixed"]);
+
+export const rowsOf = (s: Section) => Math.max(1, ...s.blocks.map((b) => b.y + b.h));
+
+/**
+ * Phones stack blocks in reading order. Blocks that sit side by side (their rows overlap)
+ * form a band; a band is read column by column, left to right, then the next band below.
+ */
+export function mobileOrder(blocks: Block[]): Block[] {
+	const byY = [...blocks].sort((a, b) => a.y - b.y || a.x - b.x);
+	const out: Block[] = [];
+	let band: Block[] = [];
+	let bottom = -1;
+	const flush = () => {
+		out.push(...band.sort((a, b) => a.x - b.x || a.y - b.y));
+		band = [];
+	};
+	for (const b of byY) {
+		if (band.length && b.y >= bottom) flush();
+		band.push(b);
+		bottom = Math.max(bottom, b.y + b.h);
+	}
+	flush();
+	return out;
+}
+
+/** Empty rows above each block in phone order, so stacked blocks keep some of their spacing. */
+export function mobileGaps(order: Block[]): Map<string, number> {
+	const gaps = new Map<string, number>();
+	let bottom = 0;
+	for (const b of order) {
+		gaps.set(b.id, Math.max(0, Math.min(b.y - bottom, 16)));
+		bottom = Math.max(bottom, b.y + b.h);
+	}
+	return gaps;
+}
+
+export const uid = (p = "b") => p + Math.random().toString(36).slice(2, 9);

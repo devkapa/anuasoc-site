@@ -1,29 +1,15 @@
 {
-  "root": {
-    "props": {
-      "title": "ASOC Welcome Party",
-      "start": "2024-02-23T18:30",
-      "end": "2024-02-23T21:00",
-      "location": "",
-      "image": "/images/events/asoc-welcome-party.png",
-      "ticketUrl": "",
-      "instagramUrl": "",
-      "gallery": [],
-      "draft": "no",
-      "source": "anuasoc.com (Squarespace)"
-    }
+  "details": {
+    "title": "ASOC Welcome Party",
+    "start": "2024-02-23T18:30",
+    "end": "2024-02-23T21:00",
+    "location": "",
+    "image": "/images/events/asoc-welcome-party.png",
+    "ticketUrl": "",
+    "instagramUrl": "",
+    "gallery": [],
+    "draft": "no",
+    "source": "anuasoc.com (Squarespace)"
   },
-  "content": [
-    {
-      "type": "Text",
-      "props": {
-        "id": "Text-1",
-        "body": "<p>🥳 Welcome to the world of endless possibilities, where a simple ‘hello’ can open doors to new friendships and unforgettable memories. Get ready for an epic night filled with laughter, music, and good vibes at our 2024 ASOC welcome party! This is the perfect opportunity for networking, making new friends, whilst grabbing a few drinks! There’s also free food and drink per person! Can’t wait to see you there! 🥳 </p>\n<p>Details \n📅 Date: Friday 23rd February (Week 1) \n⏰ Time: 6:30pm - 9pm</p>\n<p>🚶 Walkout from Kambri happening at 6pm or meet us there! \n📍 Location: King O’Malley’s (131 City Walk, Canberra) \n💃🏻 Dress Code: Casual</p>",
-        "size": "normal",
-        "align": "inherit",
-        "tone": "auto",
-        "width": "full"
-      }
-    }
-  ]
+  "body": "<p>🥳 Welcome to the world of endless possibilities, where a simple ‘hello’ can open doors to new friendships and unforgettable memories. Get ready for an epic night filled with laughter, music, and good vibes at our 2024 ASOC welcome party! This is the perfect opportunity for networking, making new friends, whilst grabbing a few drinks! There’s also free food and drink per person! Can’t wait to see you there! 🥳 </p>\n<p>Details \n📅 Date: Friday 23rd February (Week 1) \n⏰ Time: 6:30pm - 9pm</p>\n<p>🚶 Walkout from Kambri happening at 6pm or meet us there! \n📍 Location: King O’Malley’s (131 City Walk, Canberra) \n💃🏻 Dress Code: Casual</p>"
 }

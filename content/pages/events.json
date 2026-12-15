@@ -1,87 +1,58 @@
 {
-  "root": {
-    "props": {
-      "title": "Events",
-      "description": "Upcoming and past ANU Actuarial Society events."
-    }
-  },
-  "content": [
+  "title": "Events",
+  "description": "Upcoming and past ANU Actuarial Society events.",
+  "sections": [
     {
-      "type": "Section",
-      "props": {
-        "id": "Section-3",
-        "background": "photo",
-        "image": "/images/site/page-header-crowd.jpg",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "center",
-        "spaceTop": "small",
-        "spaceBottom": "small",
-        "height": "short",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-1",
-              "text": "<p>Events<em>.</em></p>",
-              "size": "title",
-              "level": "h1",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Text",
-            "props": {
-              "id": "Text-2",
-              "body": "<p>Socials, workshops, careers nights and trips — run by students, with our sponsors.</p>",
-              "size": "normal",
-              "align": "inherit",
-              "tone": "muted",
-              "width": "medium"
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
+      "id": "s3",
+      "bg": "photo",
+      "image": "/images/site/page-header-crowd.jpg",
+      "overlay": "light",
+      "height": "short",
+      "padTop": "small",
+      "padBottom": "small",
+      "blocks": [
+        {
+          "id": "b1",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 5,
+          "type": "text",
+          "html": "<h1 style=\"text-align: center\">Events<em>.</em></h1>"
+        },
+        {
+          "id": "b2",
+          "x": 4,
+          "y": 6,
+          "w": 16,
+          "h": 2,
+          "type": "text",
+          "html": "<p style=\"text-align: center\"><span style=\"color: rgba(255, 255, 255, 0.78)\">Socials, workshops, careers nights and trips — run by students, with our sponsors.</span></p>"
+        }
+      ]
     },
     {
-      "type": "Section",
-      "props": {
-        "id": "Section-5",
-        "background": "navy",
-        "image": "",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "left",
-        "spaceTop": "normal",
-        "spaceBottom": "normal",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "EventsList",
-            "props": {
-              "id": "EventsList-4",
-              "upcomingTitle": "Upcoming events.",
-              "emptyText": "<p>Our next events will be announced here soon. Follow us on <a href=\"https://www.instagram.com/anuasoc/\" target=\"_blank\" rel=\"noopener\">Instagram</a> and <a href=\"https://campus.hellorubric.com/?tab=memberships&s=3422\" target=\"_blank\" rel=\"noopener\">become a member</a> to hear first.</p>",
-              "pastTitle": "Past events.",
-              "pastIntro": "A record of what ASOC has run over the years."
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
+      "id": "s5",
+      "bg": "navy",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b4",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 371,
+          "type": "events",
+          "upcomingTitle": "Upcoming events.",
+          "emptyHtml": "<p>Our next events will be announced here soon. Follow us on <a href=\"https://www.instagram.com/anuasoc/\" target=\"_blank\" rel=\"noopener\">Instagram</a> and <a href=\"https://campus.hellorubric.com/?tab=memberships&s=3422\" target=\"_blank\" rel=\"noopener\">become a member</a> to hear first.</p>",
+          "pastTitle": "Past events.",
+          "pastIntro": "A record of what ASOC has run over the years."
+        }
+      ]
     }
-  ],
-  "zones": {}
+  ]
 }

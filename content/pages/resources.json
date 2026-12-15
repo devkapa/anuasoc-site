@@ -1,115 +1,74 @@
 {
-  "root": {
-    "props": {
-      "title": "Resources",
-      "description": "Useful documents and programs for ASOC members."
-    }
-  },
-  "content": [
+  "title": "Resources",
+  "description": "Useful documents and programs for ASOC members.",
+  "sections": [
     {
-      "type": "Section",
-      "props": {
-        "id": "Section-3",
-        "background": "photo",
-        "image": "/images/site/resources-header.png",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "center",
-        "spaceTop": "small",
-        "spaceBottom": "small",
-        "height": "short",
-        "col1": [
-          {
-            "type": "Heading",
-            "props": {
-              "id": "Heading-1",
-              "text": "<p>Resources</p>",
-              "size": "title",
-              "level": "h1",
-              "align": "inherit",
-              "tone": "auto"
-            }
-          },
-          {
-            "type": "Text",
-            "props": {
-              "id": "Text-2",
-              "body": "<p>Useful documents and programs for ASOC members.</p>",
-              "size": "normal",
-              "align": "inherit",
-              "tone": "muted",
-              "width": "medium"
-            }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
+      "id": "s3",
+      "bg": "photo",
+      "image": "/images/site/resources-header.png",
+      "overlay": "light",
+      "height": "short",
+      "padTop": "small",
+      "padBottom": "small",
+      "blocks": [
+        {
+          "id": "b1",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 5,
+          "type": "text",
+          "html": "<h1 style=\"text-align: center\">Resources</h1>"
+        },
+        {
+          "id": "b2",
+          "x": 4,
+          "y": 6,
+          "w": 16,
+          "h": 2,
+          "type": "text",
+          "html": "<p style=\"text-align: center\"><span style=\"color: rgba(255, 255, 255, 0.78)\">Useful documents and programs for ASOC members.</span></p>"
+        }
+      ]
     },
     {
-      "type": "Section",
-      "props": {
-        "id": "Section-8",
-        "background": "navy",
-        "image": "",
-        "overlay": "light",
-        "columns": "1",
-        "split": "equal",
-        "valign": "center",
-        "mobileOrder": "normal",
-        "width": "normal",
-        "align": "left",
-        "spaceTop": "normal",
-        "spaceBottom": "normal",
-        "height": "auto",
-        "col1": [
-          {
-            "type": "CardGrid",
-            "props": {
-              "id": "CardGrid-7",
-              "cards": [
-                {
-                  "type": "Card",
-                  "props": {
-                    "id": "Card-4",
-                    "title": "The ASOC Constitution",
-                    "text": "Our constitution and governing documents.",
-                    "url": "https://docs.google.com/document/d/1lqR2dD0NFjV9OomzXWNkeb6nUu3JMYirnOjNHE1NcoQ/edit?usp=sharing",
-                    "image": ""
-                  }
-                },
-                {
-                  "type": "Card",
-                  "props": {
-                    "id": "Card-5",
-                    "title": "Peer Mentorship Program",
-                    "text": "First-year CBE students are paired with experienced mentors in similar degrees.",
-                    "url": "https://forms.gle/MGfFDKkmatYoBFpj6",
-                    "image": ""
-                  }
-                },
-                {
-                  "type": "Card",
-                  "props": {
-                    "id": "Card-6",
-                    "title": "Claiming Actuaries Institute exemptions",
-                    "text": "Finished uni? Apply online for exemptions through your Actuaries Institute account.",
-                    "url": "https://www.actuaries.asn.au/",
-                    "image": ""
-                  }
-                }
-              ]
+      "id": "s5",
+      "bg": "navy",
+      "image": "",
+      "overlay": "light",
+      "height": "auto",
+      "padTop": "normal",
+      "padBottom": "normal",
+      "blocks": [
+        {
+          "id": "b4",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 12,
+          "type": "cards",
+          "items": [
+            {
+              "title": "The ASOC Constitution",
+              "text": "Our constitution and governing documents.",
+              "url": "https://docs.google.com/document/d/1lqR2dD0NFjV9OomzXWNkeb6nUu3JMYirnOjNHE1NcoQ/edit?usp=sharing",
+              "image": ""
+            },
+            {
+              "title": "Peer Mentorship Program",
+              "text": "First-year CBE students are paired with experienced mentors in similar degrees.",
+              "url": "https://forms.gle/MGfFDKkmatYoBFpj6",
+              "image": ""
+            },
+            {
+              "title": "Claiming Actuaries Institute exemptions",
+              "text": "Finished uni? Apply online for exemptions through your Actuaries Institute account.",
+              "url": "https://www.actuaries.asn.au/",
+              "image": ""
             }
-          }
-        ],
-        "col2": [],
-        "col3": []
-      }
+          ]
+        }
+      ]
     }
-  ],
-  "zones": {}
+  ]
 }

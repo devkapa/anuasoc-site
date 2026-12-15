@@ -1,29 +1,15 @@
 {
-  "root": {
-    "props": {
-      "title": "ASOC Semester 2 Welcome Party",
-      "start": "2024-07-25T18:30",
-      "end": "2024-07-25T21:30",
-      "location": "",
-      "image": "/images/events/asoc-semester-2-welcome-party.jpg",
-      "ticketUrl": "",
-      "instagramUrl": "",
-      "gallery": [],
-      "draft": "no",
-      "source": "anuasoc.com (Squarespace)"
-    }
+  "details": {
+    "title": "ASOC Semester 2 Welcome Party",
+    "start": "2024-07-25T18:30",
+    "end": "2024-07-25T21:30",
+    "location": "",
+    "image": "/images/events/asoc-semester-2-welcome-party.jpg",
+    "ticketUrl": "",
+    "instagramUrl": "",
+    "gallery": [],
+    "draft": "no",
+    "source": "anuasoc.com (Squarespace)"
   },
-  "content": [
-    {
-      "type": "Text",
-      "props": {
-        "id": "Text-1",
-        "body": "<p>🎉 ASOC SEMESTER 2 WELCOME PARTY 🎉 </p>\n<p>🥳 A warm welcome to all our new and existing members of ASOC! Now that we’re in our 2nd semester of uni, let us celebrate together at our welcome party! Get ready for an amazing night bundled with joy, laughter and good vibes! This is the perfect opportunity for networking, making new friends, whilst grabbing a few drinks! There’s also free food and drink per person! Grab your tickets while they last!! 🥳</p>\n<p>Details \n📅 Date: Thursday 25th July (Week 1) \n⏰ Time: 6:30 - 9:30pm</p>\n<p>📍 Location: 88mph Bar \n💃🏻 Theme: 80s</p>\n<p>❗️Please bring government issued ID if you’re wanting to grab an alcoholic drink.❗️</p>",
-        "size": "normal",
-        "align": "inherit",
-        "tone": "auto",
-        "width": "full"
-      }
-    }
-  ]
+  "body": "<p>🎉 ASOC SEMESTER 2 WELCOME PARTY 🎉 </p>\n<p>🥳 A warm welcome to all our new and existing members of ASOC! Now that we’re in our 2nd semester of uni, let us celebrate together at our welcome party! Get ready for an amazing night bundled with joy, laughter and good vibes! This is the perfect opportunity for networking, making new friends, whilst grabbing a few drinks! There’s also free food and drink per person! Grab your tickets while they last!! 🥳</p>\n<p>Details \n📅 Date: Thursday 25th July (Week 1) \n⏰ Time: 6:30 - 9:30pm</p>\n<p>📍 Location: 88mph Bar \n💃🏻 Theme: 80s</p>\n<p>❗️Please bring government issued ID if you’re wanting to grab an alcoholic drink.❗️</p>"
 }
