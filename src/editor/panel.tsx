@@ -1,5 +1,5 @@
 /** The settings panel on the right: what the selected block, section, page or event can change. */
-import { ArrowDown, ArrowUp, Bookmark, ChevronDown, ChevronRight, Copy, Eye, EyeOff, LoaderCircle, Plus, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Bookmark, ChevronDown, ChevronRight, Copy, Eye, EyeOff, LoaderCircle, Play, Plus, Smartphone, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { FONTS, type SiteProps } from "../site/chrome";
@@ -218,11 +218,35 @@ function Focus({ value, onChange, src }: { value?: string; onChange: (v: string)
 	);
 }
 
+/** Plays a block's entrance animation once on the editing canvas. */
+export function replayAnim(bid: string) {
+	setTimeout(() => {
+		const el = document.querySelector<HTMLIFrameElement>(".ed-frame iframe, iframe")?.contentDocument?.querySelector<HTMLElement>(`[data-bid="${bid}"]`);
+		if (!el || !el.classList.contains("anim")) return;
+		el.classList.add("ed-replay");
+		void el.offsetWidth;
+		requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("ed-replay")));
+	}, 60);
+}
+
+const SIZED = new Set(["text", "quote", "button", "accordion", "cards"]);
+const ALIGNED = new Set(["text", "quote", "button"]);
+
 /** Settings every block has: background, corners, spacing, animation, pinning, visibility. */
 function CommonDesign({ b, set }: { b: Block; set: (patch: Partial<Block>) => void }) {
 	const d: Design = b.design ?? {};
 	const setD = (patch: Partial<Design>) => set({ design: { ...d, ...patch } } as any);
 	const [open, setOpen] = useState(false);
+	const { device } = useEd();
+	const [phoneOpen, setPhoneOpen] = useState(device === "phone");
+	useEffect(() => setPhoneOpen(device === "phone"), [device]);
+	const mt = b.mt ?? {};
+	const setMt = (patch: Partial<NonNullable<Block["mt"]>>) => {
+		const next = { ...mt, ...patch };
+		if (!next.scale || next.scale === 1) delete next.scale;
+		if (!next.align) delete next.align;
+		set({ mt: Object.keys(next).length ? next : undefined } as any);
+	};
 	return (
 		<>
 			<div className="ed-sep" />
@@ -252,7 +276,19 @@ function CommonDesign({ b, set }: { b: Block; set: (patch: Partial<Block>) => vo
 						<Num value={Math.round((d.opacity ?? 1) * 100)} onChange={(v) => setD({ opacity: v / 100 })} min={10} max={100} step={5} unit="%" />
 					</Field>
 					<Field label="Animation when it scrolls into view">
-						<Seg value={b.anim ?? ""} options={[["", "None"], ["fade", "Fade"], ["up", "Rise"], ["left", "From left"], ["right", "From right"], ["zoom", "Zoom"]]} onChange={(anim) => set({ anim: (anim || undefined) as any })} />
+						<Seg
+							value={b.anim ?? ""}
+							options={[["", "None"], ["fade", "Fade"], ["up", "Rise"], ["left", "From left"], ["right", "From right"], ["zoom", "Zoom"]]}
+							onChange={(anim) => {
+								set({ anim: (anim || undefined) as any });
+								if (anim) replayAnim(b.id);
+							}}
+						/>
+						{b.anim && (
+							<button type="button" className="ed-linkbtn blue" onClick={() => replayAnim(b.id)}>
+								<Play size={13} /> Play it again
+							</button>
+						)}
 					</Field>
 					<Field label="Pin (stays in view while the section scrolls)">
 						<Seg value={b.pin ? "yes" : "no"} options={[["no", "No"], ["yes", "Yes"]]} onChange={(v) => set({ pin: v === "yes" })} />
@@ -262,6 +298,83 @@ function CommonDesign({ b, set }: { b: Block; set: (patch: Partial<Block>) => vo
 			<Field label="Show on">
 				<Seg value={b.hide ?? ""} options={[["", "Everywhere"], ["phone", "Desktop only"], ["desktop", "Phones only"]]} onChange={(v) => set({ hide: (v || undefined) as any })} />
 			</Field>
+			{(SIZED.has(b.type) || ALIGNED.has(b.type)) && (
+				<>
+					<button type="button" className="ed-group-h" onClick={() => setPhoneOpen(!phoneOpen)}>
+						{phoneOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />} <Smartphone size={14} /> On phones
+					</button>
+					{phoneOpen && (
+						<>
+							{SIZED.has(b.type) && (
+								<Field label="Text size on phones">
+									<Num value={Math.round((mt.scale ?? 1) * 100)} onChange={(v) => setMt({ scale: v / 100 })} min={40} max={160} step={5} unit="%" />
+								</Field>
+							)}
+							{ALIGNED.has(b.type) && (
+								<Field label="Alignment on phones">
+									<Seg value={mt.align ?? ""} options={[["", "Same as desktop"], ["left", "Left"], ["center", "Centre"], ["right", "Right"]]} onChange={(v) => setMt({ align: (v || undefined) as any })} />
+								</Field>
+							)}
+							{device !== "phone" && <p className="ed-hint">Switch to phone view (top bar) to see these.</p>}
+						</>
+					)}
+				</>
+			)}
+		</>
+	);
+}
+
+/** Section settings that only apply on phones. */
+function PhoneSection({ s, set }: { s: Section; set: (patch: Partial<Section>) => void }) {
+	const { device } = useEd();
+	const [open, setOpen] = useState(device === "phone");
+	useEffect(() => setOpen(device === "phone"), [device]);
+	const mb = s.mb ?? {};
+	const setMb = (patch: Partial<NonNullable<Section["mb"]>>) => {
+		const next: Record<string, unknown> = { ...mb, ...patch };
+		for (const k of Object.keys(next)) if (next[k] === undefined || next[k] === "" || next[k] === false || (k === "size" && next[k] === 100)) delete next[k];
+		set({ mb: Object.keys(next).length ? (next as Section["mb"]) : undefined });
+	};
+	const picture = s.bg.startsWith("photo") ? s.image : s.bg === "shapes" ? "/images/site/hero-shapes.png" : s.bg === "pattern" ? "/images/site/intro-background.png" : "";
+	return (
+		<>
+			<div className="ed-sep" />
+			<button type="button" className="ed-group-h" onClick={() => setOpen(!open)}>
+				{open ? <ChevronDown size={15} /> : <ChevronRight size={15} />} <Smartphone size={14} /> On phones
+			</button>
+			{open && (
+				<>
+					{picture && (
+						<>
+							<Field label="Background picture on phones">
+								<Seg value={mb.hide ? "hide" : "show"} options={[["show", "Show"], ["hide", "Hide it"]]} onChange={(v) => setMb({ hide: v === "hide" })} />
+							</Field>
+							{!mb.hide && (
+								<>
+									<Field label="Focal point on phones: click the part to keep in view">
+										<Focus value={mb.pos} src={picture} onChange={(pos) => setMb({ pos })} />
+									</Field>
+									<Field label="Zoom on phones">
+										<Num value={mb.size ?? 100} onChange={(size) => setMb({ size })} min={100} max={400} step={10} unit="%" />
+									</Field>
+									{(mb.pos || mb.size) && (
+										<button type="button" className="ed-linkbtn blue" onClick={() => setMb({ pos: undefined, size: undefined })}>
+											Reset picture on phones
+										</button>
+									)}
+								</>
+							)}
+						</>
+					)}
+					<Field label="Space above on phones">
+						<Seg value={mb.padTop ?? ""} options={[["", "Auto"], ["none", "None"], ["small", "S"], ["normal", "M"], ["large", "L"]]} onChange={(v) => setMb({ padTop: (v || undefined) as any })} />
+					</Field>
+					<Field label="Space below on phones">
+						<Seg value={mb.padBottom ?? ""} options={[["", "Auto"], ["none", "None"], ["small", "S"], ["normal", "M"], ["large", "L"]]} onChange={(v) => setMb({ padBottom: (v || undefined) as any })} />
+					</Field>
+					<p className="ed-hint">{s.mobile ? "This section has its own phone layout: drag blocks in phone view to arrange it." : "To move or resize blocks just for phones, switch to phone view and choose Customise phone layout."}</p>
+				</>
+			)}
 		</>
 	);
 }
@@ -407,6 +520,7 @@ export function SectionPanel({ s, change, upload, select, selected, onSave, save
 					<Focus value={s.bgPos} src={s.image} onChange={(bgPos) => set({ bgPos })} />
 				</Field>
 			)}
+			<PhoneSection s={s} set={set} />
 			<div className="ed-sep" />
 			<div className="ed-f">
 				<span>Layers (top is in front)</span>

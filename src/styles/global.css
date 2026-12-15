@@ -172,6 +172,7 @@ em, .italic { font-style: italic; }
 .tx ul, .tx ol { padding-left: 1.2em; }
 .tx a { text-underline-offset: 2px; }
 /* Text sized from the toolbar: the chosen px size on desktop (1200px+), easing down to about half the extra size on phones. */
+.tx br + span[style*="--fs"] { display: inline-block; }
 .tx [style*="--fs"], [style*="--fs"] {
   --fs-min: calc(17 + (var(--fs) - 17) * .45);
   font-size: clamp(calc(var(--fs-min) * 1px), calc(var(--fs-min) * 1px + (var(--fs) - var(--fs-min)) * (100vw - 390px) / 810), calc(var(--fs) * 1px));
@@ -255,6 +256,17 @@ html.anim-on .anim.in { opacity: 1; transform: none; }
   .g.mgrid .img, .g.mgrid .vid, .g.mgrid .slides, .g.mgrid .shp { flex: 1; aspect-ratio: auto; }
   .blk.pin { position: relative; top: 0; grid-row: var(--y) / span var(--h); }
   .sec.bg-shapes.ht-tall { min-height: 620px; align-items: flex-end; padding-bottom: 56px; background-size: 170% auto; background-position: 0 0; }
+  /* Phone-only settings from the editor */
+  .blk[style*="--ms"] > :is(.tx, .qt, .bt, .accs, .cards) { zoom: var(--ms); }
+  .blk.m-al-left :is(.tx, .tx *, .qt, .bt) { text-align: left !important; }
+  .blk.m-al-center :is(.tx, .tx *, .qt, .bt) { text-align: center !important; }
+  .blk.m-al-right :is(.tx, .tx *, .qt, .bt) { text-align: right !important; }
+  :is(.sec, .sec-bg)[style*="--mbp"] { background-position: var(--mbp) !important; }
+  :is(.sec, .sec-bg)[style*="--mbs"] { background-size: var(--mbs) auto !important; }
+  :is(.sec, .sec-bg).m-nobg { background-image: none !important; }
+  .sec.mpt-none { padding-top: 0 !important; } .sec.mpt-small { padding-top: 32px !important; } .sec.mpt-normal { padding-top: 64px !important; } .sec.mpt-large { padding-top: 110px !important; }
+  .sec.mpb-none { padding-bottom: 0 !important; } .sec.mpb-small { padding-bottom: 32px !important; } .sec.mpb-normal { padding-bottom: 64px !important; } .sec.mpb-large { padding-bottom: 110px !important; }
+  .sec.mpt-none.ht-tall, .sec.mpt-none.ht-short, .sec.mpb-none.ht-tall, .sec.mpb-none.ht-short { min-height: 0; }
 }
 
 /* Footer */

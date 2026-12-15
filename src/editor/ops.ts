@@ -27,10 +27,34 @@ export function placeBlock(doc: PageDoc, bid: string, sid: string, x: number, y:
 	return {
 		...doc,
 		sections: doc.sections.map((s) =>
-			s.id === found.s.id ? { ...s, blocks: s.blocks.filter((o) => o.id !== bid) } : s.id === sid ? { ...s, blocks: [...s.blocks, b] } : s,
+			s.id === found.s.id ? { ...s, blocks: s.blocks.filter((o) => o.id !== bid) } : s.id === sid ? { ...s, blocks: [...s.blocks, withPhone(s, b)] } : s,
 		),
 	};
 }
+
+type Rect = { x: number; y: number; w: number; h: number };
+const hits = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/** The first free place for a w×h block at or below row `near`, as close as possible to column `prefX`. */
+export function freeSpot(s: Section, w: number, h: number, near = 0, prefX?: number): { x: number; y: number } {
+	w = Math.min(w, COLS);
+	const want = prefX ?? Math.floor((COLS - w) / 2);
+	const xs = Array.from({ length: COLS - w + 1 }, (_, i) => i).sort((a, b) => Math.abs(a - want) - Math.abs(b - want));
+	const others = s.blocks.map((b) => ({ x: b.x, y: b.y, w: b.w, h: b.h }));
+	for (let y = Math.max(0, near); y < near + 400; y++)
+		for (const x of xs) {
+			const r = { x, y, w, h };
+			if (!others.some((o) => hits(r, { ...o, y: o.y - 1, h: o.h + 2 }))) return { x, y };
+		}
+	return { x: want, y: Math.max(0, near) };
+}
+
+/** Where a newly added block goes in a section's own phone layout: underneath everything else. */
+const phoneSlot = (s: Section, b: Block): Pos => {
+	const bottom = s.blocks.reduce((m, o) => (o.m ? Math.max(m, o.m.y + o.m.h) : m), 0);
+	return { x: 0, y: bottom ? bottom + 1 : 0, w: MCOLS, h: b.h };
+};
+const withPhone = (s: Section, b: Block): Block => (s.mobile ? ({ ...b, m: phoneSlot(s, b) } as Block) : ({ ...b, m: undefined } as Block));
 
 const overlapsX = (a: { x: number; w: number }, b: { x: number; w: number }) => a.x < b.x + b.w && b.x < a.x + a.w;
 
@@ -63,9 +87,10 @@ export function duplicateBlock(doc: PageDoc, bid: string): { doc: PageDoc; id: s
 	const found = findBlock(doc, bid);
 	if (!found) return { doc, id: bid };
 	const id = uid();
-	const copy = JSON.parse(JSON.stringify(found.b)) as Block;
+	let copy = JSON.parse(JSON.stringify(found.b)) as Block;
 	copy.id = id;
-	copy.y = found.b.y + found.b.h + 1;
+	Object.assign(copy, freeSpot(found.s, copy.w, copy.h, found.b.y + found.b.h + 1, found.b.x));
+	copy = withPhone(found.s, copy);
 	return { doc: mapSection(doc, found.s.id, (s) => ({ ...s, blocks: [...s.blocks, copy] })), id };
 }
 
@@ -157,13 +182,21 @@ export function deleteBlocks(doc: PageDoc, ids: string[]): PageDoc {
 }
 
 /** Pastes copied blocks into a section, keeping their layout; below everything if that spot is taken. */
-export function pasteBlocks(doc: PageDoc, sid: string, blocks: Block[]): { doc: PageDoc; ids: string[] } {
+export function pasteBlocks(doc: PageDoc, sid: string, blocks: Block[], near?: number): { doc: PageDoc; ids: string[] } {
 	const s = doc.sections.find((x) => x.id === sid);
 	if (!s || !blocks.length) return { doc, ids: [] };
+	// Keep the copies' arrangement; put the group in the first free rows at or below where it was (or `near`).
 	const top = Math.min(...blocks.map((b) => b.y));
-	const clash = blocks.some((b) => s.blocks.some((o) => o.x === b.x && o.y === b.y));
-	const dy = clash ? contentRows(s) + 2 - top : 0;
-	const copies = blocks.map((b) => ({ ...JSON.parse(JSON.stringify(b)), id: uid(), y: b.y + dy, m: undefined }) as Block);
+	const start = near ?? top;
+	let dy = start - top;
+	while (dy < start - top + 400 && blocks.some((b) => s.blocks.some((o) => hits({ x: b.x, y: b.y + dy, w: b.w, h: b.h }, { x: o.x, y: o.y - 1, w: o.w, h: o.h + 2 })))) dy++;
+	let sec = s;
+	const copies: Block[] = [];
+	for (const b of blocks) {
+		const c = withPhone(sec, { ...JSON.parse(JSON.stringify(b)), id: uid(), y: b.y + dy } as Block);
+		copies.push(c);
+		sec = { ...sec, blocks: [...sec.blocks, c] };
+	}
 	return { doc: mapSection(doc, sid, (sec) => ({ ...sec, blocks: [...sec.blocks, ...copies] })), ids: copies.map((b) => b.id) };
 }
 
@@ -184,15 +217,14 @@ export function customisePhone(doc: PageDoc, sid: string, heights: Map<string, n
 export const resetPhone = (doc: PageDoc, sid: string): PageDoc =>
 	mapSection(doc, sid, (s) => ({ ...s, mobile: false, mrows: undefined, blocks: s.blocks.map((b) => ({ ...b, m: undefined }) as Block) }));
 
-/** Adds a block below everything else in the section. */
-export function addBlock(doc: PageDoc, sid: string, type: BlockType): { doc: PageDoc; id: string } {
+/** Adds a block in the first free space from row `near` (the part of the section you're looking at). */
+export function addBlock(doc: PageDoc, sid: string, type: BlockType, near = 0): { doc: PageDoc; id: string } {
 	const id = uid();
 	const s = doc.sections.find((x) => x.id === sid);
 	if (!s) return { doc, id };
-	const bottom = s.blocks.length ? Math.max(...s.blocks.map((b) => b.y + b.h)) + 2 : 0;
 	const base = NEW_BLOCK[type]();
-	const x = Math.floor((COLS - base.w) / 2);
-	const b = { ...base, id, x: type === "text" || type === "button" ? 0 : x, y: bottom } as Block;
+	const spot = freeSpot(s, base.w, base.h, near);
+	const b = withPhone(s, { ...base, id, ...spot } as Block);
 	return { doc: mapSection(doc, sid, (sec) => ({ ...sec, blocks: [...sec.blocks, b] })), id };
 }
 

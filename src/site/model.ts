@@ -31,6 +31,8 @@ type Base = Pos & {
 	anim?: "fade" | "up" | "left" | "right" | "zoom";
 	/** Stays in view while the rest of the section scrolls past. */
 	pin?: boolean;
+	/** Phone-only text tweaks: size as a fraction of the normal phone size, and alignment. */
+	mt?: { scale?: number; align?: "left" | "center" | "right" };
 };
 export type TextBlock = Base & { type: "text"; html: string; valign?: "top" | "middle" | "bottom" };
 export type ImageBlock = Base & {
@@ -97,6 +99,8 @@ export type Section = {
 	/** The section has its own phone layout (blocks' `m` positions) instead of stacking automatically. */
 	mobile?: boolean;
 	mrows?: number;
+	/** Phone-only section tweaks: background focal point and zoom (%), hiding the background picture, spacing. */
+	mb?: { pos?: string; size?: number; hide?: boolean; padTop?: Space; padBottom?: Space };
 	blocks: Block[];
 };
 export type PageDoc = { title: string; description: string; image?: string; noindex?: boolean; sections: Section[] };

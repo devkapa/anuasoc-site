@@ -255,3 +255,14 @@
 .ed-toast.ok { pointer-events: none; }
 .ed-toast.ok button { pointer-events: auto; }
 .ed-toast .ed-btn { opacity: 1; display: inline-flex; padding: 6px 10px; }
+
+/* Replaying a block's entrance animation on the canvas */
+.ed-canvas .blk.anim { transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.ed-canvas .blk.anim.ed-replay { opacity: 0; transition: none; }
+.ed-canvas .blk.anim-up.ed-replay { transform: translateY(40px); }
+.ed-canvas .blk.anim-left.ed-replay { transform: translateX(-48px); }
+.ed-canvas .blk.anim-right.ed-replay { transform: translateX(48px); }
+.ed-canvas .blk.anim-zoom.ed-replay { transform: scale(.9); }
+/* Embedded players and maps don't swallow clicks while editing */
+.ed-canvas .blk iframe { pointer-events: none; }
+.ed-group-h svg + svg { margin-left: -2px; }

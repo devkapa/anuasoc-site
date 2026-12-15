@@ -41,6 +41,7 @@ export function blockStyle(b: Block, order: number, gap = 0): CSSProperties {
 		"--ar": ((b.w * DESKTOP_STEP - GAP) / (b.h * ROW)).toFixed(3),
 	};
 	if (b.m) Object.assign(st, { "--mx": b.m.x + 1, "--mw": b.m.w, "--my": b.m.y + 1, "--mh": b.m.h });
+	if (b.mt?.scale && b.mt.scale !== 1) st["--ms"] = b.mt.scale;
 	if (safeColor(d.bg)) st.background = safeColor(d.bg);
 	if (d.radius) st.borderRadius = d.radius;
 	if (d.pad) st.padding = d.pad;
@@ -60,6 +61,7 @@ export function blockClass(b: Block) {
 		b.hide === "phone" && "hide-m",
 		b.anim && `anim anim-${b.anim}`,
 		b.pin && "pin",
+		b.mt?.align && `m-al-${b.mt.align}`,
 	);
 }
 
@@ -378,14 +380,23 @@ export function sectionClass(s: Section) {
 		`pb-${s.padBottom}`,
 		s.height !== "auto" && `ht-${s.height}`,
 		s.divider && s.divider !== "none" && "has-div",
+		s.mb?.hide && "m-nobg",
+		s.mb?.padTop && `mpt-${s.mb.padTop}`,
+		s.mb?.padBottom && `mpb-${s.mb.padBottom}`,
 	);
 }
 /** Sections with a shaped bottom edge paint their background on a separate layer, so only the background is cut. */
 const DividerBg = ({ s }: { s: Section }) =>
-	s.divider && s.divider !== "none" ? <div aria-hidden className={cx("sec-bg", BG_CLASS[s.bg] ?? "on-navy", s.bg.startsWith("photo") && `ov-${s.overlay}`, `div-${s.divider}`)} style={sectionStyle(s)} /> : null;
+	s.divider && s.divider !== "none" ? <div aria-hidden className={cx("sec-bg", BG_CLASS[s.bg] ?? "on-navy", s.bg.startsWith("photo") && `ov-${s.overlay}`, `div-${s.divider}`, s.mb?.hide && "m-nobg")} style={sectionStyle(s)} /> : null;
 export function sectionStyle(s: Section): CSSProperties | undefined {
-	if (!s.bg.startsWith("photo") || !s.image) return undefined;
-	return { backgroundImage: `url('${imgSrc(s.image)}')`, ...(s.bgPos ? { backgroundPosition: s.bgPos } : {}) };
+	const st: Record<string, string> = {};
+	if (s.mb?.pos) st["--mbp"] = s.mb.pos;
+	if (s.mb?.size && s.mb.size !== 100) st["--mbs"] = `${s.mb.size}%`;
+	if (s.bg.startsWith("photo") && s.image) {
+		st.backgroundImage = `url('${imgSrc(s.image)}')`;
+		if (s.bgPos) st.backgroundPosition = s.bgPos;
+	}
+	return Object.keys(st).length ? (st as CSSProperties) : undefined;
 }
 
 export function SectionView({ s, meta, wrap = plainWrapper, extraRows = 0, gridRef, children }: { s: Section; meta: Metadata; wrap?: BlockWrapper; extraRows?: number; gridRef?: (el: HTMLDivElement | null) => void; children?: ReactNode }) {

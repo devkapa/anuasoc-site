@@ -130,6 +130,14 @@ const BLOCK_TYPES: { type: BlockType; label: string; icon: ReactNode }[] = [
 const HANDLES = ["n", "s", "e", "w", "ne", "nw", "se", "sw"] as const;
 type Handle = (typeof HANDLES)[number];
 
+/** The grid row at the top of what you can currently see of a section (where new blocks should appear). */
+export function viewRow(doc: Document | null, sid: string): number {
+	const grid = doc?.querySelector<HTMLElement>(`section[data-sid="${sid}"] .g`);
+	if (!grid) return 0;
+	const top = Math.max(0, -grid.getBoundingClientRect().top + 90);
+	return top > 0 ? rowLine(measure(grid), top) : 0;
+}
+
 export const selectedIds = (sel: Sel) => (sel?.bid ? [sel.bid, ...(sel.more ?? [])] : []);
 
 export function PageCanvas({ doc, meta, api, saved }: { doc: PageDoc; meta: Metadata; api: CanvasApi; saved: { name: string; section: Section }[] }) {
@@ -445,8 +453,9 @@ export function PageCanvas({ doc, meta, api, saved }: { doc: PageDoc; meta: Meta
 																			onClick={() => {
 																				setMenu(null);
 																				let id = "";
+																				const near = viewRow(grids.current.get(s.id)?.ownerDocument ?? null, s.id);
 																				api.change((d) => {
-																					const r = addBlock(d, s.id, t.type);
+																					const r = addBlock(d, s.id, t.type, near);
 																					id = r.id;
 																					return r.doc;
 																				});

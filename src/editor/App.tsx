@@ -31,7 +31,7 @@ import { deleteBlocks, findBlock, pasteBlocks, shiftBlocks, posOf } from "./ops"
 import { EditorContext, type EdCtx } from "./ctx";
 import { EventView, PageView } from "../site/render";
 import type { EventDoc, PageDoc, Section } from "../site/model";
-import { EventCanvas, Frame, PageCanvas, SiteCanvas, selectedIds, type CanvasApi, type Panel, type Sel } from "./canvas";
+import { EventCanvas, Frame, PageCanvas, SiteCanvas, selectedIds, viewRow, type CanvasApi, type Panel, type Sel } from "./canvas";
 import { commit, currentSha, fileAt, history as loadHistory, listImages, loadAll, whoAmI, type Change, type Doc, type Version } from "./github";
 import { prepareImage } from "./images";
 import { BlockPanel, EventPanel, HistoryPanel, PagePanel, PanelShell, SectionPanel, SitePanel } from "./panel";
@@ -266,6 +266,54 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 		pickImage,
 	};
 
+	/* Preview: the page behaves as it will live (no editing outlines, entrance animations, slideshows). */
+	useEffect(() => {
+		const d = frameDoc.current;
+		if (!d) return;
+		d.body.classList.toggle("ed-canvas", !preview);
+		d.body.classList.toggle("ed-preview", preview);
+		if (!preview) {
+			d.documentElement.classList.remove("anim-on");
+			d.querySelectorAll(".anim.in").forEach((el) => el.classList.remove("in"));
+			return;
+		}
+		const win = d.defaultView!;
+		const cleanups: (() => void)[] = [];
+		const t = win.setTimeout(() => {
+			const anim = d.querySelectorAll(".anim");
+			if (anim.length) {
+				d.documentElement.classList.add("anim-on");
+				const io = new win.IntersectionObserver(
+					(es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+					{ threshold: 0.15 },
+				);
+				anim.forEach((el) => io.observe(el));
+				cleanups.push(() => io.disconnect());
+			}
+			d.querySelectorAll<HTMLElement>("[data-slides]").forEach((sl) => {
+				const imgs = sl.querySelectorAll("img");
+				let i = 0;
+				const go = (n: number) => {
+					imgs[i]?.classList.remove("on");
+					i = (n + imgs.length) % imgs.length;
+					imgs[i]?.classList.add("on");
+				};
+				const prev = () => go(i - 1);
+				const next = () => go(i + 1);
+				sl.querySelector(".sl-prev")?.addEventListener("click", prev);
+				sl.querySelector(".sl-next")?.addEventListener("click", next);
+				cleanups.push(() => {
+					sl.querySelector(".sl-prev")?.removeEventListener("click", prev);
+					sl.querySelector(".sl-next")?.removeEventListener("click", next);
+				});
+			});
+		}, 80);
+		return () => {
+			win.clearTimeout(t);
+			cleanups.forEach((c) => c());
+		};
+	}, [preview, open.path, device]);
+
 	/* keyboard */
 	useEffect(() => {
 		const docs = [document, frameDoc.current].filter(Boolean) as Document[];
@@ -309,8 +357,9 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 				const sid = sel?.sid ?? page.sections[0]?.id;
 				if (!sid) return;
 				let ids: string[] = [];
+				const near = viewRow(frameDoc.current, sid);
 				change((d: PageDoc) => {
-					const r = pasteBlocks(d, sid, JSON.parse(raw).blocks ?? []);
+					const r = pasteBlocks(d, sid, JSON.parse(raw).blocks ?? [], near);
 					ids = r.ids;
 					return r.doc;
 				});
@@ -495,8 +544,9 @@ function Editor({ open, docs, branch, user, onOpen, reload }: { open: Open; docs
 				...docs.pages.map((p) => ({ label: titleOf("page", parse(p), p.path), url: urlFor("page", p.path) })),
 				...docs.events.map((p) => ({ label: `Event: ${titleOf("event", parse(p), p.path)}`, url: urlFor("event", p.path) })),
 			],
+			device,
 		}),
-		[docs, branch],
+		[docs, branch, device],
 	);
 
 	/* panel */
