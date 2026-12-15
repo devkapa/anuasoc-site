@@ -50,6 +50,14 @@
         "name": "Linktree",
         "url": "https://linktr.ee/anuasoc"
       }
-    ]
+    ],
+    "footer": {
+      "showEmail": false
+    },
+    "announcement": {
+      "text": "",
+      "url": "",
+      "on": false
+    }
   }
 }
