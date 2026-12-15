@@ -20,7 +20,7 @@ const IG = 'https://graph.instagram.com';
 const GH = 'https://api.github.com';
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 
-// Workers on the free plan may make 50 outbound requests per run. Count them, and leave
+// Workers on the free plan may make 50 outbound requests (including Workers AI calls) per run. Count them, and leave
 // remaining posts for the next run (every 15 minutes) before hitting the limit.
 let requests = 0;
 const BUDGET = 30; // a post can need up to ~15 requests (event file + up to 4 photos)
@@ -226,6 +226,7 @@ For asoc_event, extract:
 - end: "" if unknown. location: venue as written, or "". ticketUrl: a sign-up or ticket link if the caption has one, else "".
 For other categories set title, start, end, location, ticketUrl to "".`;
   const user = `${tagged ? '(The post is tagged #asocevent, so it IS an ASOC event.)\n' : ''}Caption:\n${(post.caption || '').slice(0, 3500)}`;
+  requests++; // Workers AI calls count towards the request limit too
   const res = await env.AI.run(MODEL, {
     messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
     response_format: { type: 'json_schema', json_schema: schema },
