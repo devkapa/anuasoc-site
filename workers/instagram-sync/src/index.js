@@ -19,6 +19,15 @@
 const IG = 'https://graph.instagram.com';
 const GH = 'https://api.github.com';
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+
+// Workers on the free plan may make 50 outbound requests per run. Count them, and leave
+// remaining posts for the next run (every 15 minutes) before hitting the limit.
+let requests = 0;
+const BUDGET = 30; // a post can need up to ~15 requests (event file + up to 4 photos)
+const sfetch = (...a) => {
+  requests++;
+  return fetch(...a);
+};
 const EVENTS_DIR = 'content/events';
 const IMAGES_DIR = 'public/images/events';
 
@@ -44,6 +53,7 @@ export default {
 };
 
 async function run(env, opts = {}) {
+  requests = 0;
   const started = new Date().toISOString();
   const log = { started, created: [], updated: [], skipped: 0, notEvents: [], needsReview: [], errors: [] };
   try {
@@ -59,7 +69,9 @@ async function run(env, opts = {}) {
 
     // Oldest first, so countdown posts merge into the first announcement.
     for (const post of posts.sort((a, b) => a.timestamp.localeCompare(b.timestamp))) {
-      if (await env.STATE.get('done:' + post.id)) { log.skipped++; continue; }
+      const done = await env.STATE.get('done:' + post.id);
+      if (done && done !== 'asoc_event') { log.skipped++; continue; } // 'asoc_event' = rejected as unsure earlier: look again
+      if (requests > BUDGET) { log.deferred = (log.deferred || 0) + 1; continue; } // picked up next run
       const caption = post.caption || '';
       const tagged = new RegExp(`(^|\\s)${(env.EVENT_HASHTAG || '#asocevent').replace('#', '#')}\\b`, 'i').test(caption);
       if (!caption.trim() && !tagged) { await markDone(env, post, 'empty', opts); continue; }
@@ -70,8 +82,15 @@ async function run(env, opts = {}) {
       try { info = await classify(env, post, tagged); }
       catch (e) { log.errors.push(`${post.permalink}: AI ${e.message}`); continue; }
 
-      const isEvent = tagged || (info.category === 'asoc_event' && info.confidence >= Number(env.MIN_CONFIDENCE || 0.6));
-      if (!isEvent) { log.notEvents.push(`${info.category}: ${post.permalink}`); await markDone(env, post, info.category, opts); continue; }
+      // An event with a date the model could read is kept unless the model is clearly unsure.
+      const hasDate = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(info.start || '');
+      const min = hasDate ? Math.min(0.3, Number(env.MIN_CONFIDENCE || 0.6)) : Number(env.MIN_CONFIDENCE || 0.6);
+      const isEvent = tagged || (info.category === 'asoc_event' && info.confidence >= min);
+      if (!isEvent) {
+        log.notEvents.push(`${info.category} (${info.confidence.toFixed(2)}): ${post.permalink}`);
+        await markDone(env, post, info.category === 'asoc_event' ? 'asoc_event_unsure' : info.category, opts);
+        continue;
+      }
       if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(info.start || '')) {
         log.needsReview.push(`no date found: ${post.permalink}`); await markDone(env, post, 'event-no-date', opts); continue;
       }
@@ -118,7 +137,7 @@ async function getToken(env) {
   if (!isInstagramToken(token)) return token;
   const refreshedAt = Number((await env.STATE.get('ig_token_refreshed')) || 0);
   if (Date.now() - refreshedAt > 7 * 864e5) {
-    const r = await fetch(`${IG}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`);
+    const r = await sfetch(`${IG}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`);
     const j = await r.json();
     if (j.access_token) {
       token = j.access_token;
@@ -140,11 +159,11 @@ async function mediaUrl(env, token, fields) {
   let id = env.IG_USER_ID;
   const tok = encodeURIComponent(token);
   if (!id) {
-    const pages = await (await fetch(`${FB}/me/accounts?fields=instagram_business_account&access_token=${tok}`)).json();
+    const pages = await (await sfetch(`${FB}/me/accounts?fields=instagram_business_account&access_token=${tok}`)).json();
     id = pages.data?.find((p) => p.instagram_business_account)?.instagram_business_account.id;
   }
   if (!id) {
-    const grants = await (await fetch(`${FB}/me/assigned_instagram_accounts?access_token=${tok}`)).json();
+    const grants = await (await sfetch(`${FB}/me/assigned_instagram_accounts?access_token=${tok}`)).json();
     id = grants.data?.[0]?.id;
   }
   if (!id) throw new Error('Instagram: the token has no Instagram account. Generate it again with the ASOC Page assigned.');
@@ -156,7 +175,7 @@ async function fetchPosts(env, token, since) {
   let url = await mediaUrl(env, token, fields);
   const out = [];
   for (let page = 0; url && page < 20; page++) {
-    const r = await fetch(url);
+    const r = await sfetch(url);
     const j = await r.json();
     if (j.error) throw new Error(`Instagram: ${j.error.message}`);
     for (const m of j.data || []) {
@@ -222,7 +241,7 @@ For other categories set title, start, end, location, ticketUrl to "".`;
 /* ---------------- Website repo (GitHub) ---------------- */
 
 async function gh(env, path, init = {}) {
-  const r = await fetch(`${GH}/repos/${env.GITHUB_REPO}${path}`, {
+  const r = await sfetch(`${GH}/repos/${env.GITHUB_REPO}${path}`, {
     ...init,
     headers: {
       Authorization: `Bearer ${env.GITHUB_TOKEN}`,
@@ -246,7 +265,7 @@ async function loadEventIndex(env) {
     const cacheKey = `meta:${f.sha}`;
     let start = await env.STATE.get(cacheKey);
     if (!start) {
-      const text = await (await fetch(f.download_url)).text();
+      const text = await (await sfetch(f.download_url)).text();
       try { start = String(JSON.parse(text).details.start || '').slice(0, 10) || 'none'; } catch { start = 'none'; }
       await env.STATE.put(cacheKey, start, { expirationTtl: 60 * 864e2 });
     }
@@ -277,7 +296,7 @@ async function upsertEvent(env, index, post, info, dry) {
     }
     if (info.kind === 'recap' && imgs.length) {
       const gallery = (props.gallery || []).filter((g) => g && g.image);
-      for (let i = 0; i < imgs.length && gallery.length < 8; i++) {
+      for (let i = 0; i < Math.min(imgs.length, 4) && gallery.length < 8; i++) {
         gallery.push({ image: await putImage(env, `${slug}-recap-${post.id.slice(-6)}-${i + 1}.jpg`, imgs[i], dry) });
       }
       if (gallery.length !== (props.gallery || []).length) { props.gallery = gallery; changed = true; }
@@ -292,7 +311,7 @@ async function upsertEvent(env, index, post, info, dry) {
   const slug = `${date}-${slugify(info.title)}`.slice(0, 80);
   const image = imgs[0] ? await putImage(env, `${slug}.jpg`, imgs[0], dry) : '';
   const gallery = [];
-  for (let i = 1; i < Math.min(imgs.length, 5); i++) gallery.push({ image: await putImage(env, `${slug}-${i + 1}.jpg`, imgs[i], dry) });
+  for (let i = 1; i < Math.min(imgs.length, 4); i++) gallery.push({ image: await putImage(env, `${slug}-${i + 1}.jpg`, imgs[i], dry) });
   // Same shape as an event made in the website editor (/admin).
   const doc = {
     details: {
@@ -321,8 +340,8 @@ async function putImage(env, name, url, dry) {
   const branch = env.GITHUB_BRANCH || 'main';
   const existing = await gh(env, `/contents/${path}?ref=${branch}`);
   if (!existing) {
-    const buf = await (await fetch(url)).arrayBuffer();
-    await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `Instagram sync: photo ${name}`, content: b64encodeBytes(new Uint8Array(buf)), branch }) });
+    const buf = await (await sfetch(url)).arrayBuffer();
+    await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `Instagram sync: photo ${name} [skip ci]`, content: b64encodeBytes(new Uint8Array(buf)), branch }) });
   }
   return `/images/events/${name}`;
 }
