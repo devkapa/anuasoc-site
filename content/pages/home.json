@@ -18,9 +18,18 @@
           "w": 18,
           "h": 23,
           "type": "text",
-          "html": "<h1 style=\"text-align: right; --fs: 74;\"><strong>The ANU </strong></h1><h1 style=\"text-align: right; --fs: 74;\"><strong>Actuarial Society<br></strong><span style=\"--fs: 37;\"><strong>Connecting ANU to the actuarial world.</strong></span></h1>"
+          "html": "<h1 style=\"text-align: center; --fs: 74;\"><strong>The ANU</strong></h1><h1 style=\"text-align: center; --fs: 74;\"><strong>Actuarial Society<br></strong><span style=\"--fs: 37;\"><strong>Connecting ANU to the actuarial world.</strong></span></h1>",
+          "m": {
+            "x": 0,
+            "y": 1,
+            "w": 8,
+            "h": 13
+          }
         }
-      ]
+      ],
+      "mobile": true,
+      "mrows": 14,
+      "width": "normal"
     },
     {
       "id": "s4",
