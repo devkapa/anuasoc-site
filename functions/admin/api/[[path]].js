@@ -10,9 +10,9 @@
  *
  * Every request must carry a valid Cloudflare Access token for this application,
  * checked against Access's public keys, so the proxy can't be used from outside.
- * Settings: ACCESS_TEAM_DOMAIN and ACCESS_AUD below (not secret).
+ * Settings: ACCESS_TEAM_DOMAINS and ACCESS_AUD in lib/access-config.js (not secret).
  */
-import { ACCESS_TEAM_DOMAIN, ACCESS_AUD, REPO } from '../../../lib/access-config.js';
+import { ACCESS_TEAM_DOMAINS, ACCESS_AUD, REPO } from '../../../lib/access-config.js';
 
 export async function onRequest({ request, params, env }) {
   const who = await verifyAccess(request);
@@ -57,7 +57,7 @@ export async function onRequest({ request, params, env }) {
 }
 
 /* ---------- Cloudflare Access JWT verification (RS256 via WebCrypto) ---------- */
-let certsCache = { at: 0, keys: [] };
+const certsCache = new Map(); // issuer → { at, keys }
 
 async function verifyAccess(request) {
   const token = request.headers.get('cf-access-jwt-assertion') || cookie(request, 'CF_Authorization');
@@ -68,13 +68,16 @@ async function verifyAccess(request) {
   const payload = JSON.parse(b64urlText(p));
   const aud = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
   if (!aud.includes(ACCESS_AUD)) return null;
-  if (payload.iss !== `https://${ACCESS_TEAM_DOMAIN}`) return null;
+  const issuers = ACCESS_TEAM_DOMAINS.map((d) => `https://${d}`);
+  if (!issuers.includes(payload.iss)) return null;
   if (!payload.exp || payload.exp * 1000 < Date.now()) return null;
-  if (Date.now() - certsCache.at > 3600e3) {
-    const r = await fetch(`https://${ACCESS_TEAM_DOMAIN}/cdn-cgi/access/certs`);
-    certsCache = { at: Date.now(), keys: (await r.json()).keys || [] };
+  let certs = certsCache.get(payload.iss);
+  if (!certs || Date.now() - certs.at > 3600e3) {
+    const r = await fetch(`${payload.iss}/cdn-cgi/access/certs`);
+    certs = { at: Date.now(), keys: (await r.json()).keys || [] };
+    certsCache.set(payload.iss, certs);
   }
-  const jwk = certsCache.keys.find((k) => k.kid === header.kid);
+  const jwk = certs.keys.find((k) => k.kid === header.kid);
   if (!jwk) return null;
   const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
   const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64urlBytes(s), new TextEncoder().encode(`${h}.${p}`));
