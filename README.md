@@ -1,6 +1,6 @@
 # anuasoc.com
 
-The ANU Actuarial Society website. A static [Astro](https://astro.build) site on Cloudflare Pages (free), with a drag-and-drop visual editor built on [Puck](https://puckeditor.com) (MIT) at **https://www.anuasoc.com/admin**.
+The ANU Actuarial Society website. A static [Astro](https://astro.build) site on Cloudflare Pages (free), with a Squarespace-style visual editor at **https://www.anuasoc.com/admin**: drag blocks anywhere on a grid, resize them, and style selected text.
 
 There is no database and nothing to pay for. Every page is a JSON file in this repo, and the editor saves by committing to it:
 
@@ -16,20 +16,22 @@ Events move from "Upcoming" to "Past events" on their own once their end time pa
 ## For committee members
 
 1. On any page of anuasoc.com, click **Committee login** at the bottom and sign in with your society Google account (or an emailed code). That page opens in the editor.
-2. Click text to type over it (Enter for a new paragraph, Shift+Enter for a line break; select text for bold, italic and links). Drag any heading, paragraph, button, image or whole section to move it. Drag new ones in from the left. Click anything to see its options on the right; the image icon above a selected image replaces it.
-3. Press **Publish**. The live site updates about a minute later.
+2. **Move things:** click a block (text, image, button…) and drag it anywhere, even into another section. Drag the small squares on its edges to resize it. It snaps to the grid.
+3. **Type:** double-click text. Select words to change their size (− / + or type a number), colour, font, bold/italic, links and alignment. Enter starts a new paragraph, Shift+Enter a new line.
+4. **Images:** double-click an image, or use “Replace image” above it.
+5. **Add things:** hover a section for **Add block** (top left), section settings (top right: background, height, spacing, move, duplicate, delete) and **Add section** (bottom).
+6. Press **Publish**. The live site updates about a minute later. Undo/redo and Ctrl+Z work throughout.
 
-Switch pages, find events and create new ones from the page menu at the top left.
-
-At handover each year: on **About**, edit or drag the committee member cards, and add the outgoing committee as a new expandable item under Past committees.
+Switch pages, find events and create new ones from the page menu at the top left. The phone icon previews the phone layout, where blocks stack top to bottom.
 
 Who can sign in is set in Cloudflare Zero Trust → Access → Applications → *ASOC Website Editor* → policy *ASOC committee*.
 
 ## How it fits together
 
-- **Pages are sections containing elements.** A Section block (background, columns, spacing) holds Heading, Text, Button, Image, Space and Expandable item blocks, plus society blocks (committee grid, link cards, events list, contact form). All are in `src/puck/blocks.tsx`.
-- **Visitors** get plain static HTML. `src/puck/PageRender.tsx` renders each JSON document at build time with those same blocks; no JavaScript is sent apart from the menu button and the events-date check.
-- **The editor** (`src/pages/admin/index.astro` → `src/puck/admin/Admin.tsx`) shows the same blocks live inside Puck, so what you edit is what goes live. Block and field definitions are in `src/puck/configs.tsx`.
+- **Pages** (`content/pages/*.json`) are lists of sections; each section is a 24-column grid and each block stores its own grid position (x, y, width, height), like Squarespace's Fluid Engine. Rows are at least 16px and grow to fit their content, so text that wraps pushes things below it down. Phones stack blocks in reading order. See `src/site/model.ts`.
+- **Events** (`content/events/*.json`) hold their details and description; `content/site.json` holds the menu, sign-up link, emails and footer links.
+- **Visitors** get static HTML rendered at build time by `src/site/render.tsx`. Only the menu button, the events-date check and the contact form use JavaScript.
+- **The editor** (`src/editor/`) renders the same components inside a frame and adds dragging and resizing (`canvas.tsx`), text editing with [Tiptap](https://tiptap.dev) (`richtext.tsx`) and settings panels (`panel.tsx`).
 - **Sign-in** is Cloudflare Access on `www.anuasoc.com/admin` (Google or emailed code, allowed emails only).
 - **Saving** goes through `functions/admin/api/[[path]].js`, a Pages Function that checks the Access sign-in and forwards to GitHub with a repo-only token (Pages secret `CMS_GITHUB_TOKEN`). Committee members never need a GitHub account. Each Publish is one commit, tagged with the editor's email.
 - On a branch preview, the editor saves to that branch (`CF_PAGES_BRANCH`), never to `main`.
