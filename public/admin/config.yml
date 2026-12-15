@@ -6,7 +6,7 @@ backend:
   name: github
   repo: devkapa/anuasoc-site
   branch: main
-  base_url: https://CHANGE-ME.workers.dev   # your sveltia-cms-auth Cloudflare Worker URL
+  base_url: https://asoc-cms-auth.secretary-anuasoc.workers.dev   # workers/cms-auth
   commit_messages:
     create: 'Add {{collection}} “{{slug}}”'
     update: 'Update {{collection}} “{{slug}}”'
