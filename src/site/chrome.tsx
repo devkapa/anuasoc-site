@@ -65,7 +65,7 @@ export function SiteHeader({ site, path }: { site: SiteProps; path: string }) {
 						<span></span>
 					</button>
 					<a className="logo" href="/" aria-label={`${site.siteName} home`}>
-						<img src="/images/site/logo-white.png" alt="ASOC" width={46} height={46} />
+						<img src="/images/site/logo-white.png" alt="ASOC" width={73} height={46} />
 					</a>
 					<nav className="nav" aria-label="Main">
 						{site.nav.map((n) => (
@@ -98,7 +98,7 @@ export function SiteFooter({ site, path = "/" }: { site: SiteProps; path?: strin
 		<footer className="site-footer">
 			<div className="wrap">
 				<a className="brand" href="/">
-					<img src="/images/site/logo-white.png" alt="" width={36} height={36} />
+					<img src="/images/site/logo-white.png" alt="" width={57} height={36} />
 					{site.siteName}
 				</a>
 				<div className="links">

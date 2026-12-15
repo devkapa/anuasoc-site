@@ -12,7 +12,7 @@ import { Chrome, type Metadata } from "../site/chrome";
 import { COLS, ROW, type Block, type BlockType, type EventDoc, type PageDoc, type Section } from "../site/model";
 import { EventBody, SectionView, cx } from "../site/render";
 import { RichText } from "./richtext";
-import { SECTION_TEMPLATES, addBlock, deleteBlock, deleteSection, duplicateBlock, duplicateSection, findBlock, growBlock, insertSection, moveSection, placeBlock, restack, updateBlock } from "./ops";
+import { SECTION_TEMPLATES, addBlock, deleteBlock, deleteSection, duplicateBlock, duplicateSection, findBlock, insertSection, moveSection, placeBlock, restack, updateBlock } from "./ops";
 import siteCss from "../styles/global.css?url";
 import edCss from "./editor.css?url";
 
@@ -119,20 +119,6 @@ export function PageCanvas({ doc, meta, api }: { doc: PageDoc; meta: Metadata; a
 	const [menu, setMenu] = useState<{ kind: "block" | "section"; sid: string } | null>(null);
 	const clickAt = useRef<{ x: number; y: number } | null>(null);
 	const phone = api.device === "phone";
-
-	// Text can't be squashed shorter than itself: grow the block being edited or resized, pushing blocks below down.
-	const active = api.editing ?? (drag ? api.sel?.bid : null);
-	useLayoutEffect(() => {
-		if (!active || phone) return;
-		const found = findBlock(doc, active);
-		if (!found || found.b.type === "image") return;
-		const el = grids.current.get(found.s.id)?.querySelector<HTMLElement>(`[data-bid="${active}"]`);
-		if (!el) return;
-		const content = [...el.children].find((c) => getComputedStyle(c).position !== "absolute") as HTMLElement | undefined;
-		if (!content) return;
-		const need = Math.ceil((content.getBoundingClientRect().height - 1) / ROW);
-		if (need > found.b.h) api.live((d) => growBlock(d, active, need));
-	});
 
 	function startDrag(e: React.PointerEvent, s: Section, b: Block, handle?: Handle) {
 		if (e.button !== 0 || api.editing === b.id) return;

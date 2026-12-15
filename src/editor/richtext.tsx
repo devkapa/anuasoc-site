@@ -9,7 +9,7 @@ import StarterKit from "@tiptap/starter-kit";
 import TextAlign from "@tiptap/extension-text-align";
 import { Color, FontFamily, TextStyle } from "@tiptap/extension-text-style";
 import { Placeholder } from "@tiptap/extensions";
-import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, Link2, List, ListOrdered, Minus, Plus, RemoveFormatting, Underline, Unlink } from "lucide-react";
+import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, Link2, List, ListOrdered, Minus, Plus, RemoveFormatting, Underline, UnfoldVertical, Unlink } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const FontSizeVar = Extension.create({
@@ -33,6 +33,60 @@ const FontSizeVar = Extension.create({
 	},
 });
 
+/** Line height and space after a paragraph, set from the toolbar's Spacing control. */
+const Spacing = Extension.create({
+	name: "spacing",
+	addGlobalAttributes() {
+		return [
+			{
+				types: ["paragraph", "heading"],
+				attributes: {
+					lh: {
+						default: null,
+						parseHTML: (el: HTMLElement) => {
+							const v = parseFloat(el.style.lineHeight);
+							return Number.isFinite(v) && !/px|em|%/.test(el.style.lineHeight) ? v : null;
+						},
+						renderHTML: (a: { lh?: number | null }) => (a.lh ? { style: `line-height: ${a.lh}` } : {}),
+					},
+					sa: {
+						default: null,
+						parseHTML: (el: HTMLElement) => {
+							const v = parseFloat(el.style.marginBottom);
+							return Number.isFinite(v) ? v : null;
+						},
+						renderHTML: (a: { sa?: number | null }) => (a.sa != null ? { style: `margin-bottom: ${a.sa}px` } : {}),
+					},
+				},
+			},
+		];
+	},
+});
+
+/** Enter inside a heading starts another line of the same heading (same font, size and spacing), not a paragraph. */
+const HeadingEnter = Extension.create({
+	name: "headingEnter",
+	addKeyboardShortcuts() {
+		return {
+			Enter: ({ editor }) => {
+				const node = editor.state.selection.$from.parent;
+				if (node.type.name !== "heading") return false;
+				const marks = editor.state.storedMarks ?? editor.state.selection.$from.marks();
+				return editor
+					.chain()
+					.splitBlock({ keepMarks: true })
+					.command(({ tr, state }) => {
+						const $p = tr.selection.$from;
+						tr.setNodeMarkup($p.before($p.depth), state.schema.nodes.heading, { ...node.attrs, ...$p.parent.attrs, level: node.attrs.level });
+						tr.ensureMarks(marks); // keep bold/italic/colour going on the new line
+						return true;
+					})
+					.run();
+			},
+		};
+	},
+});
+
 export const textExtensions = (placeholder = "Type here…") => [
 	StarterKit.configure({
 		heading: { levels: [1, 2, 3] },
@@ -40,6 +94,8 @@ export const textExtensions = (placeholder = "Type here…") => [
 		code: false,
 		blockquote: false,
 		horizontalRule: false,
+		// Don't add an empty paragraph after a heading: it showed "Type here…" and added space under the text.
+		trailingNode: false,
 		link: { openOnClick: false, autolink: true, HTMLAttributes: { rel: null, target: null } },
 	}),
 	TextStyle,
@@ -47,6 +103,8 @@ export const textExtensions = (placeholder = "Type here…") => [
 	FontFamily,
 	TextAlign.configure({ types: ["heading", "paragraph"] }),
 	FontSizeVar,
+	Spacing,
+	HeadingEnter,
 	Placeholder.configure({ placeholder }),
 ];
 
@@ -99,6 +157,31 @@ function applySize(editor: Editor, size: number) {
 	view.focus();
 }
 
+/** Sets attributes on every paragraph/heading the selection touches. */
+function setBlocks(editor: Editor, attrs: Record<string, unknown>) {
+	const { state, view } = editor;
+	const { from, to } = state.selection;
+	let tr = state.tr;
+	state.doc.nodesBetween(from, to, (node, pos) => {
+		if (!node.isTextblock) return true;
+		tr = tr.setNodeMarkup(pos, undefined, { ...node.attrs, ...attrs });
+		return false;
+	});
+	view.dispatch(tr);
+	view.focus();
+}
+
+/** The spacing the selected paragraph has now, read from the page. */
+function currentSpacing(editor: Editor): { lh: number; sa: number } {
+	const { $from } = editor.state.selection;
+	const pos = $from.before($from.depth);
+	const dom = editor.view.nodeDOM(pos) as HTMLElement | null;
+	if (!dom || !dom.ownerDocument) return { lh: 1.5, sa: 16 };
+	const cs = dom.ownerDocument.defaultView!.getComputedStyle(dom);
+	const lh = parseFloat(cs.lineHeight) / parseFloat(cs.fontSize);
+	return { lh: Math.round((Number.isFinite(lh) ? lh : 1.5) * 20) / 20, sa: Math.round(parseFloat(cs.marginBottom) || 0) };
+}
+
 function currentSize(editor: Editor): number {
 	const mark = editor.getAttributes("textStyle").fs;
 	if (mark) return Number(mark);
@@ -148,7 +231,8 @@ export function TextToolbar({ editor, place = "above" }: { editor: Editor; place
 		}),
 	});
 	const [sizeText, setSizeText] = useState(String(s.size));
-	const [pop, setPop] = useState<null | "color" | "link">(null);
+	const [pop, setPop] = useState<null | "color" | "link" | "spacing">(null);
+	const [spacing, setSpacing] = useState({ lh: 1.5, sa: 16 });
 	const [href, setHref] = useState("");
 	const bar = useRef<HTMLDivElement>(null);
 	useEffect(() => setSizeText(String(s.size)), [s.size]);
@@ -316,6 +400,49 @@ export function TextToolbar({ editor, place = "above" }: { editor: Editor; place
 					</div>
 				)}
 			</span>
+			<span style={{ position: "relative", display: "inline-flex" }}>
+				<Btn
+					title="Line and paragraph spacing"
+					on={pop === "spacing"}
+					onClick={() => {
+						setSpacing(currentSpacing(editor));
+						setPop(pop === "spacing" ? null : "spacing");
+					}}
+				>
+					<UnfoldVertical size={16} />
+				</Btn>
+				{pop === "spacing" && (
+					<div className="ed-tb-pop ed-spacing" style={{ left: -110 }}>
+						<div className="row">
+							<span>Line height</span>
+							<span className="size">
+								<Btn title="Tighter lines" onClick={() => { const lh = Math.max(0.8, Math.round((spacing.lh - 0.1) * 10) / 10); setSpacing({ ...spacing, lh }); setBlocks(editor, { lh }); }}>
+									<Minus size={14} />
+								</Btn>
+								<b>{spacing.lh.toFixed(1)}</b>
+								<Btn title="Looser lines" onClick={() => { const lh = Math.min(3, Math.round((spacing.lh + 0.1) * 10) / 10); setSpacing({ ...spacing, lh }); setBlocks(editor, { lh }); }}>
+									<Plus size={14} />
+								</Btn>
+							</span>
+						</div>
+						<div className="row">
+							<span>Space after paragraph</span>
+							<span className="size">
+								<Btn title="Less space" onClick={() => { const sa = Math.max(0, spacing.sa - 4); setSpacing({ ...spacing, sa }); setBlocks(editor, { sa }); }}>
+									<Minus size={14} />
+								</Btn>
+								<b>{spacing.sa}</b>
+								<Btn title="More space" onClick={() => { const sa = Math.min(120, spacing.sa + 4); setSpacing({ ...spacing, sa }); setBlocks(editor, { sa }); }}>
+									<Plus size={14} />
+								</Btn>
+							</span>
+						</div>
+						<button type="button" className="reset" onMouseDown={(e) => e.preventDefault()} onClick={() => { setBlocks(editor, { lh: null, sa: null }); setSpacing(currentSpacing(editor)); }}>
+							Reset to default
+						</button>
+					</div>
+				)}
+			</span>
 			<span className="sep" />
 			<Btn title="Bulleted list" on={s.bullet} onClick={() => editor.chain().focus().toggleBulletList().run()}>
 				<List size={16} />
@@ -340,6 +467,9 @@ export function TextToolbar({ editor, place = "above" }: { editor: Editor; place
 		</div>
 	);
 }
+
+/** Drops empty paragraphs left at the end, so they don't add space under the text. */
+const clean = (html: string) => html.replace(/(<p[^>]*>(\s|<br[^>]*>)*<\/p>)+$/, "");
 
 /** An editable rich-text area with its formatting toolbar. */
 export function RichText({
@@ -368,7 +498,7 @@ export function RichText({
 		content: html,
 		autofocus: autofocus === true ? "end" : autofocus,
 		editorProps: { attributes: { class: "tx" } },
-		onUpdate: ({ editor: e }) => change.current(e.isEmpty ? "" : e.getHTML()),
+		onUpdate: ({ editor: e }) => change.current(e.isEmpty ? "" : clean(e.getHTML())),
 		onFocus: () => onFocusChange?.(true),
 		onBlur: () => onFocusChange?.(false),
 	});
