@@ -14,11 +14,11 @@
         {
           "id": "b1",
           "x": 6,
-          "y": 0,
+          "y": 6,
           "w": 18,
           "h": 23,
           "type": "text",
-          "html": "<h1 style=\"--fs: 74; text-align: right\"><strong>The ANU Actuarial Society<br>Connecting students to the Actuarial World.</strong></h1>"
+          "html": "<h1 style=\"text-align: right; --fs: 74;\"><strong>The ANU </strong></h1><h1 style=\"text-align: right; --fs: 74;\"><strong>Actuarial Society<br></strong><span style=\"--fs: 37;\"><strong>Connecting ANU to the actuarial world.</strong></span></h1>"
         }
       ]
     },
@@ -136,7 +136,7 @@
           "w": 11,
           "h": 9,
           "type": "text",
-          "html": "<h2 style=\"--fs: 37\">Meet new friends and further develop your career at one of our events.</h2>"
+          "html": "<h2 style=\"--fs: 37;\">Meet new friends and  develop your career at one of our events.</h2>"
         },
         {
           "id": "b13",
