@@ -176,6 +176,13 @@ export function SiteFooter({ site, path = "/", edit }: { site: SiteProps; path?:
 				<p className="small">
 					© {new Date().getFullYear()} {site.siteName}
 					{note ? `. ${note}` : "."}
+					{/* Built-in credit: not editable from the editor. */}
+					<span className="credit">
+						Website by{" "}
+						<a href="https://www.linkedin.com/in/devkapa" target="_blank" rel="noopener">
+							Dev Kapadia
+						</a>
+					</span>
 				</p>
 			</div>
 			<EditPill part="footer" edit={edit} />

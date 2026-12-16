@@ -280,3 +280,6 @@
 .ed-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .ed-jump button { padding: 5px 10px; border: 1px solid #d5dae1; border-radius: 999px; background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
 .ed-jump button:hover { border-color: #3b6fd8; color: #3b6fd8; }
+
+.ed-menu-credit { display: block; padding: 8px 12px 4px; margin-top: 4px; border-top: 1px solid #e2e6ec; font-size: 11px; color: #8b93a3; text-decoration: none; }
+.ed-menu-credit:hover { color: #3b6fd8; }

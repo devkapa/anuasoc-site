@@ -812,6 +812,9 @@ function More({ canDelete, kind, onDelete }: { canDelete: boolean; kind: Kind; o
 					<a className="ed-menu-item" href="/cdn-cgi/access/logout">
 						<LogOut size={16} /> Sign out
 					</a>
+					<a className="ed-menu-credit" href="https://www.linkedin.com/in/devkapa" target="_blank" rel="noopener">
+						Editor built by Dev Kapadia
+					</a>
 				</Popover>
 			)}
 		</>
