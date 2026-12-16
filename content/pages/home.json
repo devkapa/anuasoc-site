@@ -29,7 +29,10 @@
       ],
       "mobile": true,
       "mrows": 14,
-      "width": "normal"
+      "width": "normal",
+      "mb": {
+        "pos": "72% 0%"
+      }
     },
     {
       "id": "s4",
