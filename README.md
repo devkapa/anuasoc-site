@@ -77,3 +77,7 @@ npm run build   # static site in dist/
 The editor at `/admin` needs the Pages Function, its GitHub secret and an Access sign-in, so it only works on www.anuasoc.com. It saves to whichever branch the deployment was built from (`CF_PAGES_BRANCH`).
 
 Fonts are self-hosted under the SIL Open Font License (`public/fonts/`).
+
+## Licence
+
+© 2026 Dev Kapadia. The code is not open source. ASOC has a perpetual licence to use and modify it for its own website, and the society's content remains ASOC's. See [LICENSE](LICENSE).

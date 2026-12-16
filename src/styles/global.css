@@ -283,6 +283,3 @@ html.anim-on .anim.in { opacity: 1; transform: none; }
 .site-footer .links a { text-decoration: none; opacity: .85; }
 .site-footer .links a:hover { opacity: 1; text-decoration: underline; }
 .site-footer .small { width: 100%; font-size: 13px; color: rgba(255,255,255,.55); }
-.site-footer .credit { float: right; }
-.site-footer .credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-@media (max-width: 767px) { .site-footer .credit { float: none; display: block; margin-top: 6px; } }

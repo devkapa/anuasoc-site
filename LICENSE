@@ -1,0 +1,40 @@
+Copyright (c) 2026 Dev Kapadia. All rights reserved.
+
+This repository contains two kinds of material:
+
+1. Software: the website code, the visual editor and the Instagram sync
+   (everything outside content/ and public/images/). This is the work of
+   Dev Kapadia, who owns the copyright.
+
+2. Society content: the text, photos, logos and event information in
+   content/ and public/images/. These belong to the ANU Actuarial Society
+   (ASOC) or to their original owners (for example sponsor logos), and are
+   not covered by the copyright statement above.
+
+Licence to ASOC
+
+Dev Kapadia grants the ANU Actuarial Society a perpetual, worldwide,
+royalty-free, non-exclusive and non-transferable licence to use, run, copy
+and modify the Software, for the purpose of operating the Society's own
+website (anuasoc.com and any successor domain). This licence continues
+after Dev Kapadia leaves the Society's committee. It does not allow the
+Society to sell, sublicense or redistribute the Software, or to use it for
+any other organisation's website. Notices crediting Dev Kapadia, including
+the credit in the editor, must be kept.
+
+Everyone else
+
+No other permission is granted. You may view this repository, but you may
+not copy, modify, distribute or use the Software without Dev Kapadia's
+written permission.
+
+Third-party components
+
+The Software uses open-source packages (including Astro, React and Tiptap)
+and fonts under the SIL Open Font License (public/fonts/). Those remain
+under their own licences.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+ITS USE.
